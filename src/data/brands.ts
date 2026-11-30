@@ -144,6 +144,10 @@ export const BRAND_LOGOS: Record<string, string> = {
   'Tansofficial':        '/brands/tansofficial logo.png',
   'Zwitsal':             '/brands/zwitsal logo.png',
   'Saff&co':             '/brands/saff&co. logo.png',
+  'Bio Beauty Lab':      '/brands/BIO BEAUTY LAB LOGO.png',
+  'Biolage':             '/brands/BIOLAGE LOGO.png',
+  'Lifebuddy':           '/brands/lifebuddy logo.jpeg',
+  'Focallure':           '/brands/focallure logo.png',
 }
 
 // All brands for the showcase strip — ordered roughly by recency / prominence
@@ -250,4 +254,8 @@ export const BRANDS_LIST: { name: string; logo: string }[] = [
   { name: 'LG',                  logo: '/brands/LG logo.png' },
   { name: 'Zwitsal',             logo: '/brands/zwitsal logo.png' },
   { name: 'Saff&co',             logo: '/brands/saff&co. logo.png' },
+  { name: 'Bio Beauty Lab',      logo: '/brands/BIO BEAUTY LAB LOGO.png' },
+  { name: 'Biolage',             logo: '/brands/BIOLAGE LOGO.png' },
+  { name: 'Lifebuddy',           logo: '/brands/lifebuddy logo.jpeg' },
+  { name: 'Focallure',           logo: '/brands/focallure logo.png' },
 ]

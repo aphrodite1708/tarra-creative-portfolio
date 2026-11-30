@@ -120,9 +120,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: 'NMF Amino Face Wash — 3-variant Reels & IG Story (Astariri)',
     year: '2026',
     sampleIds: [
-      'wardah-skin-update-script',
-      'wardah-skin-update-story-insight',
-      'wardah-skin-update-reels-insight',
       'wardah-skin-update-ugc-1',
       'wardah-skin-update-ugc-2',
       'wardah-skin-update-ugc-3',
@@ -138,6 +135,19 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'wardah-lash-serum-mascara-brief',
       'wardah-lash-serum-mascara-insight',
       'wardah-lash-serum-mascara-ugc-1',
+    ],
+  },
+  {
+    id: 'wardah-colorfit-cushion',
+    brand: 'Wardah',
+    title: 'Wardah — Colorfit Cushion',
+    subtitle: 'NEW Colorfit Perfect Glow Cushion — "Cushion Sopan" positioning',
+    year: '2026',
+    sampleIds: [
+      'wardah-colorfit-cushion-brief',
+      'wardah-colorfit-cushion-script',
+      'wardah-colorfit-cushion-insight',
+      'wardah-colorfit-cushion-ugc-1',
     ],
   },
   {
@@ -882,6 +892,17 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'collagena-shk-billboard-teaser-igs-ugc',
     ],
   },
+  {
+    id: 'collagena-random-questions-skit',
+    brand: 'Collagena',
+    title: 'Collagena — Random Questions Skit',
+    subtitle: '"POV: Cewek dengan 1000 pertanyaan randomnya" — couple skit, @astaririri',
+    year: '2024',
+    sampleIds: [
+      'collagena-random-questions-skit-script',
+      'collagena-random-questions-skit-ugc-1',
+    ],
+  },
 
   // ── Ciara ────────────────────────────────────────────────────
   {
@@ -1181,6 +1202,18 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'erha-perfect-shield-hydra-clearly-ugc-1',
     ],
   },
+  {
+    id: 'erha-erhair-valentines',
+    brand: 'Erha',
+    title: 'ERHAIR — Valentine\'s Couple Collab',
+    subtitle: '"Confidence by Science" — HairGrow Shampoo/Moisturizer/Serum',
+    year: '2023',
+    sampleIds: [
+      'erha-erhair-brief',
+      'erha-erhair-insight',
+      'erha-erhair-ugc-1',
+    ],
+  },
 
   // ── Firstlab ─────────────────────────────────────────────────
   {
@@ -1318,6 +1351,23 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: 'New launch — body serum, moisturizes & evens skin tone',
     year: '2026',
     sampleIds: ['g2g-body-tone-up-serum-brief', 'g2g-body-tone-up-serum-ugc-1'],
+  },
+  {
+    id: 'g2g-moisturizer-sunscreen',
+    brand: 'G2G',
+    title: 'Moisturizer & Sunscreen',
+    subtitle: 'Blueberry 5% Ceramide Moisturizer + Ultra Light Sunscreen SPF 50 PA+++',
+    year: '2026',
+    sampleIds: [
+      'g2g-moisturizer-brief',
+      'g2g-sunscreen-brief',
+      'g2g-moisturizer-sunscreen-insight',
+      'g2g-moisturizer-ugc-1',
+      'g2g-moisturizer-ugc-2',
+      'g2g-moisturizer-ugc-3',
+      'g2g-sunscreen-ugc-1',
+      'g2g-sunscreen-ugc-2',
+    ],
   },
 
   // ── Garnier ──────────────────────────────────────────────────
@@ -1568,7 +1618,12 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     title: 'Cushion 2in1',
     subtitle: 'Full-day outing — before/after demo UGC brief',
     year: '2025',
-    sampleIds: ['kaila-cushion-kol-brief', 'kaila-cushion-kol-brief-direction', 'kaila-cushion-kol-brief-visual'],
+    sampleIds: [
+      'kaila-cushion-kol-brief',
+      'kaila-cushion-kol-brief-direction',
+      'kaila-cushion-kol-brief-visual',
+      'kaila-cushion-2in1-ugc-1',
+    ],
   },
 
 
@@ -2245,6 +2300,18 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2023',
     sampleIds: [
       'pepsodent-sme-kol-brief',
+    ],
+  },
+  {
+    id: 'pepsodent-rojo-festive-2023',
+    brand: 'Pepsodent',
+    title: 'Pepsodent — Rojo Festive 2023',
+    subtitle: 'Ramadan — "Senyum Indah, Siap Silaturahmi" · Plus Whitening Complete 8',
+    year: '2023',
+    sampleIds: [
+      'pepsodent-rojo-festive-brief',
+      'pepsodent-rojo-festive-insight',
+      'pepsodent-rojo-festive-ugc-1',
     ],
   },
 
@@ -3056,7 +3123,13 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     sampleIds: [
       'lab-on-hair-hair-ampoule-brief',
       'lab-on-hair-hair-ampoule-script',
+      'lab-on-hair-hair-ampoule-igs-brief',
+      'lab-on-hair-hair-ampoule-insight-3',
       'lab-on-hair-hair-ampoule-ugc-1',
+      'lab-on-hair-hair-ampoule-ugc-2',
+      'lab-on-hair-hair-ampoule-ugc-3',
+      'lab-on-hair-hair-ampoule-ugc-4',
+      'lab-on-hair-hair-ampoule-ugc-5',
     ],
   },
 
@@ -3150,6 +3223,18 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'bca-credit-card-storyline',
       'bca-credit-card-insight',
       'bca-credit-card-ugc-1',
+    ],
+  },
+  {
+    id: 'bca-umkm-fest',
+    brand: 'BCA',
+    title: 'BCA — UMKM Fest',
+    subtitle: '"Jadi Andalan Lokal" — Pahlawan Budget shopping-haul series',
+    year: '2023',
+    sampleIds: [
+      'bca-umkm-fest-brief',
+      'bca-umkm-fest-insight',
+      'bca-umkm-fest-ugc-1',
     ],
   },
 
@@ -3567,6 +3652,98 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'saffnco-maleali-visual',
       'saffnco-maleali-insight',
       'saffnco-maleali-ugc-1',
+    ],
+  },
+
+  // ── Bio Beauty Lab ───────────────────────────────────────────
+  {
+    id: 'bio-beauty-lab-acne-solution',
+    brand: 'Bio Beauty Lab',
+    title: 'Bio Beauty Lab — Acne Calming Spot Gel',
+    subtitle: '"Meredakan Jerawat dalam 5 Jam" — Salsphere & Biostine Galasalate',
+    year: '2024',
+    sampleIds: [
+      'bio-beauty-lab-acne-solution-brief',
+      'bio-beauty-lab-acne-solution-insight',
+      'bio-beauty-lab-acne-solution-ugc-1',
+    ],
+  },
+
+  // ── Biolage ──────────────────────────────────────────────────
+  {
+    id: 'biolage-haircation',
+    brand: 'Biolage',
+    title: 'Biolage — Haircation',
+    subtitle: 'Scalp Refresher — "#KesegaranInstan24Jam" instant cooling',
+    year: '2024',
+    sampleIds: [
+      'biolage-haircation-brief',
+      'biolage-haircation-insight',
+      'biolage-haircation-ugc-1',
+    ],
+  },
+  {
+    id: 'biolage-hairloss',
+    brand: 'Biolage',
+    title: 'Biolage — Hairloss',
+    subtitle: '"Generasi Rambut Kuat" — Aminexil Serum + Fiberstrong Shampoo',
+    year: '2022',
+    sampleIds: [
+      'biolage-hairloss-brief',
+      'biolage-hairloss-insight',
+      'biolage-hairloss-ugc-1',
+      'biolage-hairloss-ugc-2',
+      'biolage-hairloss-ugc-3',
+    ],
+  },
+
+  // ── Lifebuddy ────────────────────────────────────────────────
+  {
+    id: 'lifebuddy-fybermore',
+    brand: 'Lifebuddy',
+    title: 'Lifebuddy — Fybermore',
+    subtitle: 'High-fiber drink powder — diet-journey content format',
+    year: '2023',
+    sampleIds: [
+      'lifebuddy-fybermore-brief',
+      'lifebuddy-fybermore-ugc-1',
+      'lifebuddy-fybermore-ugc-2',
+    ],
+  },
+  {
+    id: 'lifebuddy-campaign-2',
+    brand: 'Lifebuddy',
+    title: 'Lifebuddy — Campaign 2',
+    subtitle: 'Life Buddy Fybermore — second KOL activation',
+    year: '2023',
+    sampleIds: [
+      'lifebuddy-campaign-2-brief',
+      'lifebuddy-campaign-2-ugc-1',
+    ],
+  },
+  {
+    id: 'lifebuddy-birthday',
+    brand: 'Lifebuddy',
+    title: 'Lifebuddy — Anniversary Gifting',
+    subtitle: '"Anti Melilit" bouquet unboxing — anniversary promo',
+    year: '2023',
+    sampleIds: [
+      'lifebuddy-birthday-brief',
+      'lifebuddy-birthday-visual',
+      'lifebuddy-birthday-ugc-1',
+    ],
+  },
+
+  // ── Focallure ────────────────────────────────────────────────
+  {
+    id: 'focallure-revolution',
+    brand: 'Focallure',
+    title: 'Focallure — FocalluRevolution',
+    subtitle: 'PR Package advent calendar unboxing — flagship brand event',
+    year: '2024',
+    sampleIds: [
+      'focallure-revolution-brief',
+      'focallure-revolution-ugc-1',
     ],
   },
 ]
