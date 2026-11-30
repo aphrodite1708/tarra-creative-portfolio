@@ -142,6 +142,8 @@ export const BRAND_LOGOS: Record<string, string> = {
   'Glafidsya':           '/brands/glafidsya.jpeg',
   'Xi Xiu Cosmetic':     '/brands/xi xiu cosmetic logo.jpeg',
   'Tansofficial':        '/brands/tansofficial logo.png',
+  'Zwitsal':             '/brands/zwitsal logo.png',
+  'Saff&co':             '/brands/saff&co. logo.png',
 }
 
 // All brands for the showcase strip — ordered roughly by recency / prominence
@@ -246,4 +248,6 @@ export const BRANDS_LIST: { name: string; logo: string }[] = [
   { name: 'Numbuzin',            logo: '/brands/numbuzin logo.png' },
   { name: 'Biore',               logo: '/brands/biore logo.png' },
   { name: 'LG',                  logo: '/brands/LG logo.png' },
+  { name: 'Zwitsal',             logo: '/brands/zwitsal logo.png' },
+  { name: 'Saff&co',             logo: '/brands/saff&co. logo.png' },
 ]
