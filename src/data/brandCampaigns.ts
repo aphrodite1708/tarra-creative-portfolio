@@ -78,8 +78,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: 'NMF Amino Facewash — IG Stories activation',
     year: '2024',
     sampleIds: [
-      'wardah-lazada-brandday-nmf-facewash-brief',
-      'wardah-lazada-brandday-nmf-facewash-insight-story',
       'wardah-lazada-brandday-nmf-facewash-ugc',
     ],
   },
@@ -302,7 +300,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2023',
     sampleIds: [
       'bioaqua-marsturizer-prod-know',
-      'bioaqua-marsturizer-ugc',
     ],
   },
 
@@ -520,16 +517,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: 'IG Stories + TikTok — beauty supplement activation',
     year: '2025',
     sampleIds: ['activgluta-instagram-insight', 'activgluta-tiktok-insight'],
-  },
-
-  // ── Ashley ───────────────────────────────────────────────────
-  {
-    id: 'ashley-global-outreach',
-    brand: 'Ashley',
-    title: 'Global Fashion Brand Outreach',
-    subtitle: 'Vietnamese fashion brand — catalogue & outreach research',
-    year: '2025',
-    sampleIds: ['ashley-global-brand-outreach'],
   },
 
   // ── BLP Beauty ───────────────────────────────────────────────
@@ -952,13 +939,9 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2025',
     sampleIds: [
       'dove-deo-serum-jxb-kol-brief',
-      'dove-jxb-deo-serum-reels-script',
-      'dove-jxb-deo-serum-igs-script',
       'dove-deo-serum-jxb-kol-brief-sourcing',
       'dove-deo-serum-jxb-kol-brief-direction',
       'dove-deo-serum-jxb-kol-brief-creator-strategy',
-      'dove-jxb-deo-serum-reels-script-creator',
-      'dove-jxb-deo-serum-igs-script-creator',
       'dove-jxb-deo-serum-reels-ugc',
       'dove-jxb-deo-serum-igs-ugc',
       'dove-deo-serum-jxb-ig-stories-insight',
@@ -1010,7 +993,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: '2-set IG Stories · 43,791 total views · 478 link clicks · 18 brightening agents',
     year: '2024',
     sampleIds: [
-      'elsheskin-radiant-advance-igs-brief',
       'elsheskin-radiant-advance-before-after',
       'elsheskin-radiant-advance-igs-ugc',
     ],
@@ -1083,9 +1065,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     sampleIds: [
       'erha-active-light-sunscreen-kol-brief',
       'erha-active-light-sunscreen-product-knowledge',
-      'erha-active-light-sunscreen-reels-script',
       'erha-active-light-sunscreen-creator-outreach',
-      'erha-active-light-sunscreen-reels-script-creator',
       'erha-active-light-sunscreen-ugc',
       'erha-active-light-sunscreen-ugc-2',
     ],
@@ -1271,9 +1251,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: 'Daisy Breeze + Velvet Breeze — Talkative UGC format',
     year: '2025',
     sampleIds: [
-      'grace-and-glow-dry-shampoo-pk-brief',
-      'grace-and-glow-dry-shampoo-talkative-script',
-      'grace-and-glow-dry-shampoo-talkative-script-creator',
       'grace-and-glow-dry-shampoo-ugc',
     ],
   },
@@ -1357,16 +1334,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     ],
   },
 
-  // ── HighEnd × MNC ────────────────────────────────────────────
-  {
-    id: 'highend-beauty-issue-2025',
-    brand: 'HighEnd × MNC',
-    title: 'Beauty Issue 2025',
-    subtitle: 'HighEnd Magazine — influencer sourcing & styling direction',
-    year: '2025',
-    sampleIds: ['highend-beauty-issue-2025-brief', 'highend-beauty-issue-2025-dresscode'],
-  },
-
   // ── Holigrels ────────────────────────────────────────────────
   {
     id: 'holigrels-sugar-princess',
@@ -1427,22 +1394,10 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: '"Lift Up Your Lashes" — 118K plays IG Reels',
     year: '2024',
     sampleIds: [
-      'judydoll-iron-mascara-brief',
       'judydoll-iron-mascara-ugc',
-      'judydoll-iron-mascara-insight-reels',
-      'judydoll-iron-mascara-insight-story',
     ],
   },
 
-  // ── Jumiso ───────────────────────────────────────────────────
-  {
-    id: 'jumiso-style-korean',
-    brand: 'Jumiso',
-    title: 'Multi-SKU KOL Brief',
-    subtitle: 'Style Korean Indonesia — 8 SKU creator activation',
-    year: '2025',
-    sampleIds: ['jumiso-style-korean-product-knowledge-brief', 'jumiso-style-korean-product-knowledge-brief-wardrobe'],
-  },
 
   // ── Kaila Beauté ─────────────────────────────────────────────
   {
@@ -1454,15 +1409,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     sampleIds: ['kaila-cushion-kol-brief', 'kaila-cushion-kol-brief-direction', 'kaila-cushion-kol-brief-visual'],
   },
 
-  // ── Kinohimitsu ──────────────────────────────────────────────
-  {
-    id: 'kinohimitsu-14day-journey',
-    brand: 'Kinohimitsu',
-    title: '14-Day Journey',
-    subtitle: "C-D Drink + Bird's Nest Collagen — honest review Reels",
-    year: '2025',
-    sampleIds: ['kinohimitsu-14day-journey-reels-script', 'kinohimitsu-14day-journey-reels-script-creator'],
-  },
 
   // ── Lazada ───────────────────────────────────────────────────
   {
@@ -1521,8 +1467,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: '"Girly OOTD & The Unexpected Compliment" — IG Reels UGC',
     year: '2025',
     sampleIds: [
-      'lux-magical-orchid-reels-script',
-      'lux-magical-orchid-reels-script-creator',
       'lux-magical-orchid-ugc',
     ],
   },
@@ -2131,15 +2075,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     ],
   },
 
-  // ── Pergikuliner ─────────────────────────────────────────────
-  {
-    id: 'pergikuliner-creator-activation',
-    brand: 'Pergikuliner',
-    title: 'Creator Campaign',
-    subtitle: 'Culinary-lifestyle — creator sourcing & KOL brief',
-    year: '2025',
-    sampleIds: ['pergikuliner-kol-brief', 'pergikuliner-creator-research'],
-  },
 
   // ── Pepsodent ────────────────────────────────────────────────
   {
@@ -2283,7 +2218,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     title: 'Facial Wash',
     subtitle: '"Too Much Nggak Sih?" — GRWM comedic UGC Reels',
     year: '2025',
-    sampleIds: ['scarlett-facial-wash-reels-script', 'scarlett-facial-wash-reels-script-creator', 'scarlett-facial-wash-ugc'],
+    sampleIds: ['scarlett-facial-wash-ugc'],
   },
 
   // ── Sculpt Skin ──────────────────────────────────────────────
@@ -2327,9 +2262,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2025',
     sampleIds: [
       'senus-instacurl-brief',
-      'senus-instacurl-storyline',
       'senus-instacurl-product-visual',
-      'senus-instacurl-storyline-creator',
       'senus-instacurl-ugc-reel',
     ],
   },
@@ -2391,7 +2324,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'sovia-jewelry-fashion-ring-brief',
       'sovia-jewelry-fashion-ring-igs-insight',
       'sovia-jewelry-ring-smart-sizer',
-      'sovia-jewelry-fashion-ring-igs-ugc',
     ],
   },
 
@@ -2448,8 +2380,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: '4-deliverable creator script — affordable skincare',
     year: '2025',
     sampleIds: [
-      'the-originote-reels-script',
-      'the-originote-reels-script-creator',
       'the-originote-ugc-1',
       'the-originote-ugc-2',
       'the-originote-ugc-3',
@@ -2473,15 +2403,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     ],
   },
 
-  // ── Tulus ────────────────────────────────────────────────────
-  {
-    id: 'tulus-brand-activation',
-    brand: 'Tulus',
-    title: 'Brand Profile & Creator Brief',
-    subtitle: 'Full-range 11-SKU briefing — Korean-formulated clean skincare',
-    year: '2024',
-    sampleIds: ['tulus-brand-profile-brief', 'tulus-brand-profile-sourcing'],
-  },
 
   // ── Paddle Pop ───────────────────────────────────────────────
   {
@@ -2760,6 +2681,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     sampleIds: [
       'msglow-body-lotion-brief',
       'msglow-body-lotion-script',
+      'msglow-body-lotion-insight',
       'msglow-body-lotion-ugc-1',
     ],
   },
@@ -3137,6 +3059,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2026',
     sampleIds: [
       'newlab-fiber-30b-probiotic-brief',
+      'newlab-new-product-knowledge',
       'newlab-fiber-30b-probiotic-insight',
       'newlab-fiber-30b-probiotic-ugc-1',
     ],

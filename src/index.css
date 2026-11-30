@@ -1,6 +1,10 @@
 /* ─── Reset ────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Custom cursor replaces the native one everywhere in this document
+   (third-party iframe content keeps its own cursor, as expected). */
+*, *::before, *::after { cursor: none !important; }
+
 /* ─── Content protection — deters casual copying of confidential work ── */
 html, body, #root {
   -webkit-user-select: none;
@@ -68,7 +72,7 @@ button, a { cursor: none; font-family: inherit; }
   background: var(--burgundy);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 9999;
+  z-index: 999999;
   mix-blend-mode: multiply;
 }
 .cursor-ring {
@@ -77,7 +81,7 @@ button, a { cursor: none; font-family: inherit; }
   border: 1.5px solid rgba(100, 31, 54, 0.45);
   border-radius: 50%;
   pointer-events: none;
-  z-index: 9998;
+  z-index: 999998;
 }
 
 /* ─── App shell ─────────────────────────────────────────────── */

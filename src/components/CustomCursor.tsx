@@ -4,10 +4,10 @@ import { motion, useMotionValue, useSpring } from 'framer-motion'
 export default function CustomCursor() {
   const mouseX = useMotionValue(-100)
   const mouseY = useMotionValue(-100)
-  const dotX = useSpring(mouseX, { damping: 40, stiffness: 500 })
-  const dotY = useSpring(mouseY, { damping: 40, stiffness: 500 })
-  const ringX = useSpring(mouseX, { damping: 22, stiffness: 180 })
-  const ringY = useSpring(mouseY, { damping: 22, stiffness: 180 })
+  const dotX = useSpring(mouseX, { damping: 45, stiffness: 1200 })
+  const dotY = useSpring(mouseY, { damping: 45, stiffness: 1200 })
+  const ringX = useSpring(mouseX, { damping: 30, stiffness: 320 })
+  const ringY = useSpring(mouseY, { damping: 30, stiffness: 320 })
 
   useEffect(() => {
     const onMove = (e: MouseEvent) => { mouseX.set(e.clientX); mouseY.set(e.clientY) }
