@@ -3907,6 +3907,46 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     ],
   },
   {
+    id: 'ponds-toner',
+    brand: 'Pond\'s',
+    title: 'Pond\'s — Toner',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'ponds-toner-ugc-1',
+    ],
+  },
+  {
+    id: 'ponds-serum',
+    brand: 'Pond\'s',
+    title: 'Pond\'s — Serum',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'ponds-serum-ugc-1',
+    ],
+  },
+  {
+    id: 'maybelline-superstay',
+    brand: 'Maybelline',
+    title: 'Maybelline — Superstay',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'maybelline-superstay-ugc-1',
+    ],
+  },
+  {
+    id: 'mop-beauty-ugc-general',
+    brand: 'MOP Beauty',
+    title: 'MOP Beauty — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'mop-beauty-ugc-1',
+    ],
+  },
+  {
     id: 'novo-ugc-general',
     brand: 'Novo',
     title: 'Novo — Published UGC',

@@ -155,6 +155,7 @@ export const BRAND_LOGOS: Record<string, string> = {
   'Novo':                 '/brands/novo logo.png',
   'Goute':                '/brands/goute logo.png',
   'Elformula':            '/brands/elformula logo.png',
+  'MOP Beauty':           '/brands/mop beauty logo.png',
 }
 
 // All brands for the showcase strip — ordered roughly by recency / prominence
@@ -166,6 +167,7 @@ export const BRANDS_LIST: { name: string; logo: string }[] = [
   { name: 'Novo',           logo: '/brands/novo logo.png' },
   { name: 'Goute',          logo: '/brands/goute logo.png' },
   { name: 'Elformula',      logo: '/brands/elformula logo.png' },
+  { name: 'MOP Beauty',     logo: '/brands/mop beauty logo.png' },
   { name: 'Energen',             logo: '/brands/energen.png' },
   { name: 'Lux',                 logo: '/brands/lux.png' },
   { name: 'Skintific',           logo: '/brands/skintific.png' },
