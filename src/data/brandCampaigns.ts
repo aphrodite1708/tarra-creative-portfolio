@@ -966,6 +966,11 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'disney-cruise-line-riri-ticket',
       'disney-cruise-line-rama-ticket',
       'disney-cruise-line-data-collection',
+      'disney-cruise-line-ugc-1',
+      'disney-cruise-line-ugc-2',
+      'disney-cruise-line-ugc-3',
+      'disney-cruise-line-ugc-4',
+      'disney-cruise-line-ugc-5',
     ],
   },
 
@@ -1871,6 +1876,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'maybelline-sky-high-cosmic-black-brief',
       'maybelline-sky-high-cosmic-black-insight',
       'maybelline-sky-high-cosmic-black-ugc-1',
+      'maybelline-sky-high-cosmic-black-ugc-2',
     ],
   },
 
@@ -3744,6 +3750,327 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     sampleIds: [
       'focallure-revolution-brief',
       'focallure-revolution-ugc-1',
+    ],
+  },
+  {
+    id: 'wardah-moisturizer',
+    brand: 'Wardah',
+    title: 'Wardah — Moisturizer',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'wardah-moisturizer-ugc-1',
+    ],
+  },
+  {
+    id: 'unilever-creator-ugc',
+    brand: 'Unilever',
+    title: 'Unilever — Creator UGC',
+    subtitle: 'Published creator content',
+    year: '2026',
+    sampleIds: [
+      'unilever-ugc-1',
+      'unilever-ugc-2',
+      'unilever-ugc-3',
+      'unilever-ugc-4',
+    ],
+  },
+  {
+    id: 'somethinc-ugc-general',
+    brand: 'Somethinc',
+    title: 'Somethinc — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-ugc-general-ugc-1',
+    ],
+  },
+  {
+    id: 'somethinc-red-flag',
+    brand: 'Somethinc',
+    title: 'Somethinc — Red Flag',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-red-flag-ugc-1',
+    ],
+  },
+  {
+    id: 'somethinc-powder-foundation',
+    brand: 'Somethinc',
+    title: 'Somethinc — Powder Foundation',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-powder-foundation-ugc-1',
+    ],
+  },
+  {
+    id: 'somethinc-microneedle',
+    brand: 'Somethinc',
+    title: 'Somethinc — Microneedle',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-microneedle-ugc-1',
+    ],
+  },
+  {
+    id: 'somethinc-lip-plump',
+    brand: 'Somethinc',
+    title: 'Somethinc — Lip Plump',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-lip-plump-ugc-1',
+    ],
+  },
+  {
+    id: 'somethinc-checkmate-lebaran',
+    brand: 'Somethinc',
+    title: 'Somethinc — Checkmate Lebaran',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-checkmate-lebaran-ugc-1',
+    ],
+  },
+  {
+    id: 'somethinc-blush',
+    brand: 'Somethinc',
+    title: 'Somethinc — Blush',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-blush-ugc-1',
+    ],
+  },
+  {
+    id: 'somethinc-bukber',
+    brand: 'Somethinc',
+    title: 'Somethinc — Bukber',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-bukber-ugc-1',
+      'somethinc-bukber-ugc-2',
+    ],
+  },
+  {
+    id: 'scarlett-ugc-general',
+    brand: 'Scarlett',
+    title: 'Scarlett — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'scarlett-ugc-general-1',
+    ],
+  },
+  {
+    id: 'pullman-hotel-ugc-general',
+    brand: 'Pullman Hotel',
+    title: 'Pullman Hotel — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'pullman-hotel-ugc-1',
+    ],
+  },
+  {
+    id: 'proem-ugc-general',
+    brand: 'Proem',
+    title: 'Proem — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'proem-ugc-1',
+    ],
+  },
+  {
+    id: 'ponds-micellar-water',
+    brand: 'Pond\'s',
+    title: 'Pond\'s — Micellar Water',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'ponds-micellar-water-ugc-1',
+    ],
+  },
+  {
+    id: 'ponds-event',
+    brand: 'Pond\'s',
+    title: 'Pond\'s — Event',
+    subtitle: 'Published content',
+    year: '2026',
+    sampleIds: [
+      'ponds-event-content-1',
+    ],
+  },
+  {
+    id: 'novo-ugc-general',
+    brand: 'Novo',
+    title: 'Novo — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'novo-ugc-1',
+    ],
+  },
+  {
+    id: 'maybelline-sky-high',
+    brand: 'Maybelline',
+    title: 'Maybelline — Sky High Mascara',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'maybelline-sky-high-ugc-1',
+    ],
+  },
+  {
+    id: 'loreal-eye-serum',
+    brand: 'L\'Oréal',
+    title: 'L\'Oréal — Eye Serum',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'loreal-eye-serum-ugc-1',
+    ],
+  },
+  {
+    id: 'lazada-ugc-general',
+    brand: 'Lazada',
+    title: 'Lazada — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'lazada-ugc-general-1',
+    ],
+  },
+  {
+    id: 'judydoll-lip-cream',
+    brand: 'Judydoll',
+    title: 'Judydoll — Lip Cream',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'judydoll-lip-cream-ugc-1',
+    ],
+  },
+  {
+    id: 'judydoll-eyeliner',
+    brand: 'Judydoll',
+    title: 'Judydoll — Eyeliner',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'judydoll-eyeliner-ugc-1',
+    ],
+  },
+  {
+    id: 'jacquelle-foundation',
+    brand: 'Jacquelle',
+    title: 'Jacquelle — Foundation',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'jacquelle-foundation-ugc-1',
+    ],
+  },
+  {
+    id: 'goute-ugc-general',
+    brand: 'Goute',
+    title: 'Goute — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'goute-ugc-1',
+    ],
+  },
+  {
+    id: 'garnier-vitamin-c',
+    brand: 'Garnier',
+    title: 'Garnier — Vitamin C',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'garnier-vitamin-c-ugc-1',
+      'garnier-vitamin-c-ugc-2',
+      'garnier-vitamin-c-ugc-3',
+    ],
+  },
+  {
+    id: 'garnier-uv-sunscreen-ugc',
+    brand: 'Garnier',
+    title: 'Garnier — UV Sunscreen',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'garnier-uv-sunscreen-ugc-ugc-1',
+      'garnier-uv-sunscreen-ugc-ugc-2',
+      'garnier-uv-sunscreen-ugc-ugc-3',
+    ],
+  },
+  {
+    id: 'garnier-sunscreen-mist',
+    brand: 'Garnier',
+    title: 'Garnier — Sunscreen Mist',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'garnier-sunscreen-mist-ugc-1',
+      'garnier-sunscreen-mist-ugc-2',
+    ],
+  },
+  {
+    id: 'garnier-micellar-water',
+    brand: 'Garnier',
+    title: 'Garnier — Micellar Water',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'garnier-micellar-water-ugc-1',
+      'garnier-micellar-water-ugc-2',
+    ],
+  },
+  {
+    id: 'garnier-green-academy',
+    brand: 'Garnier',
+    title: 'Garnier — Green Academy',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'garnier-green-academy-ugc-1',
+      'garnier-green-academy-ugc-2',
+    ],
+  },
+  {
+    id: 'esqa-concealer',
+    brand: 'ESQA',
+    title: 'ESQA — Concealer',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'esqa-concealer-ugc-1',
+    ],
+  },
+  {
+    id: 'elformula-sunscreen',
+    brand: 'Elformula',
+    title: 'Elformula — Sunscreen',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'elformula-sunscreen-ugc-1',
+    ],
+  },
+  {
+    id: 'dove-micellar-shampoo',
+    brand: 'Dove',
+    title: 'Dove — Micellar Shampoo',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'dove-micellar-shampoo-ugc-1',
     ],
   },
 ]

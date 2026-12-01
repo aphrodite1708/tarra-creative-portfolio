@@ -148,10 +148,24 @@ export const BRAND_LOGOS: Record<string, string> = {
   'Biolage':             '/brands/BIOLAGE LOGO.png',
   'Lifebuddy':           '/brands/lifebuddy logo.jpeg',
   'Focallure':           '/brands/focallure logo.png',
+  'Unilever':             '/brands/unilever logo.png',
+  'Somethinc':            '/brands/somethinc logo.png',
+  'Pullman Hotel':        '/brands/pullman hotel logo.png',
+  'Proem':                '/brands/proem logo.png',
+  'Novo':                 '/brands/novo logo.png',
+  'Goute':                '/brands/goute logo.png',
+  'Elformula':            '/brands/elformula logo.png',
 }
 
 // All brands for the showcase strip — ordered roughly by recency / prominence
 export const BRANDS_LIST: { name: string; logo: string }[] = [
+  { name: 'Unilever',       logo: '/brands/unilever logo.png' },
+  { name: 'Somethinc',      logo: '/brands/somethinc logo.png' },
+  { name: 'Pullman Hotel',  logo: '/brands/pullman hotel logo.png' },
+  { name: 'Proem',          logo: '/brands/proem logo.png' },
+  { name: 'Novo',           logo: '/brands/novo logo.png' },
+  { name: 'Goute',          logo: '/brands/goute logo.png' },
+  { name: 'Elformula',      logo: '/brands/elformula logo.png' },
   { name: 'Energen',             logo: '/brands/energen.png' },
   { name: 'Lux',                 logo: '/brands/lux.png' },
   { name: 'Skintific',           logo: '/brands/skintific.png' },

@@ -1,18 +1,12 @@
 import { motion } from 'framer-motion'
+import { SAMPLES } from '../data/samples'
+import SampleCard from './SampleCard'
 
 interface Props {
   onClose: () => void
 }
 
-// Placeholder slots — user will drop real screenshot images here
-const VIDEO_PLACEHOLDERS = [
-  { label: 'Reel · 729K views', brand: 'Safi Age Defy', note: 'Screenshot coming soon' },
-  { label: 'Reel · 271K plays', brand: 'Lazada × Keluarga Ada Aja', note: 'Screenshot coming soon' },
-  { label: 'Story · 82K views', brand: 'Sculpt Skin', note: 'Screenshot coming soon' },
-  { label: 'Reel · High-performing', brand: 'Skintific', note: 'Screenshot coming soon' },
-  { label: 'Reel · High-performing', brand: 'Embryolisse', note: 'Screenshot coming soon' },
-  { label: 'Reel · High-performing', brand: 'Beauty of Joseon', note: 'Screenshot coming soon' },
-]
+const PUBLISHED_CONTENT = SAMPLES.creator?.[3] ?? []
 
 export default function CreatorPage({ onClose }: Props) {
   return (
@@ -49,32 +43,21 @@ export default function CreatorPage({ onClose }: Props) {
         </div>
       </div>
 
-      {/* Video screenshot grid */}
+      {/* Published content grid */}
       <div className="creator-video-wall">
-        <div className="creator-video-label">High-performing content</div>
+        <div className="creator-video-label">Published content</div>
         <p className="creator-video-note-top">
-          Screenshots of published content with millions of views — coming soon.
+          Published creator content — click any card to play.
         </p>
-        <div className="creator-video-grid">
-          {VIDEO_PLACEHOLDERS.map((item, i) => (
+        <div className="samples-grid campaign-samples-grid">
+          {PUBLISHED_CONTENT.map((sample, i) => (
             <motion.div
-              key={i}
-              className="creator-video-card"
+              key={sample.id}
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.07, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ delay: i * 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="creator-video-thumb">
-                <div className="creator-video-thumb-inner">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.3">
-                    <polygon points="5,3 19,12 5,21" fill="currentColor" stroke="none" />
-                  </svg>
-                </div>
-              </div>
-              <div className="creator-video-info">
-                <span className="creator-video-brand">{item.brand}</span>
-                <span className="creator-video-stat">{item.label}</span>
-              </div>
+              <SampleCard sample={sample} accentColor="#7A5244" />
             </motion.div>
           ))}
         </div>
