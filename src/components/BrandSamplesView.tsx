@@ -13,6 +13,10 @@ import CaseStudyView from './CaseStudyView'
 interface Props {
   brandName: string
   onClose: () => void
+  /** Neighbours in the brand wall's reading order (see the numbers on the tiles). */
+  prevBrand?: string
+  nextBrand?: string
+  onNavigate?: (name: string) => void
 }
 
 function CollabLogo({ name }: { name: string }) {
@@ -114,7 +118,7 @@ function CampaignSection({
   )
 }
 
-export default function BrandSamplesView({ brandName, onClose }: Props) {
+export default function BrandSamplesView({ brandName, onClose, prevBrand, nextBrand, onNavigate }: Props) {
   const [logoFailed, setLogoFailed] = useState(false)
   const [activeCaseStudy, setActiveCaseStudy] = useState<string | null>(null)
 
@@ -156,6 +160,20 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
                 </svg>
                 All Brands
               </motion.button>
+              {(prevBrand || nextBrand) && (
+                <div className="brand-pager">
+                  {prevBrand && (
+                    <button type="button" className="brand-pager-btn" onClick={() => onNavigate?.(prevBrand)} aria-label={`Previous brand: ${prevBrand}`}>
+                      <span aria-hidden="true">←</span> {prevBrand}
+                    </button>
+                  )}
+                  {nextBrand && (
+                    <button type="button" className="brand-pager-btn" onClick={() => onNavigate?.(nextBrand)} aria-label={`Next brand: ${nextBrand}`}>
+                      {nextBrand} <span aria-hidden="true">→</span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             <div style={{ marginTop: 24, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 16 }}>

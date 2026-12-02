@@ -2987,3 +2987,28 @@ button, a { cursor: none; font-family: inherit; }
   z-index: 2;
 }
 .brand-logo-card--light .brand-num { background: var(--warm-ivory); color: var(--burgundy); }
+
+/* ─── Previous / next brand ───────────────────────────────────────── */
+.area-breadcrumb { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand-pager { display: flex; gap: 10px; flex-wrap: wrap; }
+.brand-pager-btn {
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--burgundy);
+  background: transparent;
+  color: var(--burgundy);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 260px;
+  transition: background 0.15s, color 0.15s;
+}
+.brand-pager-btn:hover { background: var(--burgundy); color: var(--warm-ivory); }
+.brand-pager-btn:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
+.brand-pager { margin-left: auto; }

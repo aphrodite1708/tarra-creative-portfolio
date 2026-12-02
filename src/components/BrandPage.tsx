@@ -34,6 +34,8 @@ export default function BrandPage({ onClose }: Props) {
   // Also include tier-1 brands not yet in BRAND_LOGOS (placeholder text)
   const tier1WithMissing = TIER_1.map(n => n)
   const numberOf = (tierOffset: number, i: number) => tierOffset + i + 1
+  const order = [...tier1WithMissing, ...tier2, ...tier3]
+  const idx = selectedBrand ? order.indexOf(selectedBrand) : -1
 
   return (
     <motion.div
@@ -213,6 +215,9 @@ export default function BrandPage({ onClose }: Props) {
             key={selectedBrand}
             brandName={selectedBrand}
             onClose={() => setSelectedBrand(null)}
+            prevBrand={idx > 0 ? order[idx - 1] : undefined}
+            nextBrand={idx >= 0 && idx < order.length - 1 ? order[idx + 1] : undefined}
+            onNavigate={setSelectedBrand}
           />
         )}
       </AnimatePresence>
