@@ -4116,7 +4116,9 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {
-  return BRAND_CAMPAIGNS.filter(c => c.brand === brandName)
+  return BRAND_CAMPAIGNS.filter(c => c.brand === brandName).sort(
+    (a, b) => Number(b.year) - Number(a.year),
+  )
 }
 
 // Returns deduplicated samples for a campaign, in definition order
