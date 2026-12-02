@@ -2,12 +2,13 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BRAND_LOGOS } from '../data/brands'
 import BrandSamplesView from './BrandSamplesView'
+import { isLightLogo } from '../data/logoMeta'
 
 // Size tiers — determines card/logo size
 const TIER_1 = [
   'Disney Cruise Line', "L'Oréal", 'Garnier', "Pond's", 'Maybelline', 'Make Over',
-  'Safi', 'Wardah', 'Lazada', 'Shopee', 'Lux', 'Dove', 'Paddle Pop', 'Hansaplast',
-  'Skintific', 'Erha', 'Bio-Oil', 'TIRTIR', 'Beauty of Joseon', 'Spotify', 'Google', 'Sushiro',
+  'Safi', 'Wardah', 'Lazada', 'Lux', 'Dove', 'Paddle Pop', 'Hansaplast',
+  'Skintific', 'Erha', 'Bio-Oil', 'TIRTIR', 'Beauty of Joseon', 'Spotify', 'Sushiro',
 ]
 
 const TIER_2 = [
@@ -32,6 +33,9 @@ export default function BrandPage({ onClose }: Props) {
 
   // Also include tier-1 brands not yet in BRAND_LOGOS (placeholder text)
   const tier1WithMissing = TIER_1.map(n => n)
+  const numberOf = (tierOffset: number, i: number) => tierOffset + i + 1
+  const order = [...tier1WithMissing, ...tier2, ...tier3]
+  const idx = selectedBrand ? order.indexOf(selectedBrand) : -1
 
   return (
     <motion.div
@@ -85,7 +89,7 @@ export default function BrandPage({ onClose }: Props) {
             {tier1WithMissing.map((name, i) => (
               <motion.div
                 key={name}
-                className="brand-logo-card brand-logo-card--t1"
+                className={`brand-logo-card brand-logo-card--t1${lightCard(name)}`}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
@@ -100,6 +104,7 @@ export default function BrandPage({ onClose }: Props) {
                 ) : (
                   <span className="brand-logo-name brand-logo-name--large">{name}</span>
                 )}
+                <span className="brand-num" aria-hidden="true">{numberOf(0, i)}</span>
                 <div className="brand-logo-hover-overlay">View work →</div>
               </motion.div>
             ))}
@@ -113,7 +118,7 @@ export default function BrandPage({ onClose }: Props) {
             {tier2.map((name, i) => (
               <motion.div
                 key={name}
-                className="brand-logo-card brand-logo-card--t2"
+                className={`brand-logo-card brand-logo-card--t2${lightCard(name)}`}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 + i * 0.04, duration: 0.4 }}
@@ -124,6 +129,7 @@ export default function BrandPage({ onClose }: Props) {
                 whileTap={{ scale: 0.97 }}
               >
                 <LogoCardImg name={name} />
+                <span className="brand-num" aria-hidden="true">{numberOf(tier1WithMissing.length, i)}</span>
                 <div className="brand-logo-hover-overlay">View work →</div>
               </motion.div>
             ))}
@@ -138,7 +144,7 @@ export default function BrandPage({ onClose }: Props) {
               {tier3.map((name, i) => (
                 <motion.div
                   key={name}
-                  className="brand-logo-card brand-logo-card--t3"
+                  className={`brand-logo-card brand-logo-card--t3${lightCard(name)}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.4 + i * 0.02, duration: 0.35 }}
@@ -149,7 +155,8 @@ export default function BrandPage({ onClose }: Props) {
                   whileTap={{ scale: 0.97 }}
                 >
                   <LogoCardImg name={name} />
-                  <div className="brand-logo-hover-overlay">View →</div>
+                  <span className="brand-num" aria-hidden="true">{numberOf(tier1WithMissing.length + tier2.length, i)}</span>
+                <div className="brand-logo-hover-overlay">View →</div>
                 </motion.div>
               ))}
             </div>
@@ -208,6 +215,9 @@ export default function BrandPage({ onClose }: Props) {
             key={selectedBrand}
             brandName={selectedBrand}
             onClose={() => setSelectedBrand(null)}
+            prevBrand={idx > 0 ? order[idx - 1] : undefined}
+            nextBrand={idx >= 0 && idx < order.length - 1 ? order[idx + 1] : undefined}
+            onNavigate={setSelectedBrand}
           />
         )}
       </AnimatePresence>
@@ -215,20 +225,11 @@ export default function BrandPage({ onClose }: Props) {
   )
 }
 
-// Logos whose ink is white/very pale — unreadable on the card's white background,
-// so they get a dark backdrop chip instead.
-const LIGHT_INK_LOGOS = new Set([
-  'TIRTIR', 'G2G', 'HighEnd × MNC', 'OMG', 'Sovia Jewelry',
-  'Grace and Glow', 'Kaila Beauté', 'The Originote',
-])
+const lightCard = (name: string) => (isLightLogo(BRAND_LOGOS[name]) ? ' brand-logo-card--light' : '')
 
 function LogoCardImg({ name }: { name: string }) {
   const [failed, setFailed] = useState(false)
   const src = BRAND_LOGOS[name]
   if (!src || failed) return <span className="brand-logo-name">{name}</span>
-  const img = <img src={src} alt={name} className="brand-logo-img" onError={() => setFailed(true)} />
-  if (LIGHT_INK_LOGOS.has(name)) {
-    return <div className="brand-logo-img-dark-chip">{img}</div>
-  }
-  return img
+  return <img src={src} alt={name} className="brand-logo-img" onError={() => setFailed(true)} />
 }

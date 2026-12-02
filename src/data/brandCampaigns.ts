@@ -11,6 +11,12 @@ export interface BrandCampaign {
   sampleIds: string[]
   /** Other brands this campaign was run in collaboration with — their logos render alongside the primary brand's. */
   collabBrands?: string[]
+  /** Optional manual pairing for multi-video campaigns: video sample id -> ids of the documents that belong to that video. */
+  unitDocs?: Record<string, string[]>
+  /** First-person 'what I did' blurb for this campaign. */
+  involvement?: string
+  /** True while the blurb is an unreviewed first-pass draft (shown flagged in dev, hidden from visitors until reviewed). */
+  involvementDraft?: boolean
 }
 
 export const BRAND_CAMPAIGNS: BrandCampaign[] = [

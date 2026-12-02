@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FOLDERS, type SectionId } from '../data/sections'
 import { BRANDS_LIST } from '../data/brands'
-import { PORTFOLIO_STATS, PRODUCT_CATEGORIES } from '../data/stats'
+import { PORTFOLIO_STATS, PRODUCT_CATEGORIES, CLIENT_TYPES, CALIBRATION_COPY } from '../data/stats'
+import { isLightLogo } from '../data/logoMeta'
 import SectionView from './SectionView'
 import AreaView from './AreaView'
 import CaseStudyView from './CaseStudyView'
 import BrandPage from './BrandPage'
 import CreatorPage from './CreatorPage'
+import IntroVideoPopup from './IntroVideoPopup'
 
 function formatCompact(n: number): string {
   if (n >= 1_000_000) return `${Math.round(n / 100_000) / 10}M+`
@@ -21,7 +23,7 @@ function GridLogo({ name, src }: { name: string; src: string }) {
   const [failed, setFailed] = useState(false)
   if (failed) return null
   return (
-    <div className="grid-logo-cell">
+    <div className={`grid-logo-cell${isLightLogo(src) ? ' grid-logo-cell--light' : ''}`}>
       <img src={src} alt={name} className="grid-logo" onError={() => setFailed(true)} />
     </div>
   )
@@ -109,6 +111,7 @@ export default function HomeArchive() {
 
   return (
     <div className="archive-root">
+      <IntroVideoPopup />
       {/* Hero column */}
       <div className="hero-overlay">
         <div className="hero-eyebrow">Creative Strategist</div>
@@ -117,9 +120,6 @@ export default function HomeArchive() {
           <span className="hero-name-last">Ananda</span>
         </h1>
         <p className="hero-quote">"Understanding people.<br />Developing ideas.<br />Creating work that connects."</p>
-        <p className="hero-welcome">
-          Welcome to my creative portfolio — a collection of brand campaigns, creator strategy, and content work.
-        </p>
 
         <div className="hero-stats">
           <div className="hero-stat">
@@ -143,11 +143,26 @@ export default function HomeArchive() {
           <div className="hero-stats-draft-note">Draft figures — pending final sign-off</div>
         )}
 
-        <div className="hero-categories">
-          {PRODUCT_CATEGORIES.map(cat => (
-            <span key={cat} className="hero-category-chip">{cat}</span>
-          ))}
-        </div>
+        <dl className="hero-lines">
+          <div className="hero-line">
+            <dt>works with</dt>
+            <dd>{PRODUCT_CATEGORIES.join(' · ')}</dd>
+          </div>
+          {CLIENT_TYPES.length > 0 && (
+            <div className="hero-line">
+              <dt>client types</dt>
+              <dd>{CLIENT_TYPES.join(' · ')}</dd>
+            </div>
+          )}
+        </dl>
+
+        {CALIBRATION_COPY && (
+          <div className="hero-calibration">
+            <span className="tile-tape hero-calibration-tape" aria-hidden="true" />
+            <b>How to read these numbers</b>
+            <p>{CALIBRATION_COPY}</p>
+          </div>
+        )}
 
         <div className="hero-photo-wrap">
           <div className="polaroid-clip">

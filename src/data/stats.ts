@@ -35,3 +35,18 @@ export const PRODUCT_CATEGORIES = [
   'Hospitality & Travel',
   'Tech & Entertainment',
 ]
+
+// Who the work was done for. Draft wording derived from the brand roster (global FMCG groups such as Unilever
+// and L'Oréal, local beauty labels, banks such as BCA, marketplaces such as Lazada); confirm before sign-off.
+export const CLIENT_TYPES = [
+  'Global FMCG groups',
+  'Local beauty brands',
+  'Banks & finance',
+  'Marketplaces & e-commerce',
+  'Travel & entertainment',
+]
+
+// "How to read these numbers" note on the home page. Leave empty until you have the final wording; an empty
+// string renders nothing. Suggested points: the figures are organic and creator-led (not paid media), the
+// creator-management context, and the full-time commitment.
+export const CALIBRATION_COPY = ''

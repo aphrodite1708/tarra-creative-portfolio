@@ -2673,7 +2673,7 @@ export const SAMPLES: Partial<Record<SectionId, Record<number, Sample[]>>> = {
         title: 'Disney Cruise Line — Creator Data Collection',
         brand: 'Disney Cruise Line',
         type: 'pdf',
-        file: '/samples/campaigns/disney-cruise-line-data-collection.docx',
+        file: '/samples/campaigns/disney-cruise-line-data-collection.pdf',
         description: 'Creator data collection document for the Disney Cruise Line campaign — tracking creator deliverables, posting data, and campaign performance inputs.',
         year: '2024',
       },
