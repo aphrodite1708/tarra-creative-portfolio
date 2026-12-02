@@ -31,7 +31,11 @@ export default function AssetModal({ asset, onClose }: Props) {
   if (isVideoLike) {
     boxModifier = 'video'
     body = (
-      <div className="asset-modal-frame-wrap asset-modal-frame-wrap--video">
+      <div
+        className="asset-modal-frame-wrap asset-modal-frame-wrap--video"
+        onMouseEnter={() => window.dispatchEvent(new Event('app:cursor-hide'))}
+        onMouseLeave={e => window.dispatchEvent(new CustomEvent('app:cursor-show', { detail: { x: e.clientX, y: e.clientY } }))}
+      >
         <iframe src={driveEmbed!} className="asset-modal-iframe" allow="autoplay" allowFullScreen />
       </div>
     )
