@@ -134,6 +134,9 @@ export default function BrandSamplesView({ brandName, onClose, prevBrand, nextBr
   const ungrouped = allSamples.filter(s => !coveredIds.has(s.id))
 
   const totalCount = allSamples.length
+  const videoCount = allSamples.filter(isVideoSample).length
+  const docCount = totalCount - videoCount
+  const countText = `${totalCount} asset${totalCount !== 1 ? 's' : ''} · ${videoCount} video${videoCount !== 1 ? 's' : ''} · ${docCount} document${docCount !== 1 ? 's' : ''}`
 
   return (
     <>
@@ -192,8 +195,8 @@ export default function BrandSamplesView({ brandName, onClose, prevBrand, nextBr
             <h2 className="area-overlay-title" style={{ marginTop: 6 }}>Campaign Work</h2>
             <p className="area-overlay-desc" style={{ marginTop: 4 }}>
               {definedCampaigns.length > 0
-                ? `${definedCampaigns.length} campaign${definedCampaigns.length > 1 ? 's' : ''} · ${totalCount} file${totalCount !== 1 ? 's' : ''}`
-                : `${totalCount} file${totalCount !== 1 ? 's' : ''}`}
+                ? `${definedCampaigns.length} campaign${definedCampaigns.length > 1 ? 's' : ''} · ${countText}`
+                : countText}
             </p>
             <div className="workflow-header">
               <WorkflowStrip />

@@ -53,6 +53,11 @@ const drive = samples.filter(s => s.url && /drive\.google|docs\.google/.test(s.u
 const nonStandardDrive = drive.filter(s => !/\/file\/d\/[^/]+\/(view|preview)/.test(s.url))
 const otherHosts = samples.filter(s => s.url && !/drive\.google|docs\.google/.test(s.url)).map(s => ({ id: s.id, url: s.url }))
 
+const registeredFiles = new Set(samples.flatMap(s => [s.file, s.thumbnail]).filter(Boolean))
+const walk = d => fs.existsSync(d) ? fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]) : []
+const diskFiles = walk(path.join(root, 'public/samples')).map(f => '/' + path.relative(path.join(root, 'public'), f).split(path.sep).join('/')).filter(f => !f.endsWith('.DS_Store'))
+const unregisteredFiles = diskFiles.filter(f => !registeredFiles.has(f))
+
 const brandCounts = {}
 for (const c of campaigns) {
   const b = (brandCounts[c.brand] ??= { campaigns: 0, assets: 0, video: 0, pdf: 0, image: 0, other: 0 })
@@ -70,7 +75,7 @@ for (const c of campaigns) {
 
 const report = {
   totals: { samples: samples.length, campaigns: campaigns.length, brands: Object.keys(brandCounts).length, driveMedia: drive.filter(s => s.type !== 'pdf' && s.type !== 'image').length },
-  dupIds, missingFiles: missingFiles.map(s => ({ id: s.id, file: s.file })),
+  unregisteredFiles, dupIds, missingFiles: missingFiles.map(s => ({ id: s.id, file: s.file })),
   missingThumbs: missingThumbs.map(s => ({ id: s.id, thumbnail: s.thumbnail })),
   dangling, unreferenced: unreferenced.map(s => s.id), multiCampaign,
   nonStandardDrive: nonStandardDrive.map(s => ({ id: s.id, url: s.url })), otherHosts,
@@ -82,8 +87,9 @@ if (outIdx > -1) fs.writeFileSync(process.argv[outIdx + 1], JSON.stringify(repor
 console.log(JSON.stringify({
   totals: report.totals,
   dupIds: dupIds.length, missingFiles: missingFiles.length, missingThumbs: missingThumbs.length,
-  dangling: dangling.length, unreferenced: unreferenced.length, multiCampaign: multiCampaign.length,
+  unregisteredFiles: unregisteredFiles.length, dangling: dangling.length, unreferenced: unreferenced.length, multiCampaign: multiCampaign.length,
   nonStandardDrive: nonStandardDrive.length, otherHosts: otherHosts.length,
 }, null, 2))
+for (const f of unregisteredFiles.slice(0, 20)) console.log('unregisteredFile', f)
 for (const k of ['missingFiles', 'dangling', 'nonStandardDrive']) for (const r of report[k].slice(0, 20)) console.log(k, JSON.stringify(r))
 process.exitCode = dupIds.length + missingFiles.length + dangling.length ? 1 : 0
