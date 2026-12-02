@@ -45,3 +45,8 @@ export const CLIENT_TYPES = [
   'Marketplaces & e-commerce',
   'Travel & entertainment',
 ]
+
+// "How to read these numbers" note on the home page. Leave empty until you have the final wording; an empty
+// string renders nothing. Suggested points: the figures are organic and creator-led (not paid media), the
+// creator-management context, and the full-time commitment.
+export const CALIBRATION_COPY = ''

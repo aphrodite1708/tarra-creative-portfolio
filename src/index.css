@@ -3024,3 +3024,21 @@ button, a { cursor: none; font-family: inherit; }
 }
 .hero-line dt { font-family: var(--font-handwriting); font-size: 19px; line-height: 1.1; color: var(--burgundy); }
 .hero-line dd { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--espresso); }
+
+/* ─── Hero: 'how to read these numbers' note (renders only when text is supplied) ─── */
+.hero-calibration {
+  position: relative;
+  max-width: 340px;
+  margin: -14px 0 34px;
+  padding: 12px 14px;
+  background: rgba(255, 253, 249, 0.7);
+  border: 2px dashed var(--muted-rose);
+  border-radius: 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--espresso);
+  pointer-events: auto;
+}
+.hero-calibration b { color: var(--burgundy); }
+.hero-calibration p { margin: 4px 0 0; }
+.hero-calibration-tape { left: 20px; top: -10px; }

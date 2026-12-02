@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FOLDERS, type SectionId } from '../data/sections'
 import { BRANDS_LIST } from '../data/brands'
-import { PORTFOLIO_STATS, PRODUCT_CATEGORIES, CLIENT_TYPES } from '../data/stats'
+import { PORTFOLIO_STATS, PRODUCT_CATEGORIES, CLIENT_TYPES, CALIBRATION_COPY } from '../data/stats'
 import { isLightLogo } from '../data/logoMeta'
 import SectionView from './SectionView'
 import AreaView from './AreaView'
@@ -153,6 +153,14 @@ export default function HomeArchive() {
             </div>
           )}
         </dl>
+
+        {CALIBRATION_COPY && (
+          <div className="hero-calibration">
+            <span className="tile-tape hero-calibration-tape" aria-hidden="true" />
+            <b>How to read these numbers</b>
+            <p>{CALIBRATION_COPY}</p>
+          </div>
+        )}
 
         <div className="hero-photo-wrap">
           <div className="polaroid-clip">
