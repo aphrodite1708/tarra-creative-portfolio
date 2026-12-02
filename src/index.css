@@ -3099,3 +3099,23 @@ button, a { cursor: none; font-family: inherit; }
 .creator-case-text b { color: var(--burgundy); }
 @media (max-width: 700px) { .creator-case-wrap { padding: 24px 16px 0; } }
 @media (prefers-reduced-motion: reduce) { .creator-case { transform: none; } }
+
+/* ─── Contrast pass: secondary text uses a readable ink, never a faded one ─── */
+:root { --ink-soft: #6b5a55; }
+
+.brand-page-overlay .page-header-eyebrow { color: var(--burgundy); opacity: 0.85; }
+.brand-page-overlay .page-header-title { color: var(--burgundy); }
+.brand-page-overlay .page-header-intro { color: var(--burgundy); }
+.creator-page-overlay .page-header-eyebrow { color: rgba(247, 241, 233, 0.9); }
+.creator-page-overlay .page-header-intro { color: rgba(247, 241, 233, 0.95); }
+
+.brand-logo-instruction { color: var(--ink-soft); opacity: 1; }
+.brand-logo-section-label { color: var(--ink-soft); opacity: 1; font-size: 11px; }
+.campaign-section-year { color: var(--ink-soft); }
+.campaign-section-subtitle { color: var(--ink-soft); font-size: 12px; }
+.creator-video-label { color: var(--ink-soft); opacity: 1; font-size: 11px; }
+.creator-video-note-top { color: var(--ink-soft); opacity: 1; }
+.sample-card-year { color: var(--ink-soft); opacity: 1; }
+.hero-stats-draft-note { color: var(--burgundy); opacity: 0.8; }
+.hero-stat-label { color: var(--ink-soft); opacity: 1; }
+.campaign-collab-x { color: var(--ink-soft); }

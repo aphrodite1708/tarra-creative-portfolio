@@ -115,7 +115,7 @@ export default function SampleCard({ sample, accentColor, onCaseStudyOpen }: Pro
           <div className="sample-card-link-body">
             <div className="sample-card-link-meta">
               <span className="sample-card-link-badge">Published UGC</span>
-              {sample.year && <span className="sample-card-year" style={{ opacity: 0.5 }}>{sample.year}</span>}
+              {sample.year && <span className="sample-card-year">{sample.year}</span>}
             </div>
             <h4 className="sample-card-title" style={{ fontSize: '0.9rem' }}>{sample.title}</h4>
             <span className="sample-card-link-cta">Play video ▶</span>
