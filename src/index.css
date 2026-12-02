@@ -2966,3 +2966,24 @@ button, a { cursor: none; font-family: inherit; }
 .involvement-draft { font-family: var(--font-sans); font-size: 12px; color: #6b5a55; }
 @media (max-width: 700px) { .involvement-note { margin-left: 0; } }
 @media (prefers-reduced-motion: reduce) { .involvement-note { transform: none; } }
+
+/* ─── Brand tile numbers (reading order: left to right, top to bottom) ─── */
+.brand-num {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--burgundy);
+  color: var(--warm-ivory);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+  z-index: 2;
+}
+.brand-logo-card--light .brand-num { background: var(--warm-ivory); color: var(--burgundy); }

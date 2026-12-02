@@ -33,6 +33,7 @@ export default function BrandPage({ onClose }: Props) {
 
   // Also include tier-1 brands not yet in BRAND_LOGOS (placeholder text)
   const tier1WithMissing = TIER_1.map(n => n)
+  const numberOf = (tierOffset: number, i: number) => tierOffset + i + 1
 
   return (
     <motion.div
@@ -101,6 +102,7 @@ export default function BrandPage({ onClose }: Props) {
                 ) : (
                   <span className="brand-logo-name brand-logo-name--large">{name}</span>
                 )}
+                <span className="brand-num" aria-hidden="true">{numberOf(0, i)}</span>
                 <div className="brand-logo-hover-overlay">View work →</div>
               </motion.div>
             ))}
@@ -125,6 +127,7 @@ export default function BrandPage({ onClose }: Props) {
                 whileTap={{ scale: 0.97 }}
               >
                 <LogoCardImg name={name} />
+                <span className="brand-num" aria-hidden="true">{numberOf(tier1WithMissing.length, i)}</span>
                 <div className="brand-logo-hover-overlay">View work →</div>
               </motion.div>
             ))}
@@ -150,7 +153,8 @@ export default function BrandPage({ onClose }: Props) {
                   whileTap={{ scale: 0.97 }}
                 >
                   <LogoCardImg name={name} />
-                  <div className="brand-logo-hover-overlay">View →</div>
+                  <span className="brand-num" aria-hidden="true">{numberOf(tier1WithMissing.length + tier2.length, i)}</span>
+                <div className="brand-logo-hover-overlay">View →</div>
                 </motion.div>
               ))}
             </div>
