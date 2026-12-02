@@ -117,10 +117,10 @@ export function DocGrid({ docs, onCaseStudyOpen }: { docs: Sample[]; onCaseStudy
   )
 }
 
-export function CampaignUnitView({ unit, onCaseStudyOpen }: { unit: CampaignUnit; onCaseStudyOpen?: (id: string) => void }) {
+export function CampaignUnitView({ unit, compact, onCaseStudyOpen }: { unit: CampaignUnit; compact?: boolean; onCaseStudyOpen?: (id: string) => void }) {
   const many = unit.docs.length > 3
   return (
-    <div className={`campaign-unit${unit.docs.length === 0 ? ' campaign-unit--solo' : ''}`}>
+    <div className={`campaign-unit${unit.docs.length === 0 ? ' campaign-unit--solo' : ''}${compact ? ' campaign-unit--compact' : ''}`}>
       <VideoTile sample={unit.video} />
       {unit.docs.length > 0 && (
         <div className={`campaign-unit-docs${many ? ' campaign-unit-docs--many' : ''}`}>

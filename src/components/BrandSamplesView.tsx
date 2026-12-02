@@ -77,10 +77,28 @@ function CampaignSection({
       </div>
 
       <div className="campaign-body">
-        <DocGrid docs={layout.shared} onCaseStudyOpen={onCaseStudyOpen} />
-        {layout.units.map(unit => (
-          <CampaignUnitView key={unit.video.id} unit={unit} onCaseStudyOpen={onCaseStudyOpen} />
-        ))}
+        {layout.units.length > 1 ? (
+          <>
+            {layout.shared.length > 0 && (
+              <div className="shared-docs">
+                <span className="shared-docs-stamp">shared by all videos</span>
+                <DocGrid docs={layout.shared} onCaseStudyOpen={onCaseStudyOpen} />
+              </div>
+            )}
+            <div className="units-grid">
+              {layout.units.map(unit => (
+                <CampaignUnitView key={unit.video.id} unit={unit} compact onCaseStudyOpen={onCaseStudyOpen} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <DocGrid docs={layout.shared} onCaseStudyOpen={onCaseStudyOpen} />
+            {layout.units.map(unit => (
+              <CampaignUnitView key={unit.video.id} unit={unit} onCaseStudyOpen={onCaseStudyOpen} />
+            ))}
+          </>
+        )}
         <DocGrid docs={layout.docsOnly} onCaseStudyOpen={onCaseStudyOpen} />
       </div>
     </div>

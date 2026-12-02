@@ -2900,3 +2900,49 @@ button, a { cursor: none; font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .video-tile, .doc-tile:nth-child(odd), .doc-tile:nth-child(even) { transform: none; }
 }
+
+/* ─── Multi-video campaigns: a grid of video units with a shared-documents strip ─── */
+.shared-docs {
+  position: relative;
+  max-width: 980px;
+  padding: 18px 18px 16px;
+  border: 1.5px dashed var(--muted-rose);
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.6);
+}
+.shared-docs-stamp {
+  display: inline-block;
+  margin-bottom: 12px;
+  border: 2px solid var(--burgundy);
+  color: var(--burgundy);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 3px;
+  transform: rotate(-3deg);
+  text-transform: uppercase;
+}
+.shared-docs .doc-grid { max-width: none; }
+
+.units-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 34px 30px;
+  align-items: flex-start;
+}
+.campaign-unit--compact {
+  grid-template-columns: 150px minmax(0, 300px);
+  max-width: none;
+}
+.campaign-unit--compact.campaign-unit--solo { grid-template-columns: 150px; }
+.campaign-unit--compact .doc-tile { min-height: 76px; padding: 10px 12px; }
+.campaign-unit--compact .doc-tile-thumb { width: 48px; height: 64px; }
+.campaign-unit--compact .doc-tile-name { font-size: 13px; -webkit-line-clamp: 2; }
+.campaign-unit--compact .campaign-unit-docs { align-content: start; grid-auto-rows: auto; }
+
+@media (max-width: 700px) {
+  .campaign-unit--compact { grid-template-columns: 1fr; }
+  .campaign-unit--compact.campaign-unit--solo { grid-template-columns: 150px; }
+  .campaign-unit--compact .video-tile { max-width: 160px; }
+}
