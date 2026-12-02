@@ -3075,3 +3075,27 @@ button, a { cursor: none; font-family: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .intro-card { animation: none; transform: none; }
 }
+
+/* ─── Creator case study (renders only when data is supplied) ─── */
+.creator-case-wrap:empty { display: none; }
+.creator-case-wrap { padding: 32px 60px 0; }
+.creator-case {
+  position: relative;
+  max-width: 760px;
+  padding: 22px 24px;
+  background: #fffdf9;
+  color: var(--espresso);
+  border-radius: 12px;
+  box-shadow: 0 1px 0 rgba(48, 35, 35, 0.06), 0 6px 14px rgba(48, 35, 35, 0.1);
+  transform: rotate(-0.4deg);
+}
+.creator-case-tape { left: 40px; top: -10px; }
+.creator-case-title { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 800; margin: 0 0 14px; }
+.creator-case-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.creator-case-figure { padding: 12px; border: 2px dashed var(--muted-rose); border-radius: 10px; text-align: center; }
+.creator-case-figure b { display: block; font-family: var(--font-serif); font-size: 1.6rem; color: var(--burgundy); }
+.creator-case-figure span { font-size: 12px; color: #6b5a55; }
+.creator-case-text { font-size: 14px; line-height: 1.6; margin: 8px 0 0; }
+.creator-case-text b { color: var(--burgundy); }
+@media (max-width: 700px) { .creator-case-wrap { padding: 24px 16px 0; } }
+@media (prefers-reduced-motion: reduce) { .creator-case { transform: none; } }
