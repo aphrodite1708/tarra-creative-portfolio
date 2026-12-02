@@ -2136,7 +2136,7 @@ button, a { cursor: none; font-family: inherit; }
   align-items: center;
   position: relative;
   flex-shrink: 0;
-  min-width: 72px;
+  width: 92px;
 }
 
 .workflow-line {
@@ -2147,7 +2147,6 @@ button, a { cursor: none; font-family: inherit; }
   height: 1.5px;
   background: #641F36;
   opacity: 0.3;
-  transform: translateX(-50%);
   z-index: 0;
 }
 
@@ -2486,7 +2485,7 @@ button, a { cursor: none; font-family: inherit; }
 
 /* ─── Workflow strip — bigger ────────────────────────────────── */
 .workflow-step {
-  min-width: 84px;
+  width: 104px;
 }
 
 .workflow-dot {
@@ -2509,7 +2508,7 @@ button, a { cursor: none; font-family: inherit; }
   .campaign-section-header { padding: 24px 16px 16px; }
   .campaign-samples-grid { padding: 0 16px; }
 
-  .workflow-step { min-width: 68px; }
+  .workflow-step { width: 80px; }
   .workflow-label { font-size: 9px; }
 
   .asset-modal-box--video,
