@@ -2241,76 +2241,93 @@ button, a { cursor: none; font-family: inherit; }
 .asset-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(10, 8, 8, 0.6);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(48, 35, 35, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   z-index: 10000;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 20px;
+  animation: asset-modal-fade 220ms ease-out both;
 }
+.asset-modal-overlay.is-closing { animation: asset-modal-fade-out 180ms ease-in both; }
 
 .asset-modal-box {
-  background: #1a1a1a;
-  border-radius: 16px;
+  background: #fffdf9;
+  color: #302323;
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(48, 35, 35, 0.35);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
-  padding: 18px 18px 14px;
-  gap: 14px;
-  max-height: 90vh;
+  padding: 16px 16px 14px;
+  gap: 12px;
+  max-height: 92vh;
+  animation: asset-modal-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.asset-modal-overlay.is-closing .asset-modal-box { animation: asset-modal-pop-out 180ms ease-in both; }
+
+/* Fixed, predictable sizes per asset type */
+.asset-modal-box--video { width: min(92vw, calc((88vh - 90px) * 0.5625 + 32px), 440px); }
+.asset-modal-box--image { width: min(92vw, 820px); }
+.asset-modal-box--doc   { width: min(94vw, 960px); height: 88vh; }
+
+@keyframes asset-modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes asset-modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes asset-modal-pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes asset-modal-pop-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(6px) scale(0.98); } }
+
+.asset-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
-.asset-modal-box--video { width: min(92vw, 420px); }
-.asset-modal-box--image { width: min(92vw, 820px); }
-.asset-modal-box--doc   { width: min(94vw, 960px); height: 85vh; }
-
 .asset-modal-close {
-  position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 10;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.15);
-  color: #fff;
-  border: none;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #641F36;
+  border: 1.5px solid #641F36;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
-.asset-modal-close:hover { background: rgba(255,255,255,0.25); }
+.asset-modal-close:hover { background: #641F36; color: #F7F1E9; }
+.asset-modal-close:focus-visible,
+.asset-modal-retry:focus-visible,
+.pdf-viewer-nav-btn:focus-visible { outline: 2px solid #641F36; outline-offset: 2px; }
 
 .asset-modal-title {
-  padding: 0 36px 0 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: rgba(255,255,255,0.7);
-  letter-spacing: 0.02em;
-  line-height: 1.4;
-  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #302323;
+  line-height: 1.35;
 }
 
 .asset-modal-frame-wrap {
   position: relative;
   width: 100%;
-  background: #000;
+  background: #1a1414;
   border-radius: 8px;
   overflow: hidden;
 }
 .asset-modal-frame-wrap--video { aspect-ratio: 9/16; }
-.asset-modal-frame-wrap--doc { flex: 1; min-height: 0; }
+.asset-modal-frame-wrap--doc { flex: 1; min-height: 0; background: #EDE1D2; }
 .asset-modal-frame-wrap--image {
-  background: #0d0d0d;
+  background: #EDE1D2;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 8px;
+  min-height: 240px;
 }
 
 .asset-modal-iframe {
@@ -2320,20 +2337,86 @@ button, a { cursor: none; font-family: inherit; }
   height: 100%;
   border: none;
   background: #fff;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
 }
+.asset-modal-iframe.is-ready { opacity: 1; }
 
 .asset-modal-image {
   max-width: 100%;
   max-height: 72vh;
   object-fit: contain;
   border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
 }
+.asset-modal-image.is-ready { opacity: 1; }
 
-.asset-modal-empty {
-  padding: 32px;
+/* Skeleton shaped like the final content (aspect reserved by the wrapper) */
+.asset-modal-skeleton {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(90deg, #efe4e6, #f8eef0, #efe4e6);
+  background-size: 200% 100%;
+  animation: asset-modal-shimmer 1.4s ease-in-out infinite;
+  z-index: 2;
+}
+.asset-modal-skeleton-label {
+  font-family: var(--font-handwriting);
+  font-size: 26px;
+  color: #641F36;
+}
+@keyframes asset-modal-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.asset-modal-failed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
   text-align: center;
+  background: #fffdf9;
+  border: 2px dashed #B98791;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #302323;
+  z-index: 2;
+}
+.asset-modal-stamp {
+  display: inline-block;
+  border: 2px solid #641F36;
+  color: #641F36;
+  font-weight: 800;
+  letter-spacing: 0.14em;
   font-size: 13px;
-  color: rgba(255,255,255,0.5);
+  padding: 4px 10px;
+  border-radius: 3px;
+  transform: rotate(-3deg);
+  text-transform: uppercase;
+}
+.asset-modal-retry {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  border: 1.5px solid #641F36;
+  background: transparent;
+  color: #641F36;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.asset-modal-retry:hover { background: #641F36; color: #F7F1E9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .asset-modal-box, .asset-modal-overlay.is-closing .asset-modal-box { animation: none; }
+  .asset-modal-skeleton { animation: none; }
 }
 
 /* ─── PDF viewer (canvas-rendered — no native download/print toolbar) ── */
@@ -2351,30 +2434,18 @@ button, a { cursor: none; font-family: inherit; }
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  background: #e8e4df;
+  background: #EDE1D2;
   padding: 12px;
   position: relative;
 }
 
 .pdf-viewer-canvas {
   max-width: 100%;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  box-shadow: 0 2px 12px rgba(48,35,35,0.25);
   background: #fff;
+  opacity: 0;
 }
-
-.pdf-viewer-spinner {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
-  border-radius: 50%;
-  border: 3px solid rgba(100,31,54,0.15);
-  border-top-color: rgba(100,31,54,0.6);
-  animation: pdf-viewer-spin 0.8s linear infinite;
-}
-@keyframes pdf-viewer-spin { to { transform: rotate(360deg); } }
+.pdf-viewer-canvas.is-ready { opacity: 1; }
 
 .pdf-viewer-nav {
   flex-shrink: 0;
@@ -2383,52 +2454,45 @@ button, a { cursor: none; font-family: inherit; }
   align-items: center;
   justify-content: center;
   gap: 16px;
-  padding: 10px;
-  background: #1a1a1a;
+  padding: 8px;
+  background: #fffdf9;
 }
 
 .pdf-viewer-nav-btn {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: none;
-  background: rgba(255,255,255,0.12);
-  color: #fff;
-  font-size: 16px;
-  cursor: pointer;
+  border: 1.5px solid #641F36;
+  background: transparent;
+  color: #641F36;
+  font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
-.pdf-viewer-nav-btn:hover:not(:disabled) { background: rgba(255,255,255,0.22); }
-.pdf-viewer-nav-btn:disabled { opacity: 0.3; cursor: default; }
+.pdf-viewer-nav-btn:hover:not(:disabled) { background: #641F36; color: #F7F1E9; }
+.pdf-viewer-nav-btn:disabled { opacity: 0.3; }
 
 .pdf-viewer-nav-label {
-  font-size: 12px;
-  color: rgba(255,255,255,0.7);
+  font-size: 13px;
+  font-weight: 700;
+  color: #302323;
   letter-spacing: 0.02em;
-  min-width: 48px;
+  min-width: 56px;
   text-align: center;
 }
 
 .pdf-viewer-nav-hint {
   position: absolute;
   right: 14px;
-  font-size: 10.5px;
-  color: rgba(255,255,255,0.35);
+  font-size: 11px;
+  color: #6b5a55;
   letter-spacing: 0.01em;
 }
 
 @media (max-width: 640px) {
   .pdf-viewer-nav-hint { display: none; }
-}
-
-.pdf-viewer-error {
-  padding: 32px;
-  text-align: center;
-  font-size: 13px;
-  color: rgba(255,255,255,0.5);
 }
 
 /* ─── UGC card thumbnail ─────────────────────────────────────── */
