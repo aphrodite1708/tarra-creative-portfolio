@@ -3012,3 +3012,15 @@ button, a { cursor: none; font-family: inherit; }
 .brand-pager-btn:hover { background: var(--burgundy); color: var(--warm-ivory); }
 .brand-pager-btn:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 2px; }
 .brand-pager { margin-left: auto; }
+
+/* ─── Hero: categories and client types as handwritten-labelled lines ─── */
+.hero-lines { margin: 0 0 36px; max-width: 340px; pointer-events: auto; }
+.hero-line {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 8px;
+  padding: 6px 0;
+  border-bottom: 1px dotted var(--soft-taupe);
+}
+.hero-line dt { font-family: var(--font-handwriting); font-size: 19px; line-height: 1.1; color: var(--burgundy); }
+.hero-line dd { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--espresso); }

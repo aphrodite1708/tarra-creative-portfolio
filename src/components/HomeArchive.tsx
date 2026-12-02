@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FOLDERS, type SectionId } from '../data/sections'
 import { BRANDS_LIST } from '../data/brands'
-import { PORTFOLIO_STATS, PRODUCT_CATEGORIES } from '../data/stats'
+import { PORTFOLIO_STATS, PRODUCT_CATEGORIES, CLIENT_TYPES } from '../data/stats'
 import { isLightLogo } from '../data/logoMeta'
 import SectionView from './SectionView'
 import AreaView from './AreaView'
@@ -141,11 +141,18 @@ export default function HomeArchive() {
           <div className="hero-stats-draft-note">Draft figures — pending final sign-off</div>
         )}
 
-        <div className="hero-categories">
-          {PRODUCT_CATEGORIES.map(cat => (
-            <span key={cat} className="hero-category-chip">{cat}</span>
-          ))}
-        </div>
+        <dl className="hero-lines">
+          <div className="hero-line">
+            <dt>works with</dt>
+            <dd>{PRODUCT_CATEGORIES.join(' · ')}</dd>
+          </div>
+          {CLIENT_TYPES.length > 0 && (
+            <div className="hero-line">
+              <dt>client types</dt>
+              <dd>{CLIENT_TYPES.join(' · ')}</dd>
+            </div>
+          )}
+        </dl>
 
         <div className="hero-photo-wrap">
           <div className="polaroid-clip">
