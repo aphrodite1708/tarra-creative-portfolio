@@ -59,7 +59,7 @@ for (const name of mine) {
           await page.waitForFunction(() => {
             const c = document.querySelector('.asset-modal-box canvas'); const im = document.querySelector('.asset-modal-box img.asset-modal-image')
             return (c && c.width > 300) || (im && im.complete && im.naturalWidth > 0) || document.querySelector('.asset-modal-empty')
-          }, { timeout: 15000 })
+          }, null, { timeout: 15000 })
         } else await page.waitForTimeout(400)
         if (await page.$('.asset-modal-empty')) status = 'preview-unavailable'
         await page.keyboard.press('Escape').catch(() => {})
