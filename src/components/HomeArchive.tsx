@@ -2,11 +2,18 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FOLDERS, type SectionId } from '../data/sections'
 import { BRANDS_LIST } from '../data/brands'
+import { PORTFOLIO_STATS, PRODUCT_CATEGORIES } from '../data/stats'
 import SectionView from './SectionView'
 import AreaView from './AreaView'
 import CaseStudyView from './CaseStudyView'
 import BrandPage from './BrandPage'
 import CreatorPage from './CreatorPage'
+
+function formatCompact(n: number): string {
+  if (n >= 1_000_000) return `${Math.round(n / 100_000) / 10}M+`
+  if (n >= 1_000) return `${Math.round(n / 100) / 10}K+`
+  return `${n}`
+}
 
 type Panel = 'brand' | 'creator'
 
@@ -113,6 +120,34 @@ export default function HomeArchive() {
         <p className="hero-welcome">
           Welcome to my creative portfolio — a collection of brand campaigns, creator strategy, and content work.
         </p>
+
+        <div className="hero-stats">
+          <div className="hero-stat">
+            <span className="hero-stat-number">{formatCompact(PORTFOLIO_STATS.totalViews)}</span>
+            <span className="hero-stat-label">Views generated</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-number">{formatCompact(PORTFOLIO_STATS.totalReach)}</span>
+            <span className="hero-stat-label">Accounts reached</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-number">{PORTFOLIO_STATS.distinctBrands}</span>
+            <span className="hero-stat-label">Brands worked with</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-number">{PORTFOLIO_STATS.totalCampaigns}</span>
+            <span className="hero-stat-label">Campaigns delivered</span>
+          </div>
+        </div>
+        {PORTFOLIO_STATS.isDraft && (
+          <div className="hero-stats-draft-note">Draft figures — pending final sign-off</div>
+        )}
+
+        <div className="hero-categories">
+          {PRODUCT_CATEGORIES.map(cat => (
+            <span key={cat} className="hero-category-chip">{cat}</span>
+          ))}
+        </div>
 
         <div className="hero-photo-wrap">
           <div className="polaroid-clip">
