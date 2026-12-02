@@ -46,10 +46,10 @@ for (const name of mine) {
     rec.campaigns = rec.years.length
     rec.yearOrderOk = rec.years.every((y, i) => i === 0 || !(y > rec.years[i - 1]))
     let needReopen = false
-    const n = await page.locator('.campaign-section .sample-card').count()
+    const n = await page.locator('.campaign-section :is(.video-tile, .doc-tile, .sample-card)').count()
     for (let i = 0; i < n; i++) {
-      const card = page.locator('.campaign-section .sample-card').nth(i)
-      const title = (await card.locator('.sample-card-title').first().textContent().catch(() => '')) || `#${i}`
+      const card = page.locator('.campaign-section :is(.video-tile, .doc-tile, .sample-card)').nth(i)
+      const title = (await card.locator('.sample-card-title, .doc-tile-name').first().textContent().catch(() => '')) || (await card.getAttribute('aria-label').catch(() => '')) || `#${i}`
       if (needReopen) { await openBrand(); needReopen = false }
       const t0 = Date.now()
       const before = errors.length
@@ -62,11 +62,11 @@ for (const name of mine) {
         detail = kind
         if (kind === 'doc' || kind === 'image') {
           await page.waitForFunction(() => {
-            const c = document.querySelector('.asset-modal-box canvas'); const im = document.querySelector('.asset-modal-box img.asset-modal-image')
-            return (c && c.width > 300) || (im && im.complete && im.naturalWidth > 0) || document.querySelector('.asset-modal-empty')
+            const c = document.querySelector('.asset-modal-box canvas.is-ready'); const im = document.querySelector('.asset-modal-box img.asset-modal-image')
+            return (c && c.width > 300) || (im && im.complete && im.naturalWidth > 0) || document.querySelector('.asset-modal-failed')
           }, null, { timeout: 15000 })
         } else await page.waitForTimeout(400)
-        if (await page.$('.asset-modal-empty')) status = 'preview-unavailable'
+        if (await page.$('.asset-modal-failed')) status = 'preview-unavailable'
         await page.keyboard.press('Escape').catch(() => {})
         if (await page.$('.asset-modal-box')) await page.locator('.asset-modal-close').click({ timeout: 2000 }).catch(() => {})
       } catch (e) { status = 'fail'; needReopen = true; detail = String(e.message).split('\n')[0].slice(0, 120); await page.locator('.asset-modal-close').click({ timeout: 1000 }).catch(() => {}) }
