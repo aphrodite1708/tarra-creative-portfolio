@@ -2,11 +2,19 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FOLDERS, type SectionId } from '../data/sections'
 import { BRANDS_LIST } from '../data/brands'
+import { PORTFOLIO_STATS, PRODUCT_CATEGORIES } from '../data/stats'
+import { isLightLogo } from '../data/logoMeta'
 import SectionView from './SectionView'
 import AreaView from './AreaView'
 import CaseStudyView from './CaseStudyView'
 import BrandPage from './BrandPage'
 import CreatorPage from './CreatorPage'
+
+function formatCompact(n: number): string {
+  if (n >= 1_000_000) return `${Math.round(n / 100_000) / 10}M+`
+  if (n >= 1_000) return `${Math.round(n / 100) / 10}K+`
+  return `${n}`
+}
 
 type Panel = 'brand' | 'creator'
 
@@ -14,7 +22,7 @@ function GridLogo({ name, src }: { name: string; src: string }) {
   const [failed, setFailed] = useState(false)
   if (failed) return null
   return (
-    <div className="grid-logo-cell">
+    <div className={`grid-logo-cell${isLightLogo(src) ? ' grid-logo-cell--light' : ''}`}>
       <img src={src} alt={name} className="grid-logo" onError={() => setFailed(true)} />
     </div>
   )
@@ -110,9 +118,34 @@ export default function HomeArchive() {
           <span className="hero-name-last">Ananda</span>
         </h1>
         <p className="hero-quote">"Understanding people.<br />Developing ideas.<br />Creating work that connects."</p>
-        <p className="hero-welcome">
-          Welcome to my creative portfolio — a collection of brand campaigns, creator strategy, and content work.
-        </p>
+
+        <div className="hero-stats">
+          <div className="hero-stat">
+            <span className="hero-stat-number">{formatCompact(PORTFOLIO_STATS.totalViews)}</span>
+            <span className="hero-stat-label">Views generated</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-number">{formatCompact(PORTFOLIO_STATS.totalReach)}</span>
+            <span className="hero-stat-label">Accounts reached</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-number">{PORTFOLIO_STATS.distinctBrands}</span>
+            <span className="hero-stat-label">Brands worked with</span>
+          </div>
+          <div className="hero-stat">
+            <span className="hero-stat-number">{PORTFOLIO_STATS.totalCampaigns}</span>
+            <span className="hero-stat-label">Campaigns delivered</span>
+          </div>
+        </div>
+        {PORTFOLIO_STATS.isDraft && (
+          <div className="hero-stats-draft-note">Draft figures — pending final sign-off</div>
+        )}
+
+        <div className="hero-categories">
+          {PRODUCT_CATEGORIES.map(cat => (
+            <span key={cat} className="hero-category-chip">{cat}</span>
+          ))}
+        </div>
 
         <div className="hero-photo-wrap">
           <div className="polaroid-clip">

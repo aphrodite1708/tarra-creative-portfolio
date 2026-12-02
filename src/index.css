@@ -123,12 +123,12 @@ button, a { cursor: none; font-family: inherit; }
 
 .hero-eyebrow {
   font-family: var(--font-sans);
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--burgundy);
-  opacity: 0.65;
+  opacity: 0.7;
   margin-bottom: 10px;
 }
 
@@ -159,7 +159,7 @@ button, a { cursor: none; font-family: inherit; }
 .hero-quote {
   font-family: var(--font-handwriting);
   font-size: clamp(1rem, 1.4vw, 1.3rem);
-  line-height: 1.65;
+  line-height: 1.4;
   color: var(--espresso);
   opacity: 0.75;
   margin-bottom: 16px;
@@ -169,13 +169,76 @@ button, a { cursor: none; font-family: inherit; }
 }
 
 .hero-welcome {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0.03em;
-  line-height: 1.65;
+  letter-spacing: 0.02em;
+  line-height: 1.6;
   color: var(--espresso);
-  opacity: 0.45;
-  margin-bottom: 24px;
+  opacity: 0.65;
+  margin-bottom: 18px;
+  max-width: 280px;
+}
+
+/* ─── Hero stats & categories (freed up by shrinking the photo) ─── */
+.hero-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  margin-bottom: 6px;
+  pointer-events: auto;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stat-number {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 700;
+  color: var(--burgundy);
+  line-height: 1.15;
+}
+
+.hero-stat-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--espresso);
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+.hero-stats-draft-note {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dusty-pink);
+  opacity: 0.8;
+  margin-bottom: 16px;
+}
+
+.hero-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 36px;
+  max-width: 300px;
+  pointer-events: auto;
+}
+
+.hero-category-chip {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--burgundy);
+  background: rgba(100, 31, 54, 0.08);
+  border: 1px solid rgba(100, 31, 54, 0.18);
+  border-radius: 999px;
+  padding: 3px 9px;
+  white-space: nowrap;
 }
 
 .hero-photo-wrap {
@@ -207,8 +270,8 @@ button, a { cursor: none; font-family: inherit; }
 }
 
 .hero-photo {
-  /* height-driven: 52vh puts the top of her head at ~50% of the frame */
-  height: clamp(320px, 46vh, 580px);
+  /* Large polaroid, as originally designed; scales with screen height and leaves room for the stats above */
+  height: clamp(210px, calc(100vh - 610px), 560px);
   width: auto;
   display: block;
 }
@@ -1106,6 +1169,7 @@ button, a { cursor: none; font-family: inherit; }
   .hero-name-last  { font-size: clamp(2.4rem, 4.4vw, 3.8rem); }
   .panels-strip { padding-left: min(310px, 33vw); }
   .hero-photo-wrap { width: calc(100% + 20px); margin-left: -4px; margin-bottom: -40px; }
+  .hero-categories { max-width: 100%; }
 }
 
 /* ─── Responsive: mobile ────────────────────────────────────── */
@@ -1136,9 +1200,10 @@ button, a { cursor: none; font-family: inherit; }
   .hero-name-first { font-size: 3rem; }
   .hero-name-last  { font-size: 3.4rem; }
   .hero-quote { font-size: 1rem; }
-  .hero-welcome { font-size: 11px; }
+  .hero-welcome { font-size: 13px; max-width: none; }
+  .hero-categories { max-width: 100%; }
 
-  /* Photo: in-flow after the text, large */
+  /* Photo: in-flow after the text, large polaroid */
   .hero-photo-wrap {
     position: static;
     width: auto;
@@ -1597,37 +1662,45 @@ button, a { cursor: none; font-family: inherit; }
   transform: rotate(5deg);
 }
 
-/* Brand logo grid on Brand panel — full roster, clean rows, no per-logo card */
+/* Brand logo grid on Brand panel — fewer, bigger cards than before, each on
+   its own uniform neutral card so background inconsistencies in individual
+   logo files never show through, and genuinely scrollable (not just faded
+   out) so the full roster is reachable right from the homepage. */
 .folder-logo-grid {
   position: absolute;
   inset: 0;
   bottom: 150px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
   align-content: start;
-  gap: 6px 10px;
-  padding: 64px 36px 0;
-  pointer-events: none;
+  gap: 12px;
+  padding: 64px 36px 24px;
+  pointer-events: auto;
   z-index: 3;
-  overflow: hidden;
-  mask-image: linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 78%, transparent 100%);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to bottom, black 0%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 90%, transparent 100%);
 }
+.folder-logo-grid::-webkit-scrollbar { display: none; }
 
 .grid-logo-cell {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 68px;
+  height: 92px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 12px;
+  border: 1px solid rgba(100, 31, 54, 0.08);
+  box-shadow: 0 2px 10px rgba(100, 31, 54, 0.06);
 }
 
 .grid-logo {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
-  opacity: 0.72;
-  filter: grayscale(0.2) contrast(1.05);
 }
 
 /* Handwritten vertical tab on folder edge */
@@ -2601,4 +2674,59 @@ button, a { cursor: none; font-family: inherit; }
   .brand-logo-card--t1 { width: 170px; height: 100px; }
   .brand-logo-card--t2 { width: 135px; height: 78px; }
   .brand-logo-card--t3 { width: 110px; height: 65px; }
+}
+
+/* ─── Uniform brand logo cards (every logo gets the same box) ───────────────── */
+.brand-logo-grid--t1,
+.brand-logo-grid--t2,
+.brand-logo-grid--t3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.brand-logo-card--t1,
+.brand-logo-card--t2,
+.brand-logo-card--t3 {
+  width: auto;
+  height: 132px;
+  padding: 22px 26px;
+  border-radius: 10px;
+  background: #fffdf9 !important;
+  border: 1px solid rgba(48, 35, 35, 0.07);
+  box-shadow: 0 1px 0 rgba(48, 35, 35, 0.06), 0 6px 14px rgba(48, 35, 35, 0.08);
+}
+
+.brand-logo-card--t1:hover,
+.brand-logo-card--t2:hover,
+.brand-logo-card--t3:hover {
+  box-shadow: 0 10px 22px rgba(48, 35, 35, 0.16);
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+
+.brand-logo-card .brand-logo-img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* White or very pale logos sit on the site's burgundy so they stay readable */
+.brand-logo-card--light { background: var(--burgundy) !important; border-color: var(--burgundy); }
+.grid-logo-cell--light { background: var(--burgundy); border-color: var(--burgundy); }
+
+@media (max-width: 600px) {
+  .brand-logo-grid--t1,
+  .brand-logo-grid--t2,
+  .brand-logo-grid--t3 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .brand-logo-card--t1,
+  .brand-logo-card--t2,
+  .brand-logo-card--t3 { height: 104px; padding: 16px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo-card--t1:hover,
+  .brand-logo-card--t2:hover,
+  .brand-logo-card--t3:hover { transform: none; }
 }
