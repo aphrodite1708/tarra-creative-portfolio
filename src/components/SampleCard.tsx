@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { BRAND_LOGOS } from '../data/brands'
 import PdfThumbnail from './PdfThumbnail'
 import AssetModal, { getDriveFileId } from './AssetModal'
+import { resolveVideo } from '../data/videoHosting'
 import type { Sample } from '../data/samples'
 
 interface Props {
@@ -14,12 +15,14 @@ interface Props {
 export default function SampleCard({ sample, accentColor, onCaseStudyOpen }: Props) {
   const [logoFailed, setLogoFailed] = useState(false)
   const [thumbFailed, setThumbFailed] = useState(false)
+  const [posterFallback, setPosterFallback] = useState(false)
   const [assetOpen, setAssetOpen] = useState(false)
   const brandLogo = BRAND_LOGOS[sample.brand]
 
   const isDriveVideo = (sample.type === 'link' || sample.type === 'video') && sample.url
   const driveFileId = isDriveVideo ? getDriveFileId(sample.url!) : null
-  const driveThumbnail = driveFileId ? `https://drive.google.com/thumbnail?id=${driveFileId}&sz=w400` : null
+  const resolved = driveFileId ? resolveVideo(driveFileId) : null
+  const driveThumbnail = resolved ? (resolved.kind === 'r2' && !posterFallback ? resolved.poster : resolved.thumbnail) : null
 
   const handleOpen = () => {
     if (sample.type === 'case-study' && sample.caseStudyId) {
@@ -88,7 +91,7 @@ export default function SampleCard({ sample, accentColor, onCaseStudyOpen }: Pro
                   src={driveThumbnail}
                   alt={sample.title}
                   className="sample-card-link-thumb"
-                  onError={() => setThumbFailed(true)}
+                  onError={() => (resolved?.kind === 'r2' && !posterFallback ? setPosterFallback(true) : setThumbFailed(true))}
                 />
                 <div className="sample-card-link-play sample-card-link-play--over">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

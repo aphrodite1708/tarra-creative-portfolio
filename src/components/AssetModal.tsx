@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import PdfViewer from './PdfViewer'
+import { resolveVideo } from '../data/videoHosting'
 
 export function getDriveFileId(url: string): string | null {
   const m = url.match(/\/file\/d\/([^/?#]+)/)
@@ -49,6 +50,9 @@ export default function AssetModal({ asset, onClose }: Props) {
   const driveFileId = url ? getDriveFileId(url) : null
   const driveEmbed = driveFileId ? `https://drive.google.com/file/d/${driveFileId}/preview` : null
   const isVideoLike = (type === 'link' || type === 'video') && !!driveEmbed
+  const [r2Failed, setR2Failed] = useState(false)
+  const video = isVideoLike && driveFileId ? resolveVideo(driveFileId) : null
+  const useR2 = video?.kind === 'r2' && !r2Failed
   const isPdfFile = type === 'pdf' && !!file && /\.pdf($|\?)/i.test(file)
   const isImage = type === 'image' && !!file
   const isOfficeFile = !!file && /\.(docx?|pptx?|xlsx?)($|\?)/i.test(file)
@@ -75,13 +79,13 @@ export default function AssetModal({ asset, onClose }: Props) {
     }
   }, [requestClose])
 
-  const needsTimer = isVideoLike || isImage || (!isPdfFile && !isOfficeFile && !!(file ?? url))
+  const needsTimer = (isVideoLike && !useR2) || isImage || (!isPdfFile && !isOfficeFile && !!(file ?? url))
   useEffect(() => {
     setState('loading')
     if (!needsTimer) return
     const t = window.setTimeout(() => setState(s => (s === 'loading' ? 'failed' : s)), LOAD_TIMEOUT_MS)
     return () => window.clearTimeout(t)
-  }, [attempt, needsTimer, file, url])
+  }, [attempt, needsTimer, file, url, r2Failed])
 
   const retry = () => setAttempt(a => a + 1)
   const ready = () => setState('ready')
@@ -90,7 +94,28 @@ export default function AssetModal({ asset, onClose }: Props) {
   let boxModifier = 'doc'
   let body: React.ReactNode
 
-  if (isVideoLike) {
+  if (isVideoLike && useR2 && video?.kind === 'r2') {
+    // Self-hosted on R2: native player, the custom cursor keeps working. Any error falls back to the Drive player below.
+    boxModifier = 'video'
+    body = (
+      <div className="asset-modal-frame-wrap asset-modal-frame-wrap--video">
+        {state === 'loading' && <Skeleton label="fetching the reel…" />}
+        <video
+          key={attempt}
+          className={`asset-modal-video${state === 'ready' ? ' is-ready' : ''}`}
+          src={video.src}
+          poster={video.poster}
+          controls
+          playsInline
+          preload="metadata"
+          controlsList="nodownload"
+          onContextMenu={e => e.preventDefault()}
+          onLoadedMetadata={ready}
+          onError={() => { setR2Failed(true); setState('loading') }}
+        />
+      </div>
+    )
+  } else if (isVideoLike) {
     boxModifier = 'video'
     body = (
       <div
@@ -102,7 +127,7 @@ export default function AssetModal({ asset, onClose }: Props) {
         {state === 'failed' && <FailedState onRetry={retry} />}
         {state !== 'failed' && (
           <iframe
-            key={attempt}
+            key={`${attempt}-${r2Failed}`}
             src={driveEmbed!}
             title={title}
             className={`asset-modal-iframe${state === 'ready' ? ' is-ready' : ''}`}
