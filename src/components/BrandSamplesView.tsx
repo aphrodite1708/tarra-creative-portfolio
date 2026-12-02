@@ -3,9 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { BRAND_LOGOS } from '../data/brands'
 import { getSamplesByBrand } from '../data/samples'
 import { getBrandCampaigns, getCampaignSamples, WORKFLOW_STEPS } from '../data/brandCampaigns'
+import { buildCampaignLayout, isVideoSample } from '../data/campaignLayout'
+import { CampaignUnitView, DocGrid, VideoTile } from './CampaignTiles'
 import type { BrandCampaign } from '../data/brandCampaigns'
 import { FOLDERS } from '../data/sections'
-import SampleCard from './SampleCard'
 import CaseStudyView from './CaseStudyView'
 
 interface Props {
@@ -42,15 +43,14 @@ function WorkflowStrip() {
 
 function CampaignSection({
   campaign,
-  accentColor,
   onCaseStudyOpen,
 }: {
   campaign: BrandCampaign
-  accentColor: string
   onCaseStudyOpen: (id: string) => void
 }) {
   const samples = getCampaignSamples(campaign)
   if (samples.length === 0) return null
+  const layout = buildCampaignLayout(samples, campaign.unitDocs)
 
   return (
     <div className="campaign-section">
@@ -76,17 +76,12 @@ function CampaignSection({
         )}
       </div>
 
-      <div className="samples-grid campaign-samples-grid">
-        {samples.map((sample, i) => (
-          <motion.div
-            key={sample.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <SampleCard sample={sample} accentColor={accentColor} onCaseStudyOpen={onCaseStudyOpen} />
-          </motion.div>
+      <div className="campaign-body">
+        <DocGrid docs={layout.shared} onCaseStudyOpen={onCaseStudyOpen} />
+        {layout.units.map(unit => (
+          <CampaignUnitView key={unit.video.id} unit={unit} onCaseStudyOpen={onCaseStudyOpen} />
         ))}
+        <DocGrid docs={layout.docsOnly} onCaseStudyOpen={onCaseStudyOpen} />
       </div>
     </div>
   )
@@ -97,7 +92,6 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
   const [activeCaseStudy, setActiveCaseStudy] = useState<string | null>(null)
 
   const logo = BRAND_LOGOS[brandName]
-  const accentColor = '#641F36'
   const caseStudyFolder = FOLDERS.find(f => f.id === 'campaigns')!
 
   // Defined campaigns for this brand
@@ -176,7 +170,6 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
             <CampaignSection
               key={campaign.id}
               campaign={campaign}
-              accentColor={accentColor}
               onCaseStudyOpen={setActiveCaseStudy}
             />
           ))}
@@ -187,17 +180,13 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
               <div className="campaign-section-header">
                 <h3 className="campaign-section-title">Other Work</h3>
               </div>
-              <div className="samples-grid campaign-samples-grid">
-                {ungrouped.map((sample, i) => (
-                  <motion.div
-                    key={sample.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <SampleCard sample={sample} accentColor={accentColor} onCaseStudyOpen={setActiveCaseStudy} />
-                  </motion.div>
-                ))}
+              <div className="campaign-body">
+                {ungrouped.some(isVideoSample) && (
+                  <div className="video-row">
+                    {ungrouped.filter(isVideoSample).map(v => <VideoTile key={v.id} sample={v} />)}
+                  </div>
+                )}
+                <DocGrid docs={ungrouped.filter(x => !isVideoSample(x))} onCaseStudyOpen={setActiveCaseStudy} />
               </div>
             </div>
           )}
