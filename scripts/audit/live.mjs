@@ -36,16 +36,21 @@ const report = { base, brands: [] }
 for (const name of mine) {
   const rec = { name, campaigns: 0, years: [], yearOrderOk: true, samples: [] }
   try {
-    await goBrandWall()
-    await page.locator(`.brand-logo-card[title="${name.replace(/"/g, '\\"')}"]`).first().click()
-    await page.waitForSelector('.campaign-section', { timeout: 10000 })
+    const openBrand = async () => {
+      await goBrandWall()
+      await page.locator(`.brand-logo-card[title="${name.replace(/"/g, '\\"')}"]`).first().click()
+      await page.waitForSelector('.campaign-section', { timeout: 15000 })
+    }
+    await openBrand()
     rec.years = await page.$$eval('.campaign-section-year', els => els.map(e => Number(e.textContent)))
     rec.campaigns = rec.years.length
     rec.yearOrderOk = rec.years.every((y, i) => i === 0 || !(y > rec.years[i - 1]))
+    let needReopen = false
     const n = await page.locator('.campaign-section .sample-card').count()
     for (let i = 0; i < n; i++) {
       const card = page.locator('.campaign-section .sample-card').nth(i)
       const title = (await card.locator('.sample-card-title').first().textContent().catch(() => '')) || `#${i}`
+      if (needReopen) { await openBrand(); needReopen = false }
       const t0 = Date.now()
       const before = errors.length
       let status = 'ok', detail = ''
@@ -64,7 +69,7 @@ for (const name of mine) {
         if (await page.$('.asset-modal-empty')) status = 'preview-unavailable'
         await page.keyboard.press('Escape').catch(() => {})
         if (await page.$('.asset-modal-box')) await page.locator('.asset-modal-close').click({ timeout: 2000 }).catch(() => {})
-      } catch (e) { status = 'fail'; detail = String(e.message).split('\n')[0].slice(0, 120); await page.locator('.asset-modal-close').click({ timeout: 1000 }).catch(() => {}) }
+      } catch (e) { status = 'fail'; needReopen = true; detail = String(e.message).split('\n')[0].slice(0, 120); await page.locator('.asset-modal-close').click({ timeout: 1000 }).catch(() => {}) }
       rec.samples.push({ title: title.trim(), status, detail, ms: Date.now() - t0, errors: errors.slice(before) })
     }
   } catch (e) { rec.fatal = String(e.message).split('\n')[0] }
