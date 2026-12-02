@@ -3042,3 +3042,36 @@ button, a { cursor: none; font-family: inherit; }
 .hero-calibration b { color: var(--burgundy); }
 .hero-calibration p { margin: 4px 0 0; }
 .hero-calibration-tape { left: 20px; top: -10px; }
+
+/* ─── First-visit intro video popup ─────────────────────────────── */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(48, 35, 35, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: asset-modal-fade 220ms ease-out both;
+}
+.intro-overlay.is-closing { animation: asset-modal-fade-out 180ms ease-in both; }
+.intro-card {
+  position: relative;
+  width: min(92vw, 420px);
+  padding: 16px 16px 18px;
+  background: #fffdf9;
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(48, 35, 35, 0.35);
+  transform: rotate(-0.8deg);
+  animation: asset-modal-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.intro-tape { left: calc(50% - 32px); top: -10px; }
+.intro-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.intro-title { font-family: var(--font-handwriting); font-size: 30px; line-height: 1; color: var(--burgundy); }
+.intro-video { display: block; width: 100%; max-height: 72vh; border-radius: 8px; background: #000; }
+@media (prefers-reduced-motion: reduce) {
+  .intro-card { animation: none; transform: none; }
+}

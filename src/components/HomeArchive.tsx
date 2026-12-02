@@ -9,6 +9,7 @@ import AreaView from './AreaView'
 import CaseStudyView from './CaseStudyView'
 import BrandPage from './BrandPage'
 import CreatorPage from './CreatorPage'
+import IntroVideoPopup from './IntroVideoPopup'
 
 function formatCompact(n: number): string {
   if (n >= 1_000_000) return `${Math.round(n / 100_000) / 10}M+`
@@ -110,6 +111,7 @@ export default function HomeArchive() {
 
   return (
     <div className="archive-root">
+      <IntroVideoPopup />
       {/* Hero column */}
       <div className="hero-overlay">
         <div className="hero-eyebrow">Creative Strategist</div>
