@@ -4,7 +4,6 @@ import { BRAND_LOGOS } from '../data/brands'
 import { getSamplesByBrand } from '../data/samples'
 import { getBrandCampaigns, getCampaignSamples, WORKFLOW_STEPS } from '../data/brandCampaigns'
 import type { BrandCampaign } from '../data/brandCampaigns'
-import type { Sample } from '../data/samples'
 import { FOLDERS } from '../data/sections'
 import SampleCard from './SampleCard'
 import CaseStudyView from './CaseStudyView'
@@ -21,7 +20,7 @@ function CollabLogo({ name }: { name: string }) {
   return <img src={logo} alt={name} className="collab-logo" onError={() => setFailed(true)} />
 }
 
-function WorkflowStrip({ samples: _samples }: { samples: Sample[] }) {
+function WorkflowStrip() {
   return (
     <div className="workflow-strip">
       {WORKFLOW_STEPS.map((step, i) => {
@@ -75,7 +74,6 @@ function CampaignSection({
             ))}
           </div>
         )}
-        <WorkflowStrip samples={samples} />
       </div>
 
       <div className="samples-grid campaign-samples-grid">
@@ -158,6 +156,10 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
                 ? `${definedCampaigns.length} campaign${definedCampaigns.length > 1 ? 's' : ''} · ${totalCount} file${totalCount !== 1 ? 's' : ''}`
                 : `${totalCount} file${totalCount !== 1 ? 's' : ''}`}
             </p>
+            <div className="workflow-header">
+              <WorkflowStrip />
+              <span className="workflow-header-note">every campaign below follows this path</span>
+            </div>
           </div>
         </div>
 
@@ -184,7 +186,6 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
             <div className="campaign-section">
               <div className="campaign-section-header">
                 <h3 className="campaign-section-title">Other Work</h3>
-                <WorkflowStrip samples={ungrouped} />
               </div>
               <div className="samples-grid campaign-samples-grid">
                 {ungrouped.map((sample, i) => (

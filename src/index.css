@@ -2730,3 +2730,19 @@ button, a { cursor: none; font-family: inherit; }
   .brand-logo-card--t2:hover,
   .brand-logo-card--t3:hover { transform: none; }
 }
+
+/* ─── One workflow strip per brand page ─────────────────────────── */
+.workflow-header {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-top: 18px;
+}
+.workflow-header-note {
+  font-family: var(--font-handwriting);
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--burgundy);
+  padding-top: 2px;
+}
