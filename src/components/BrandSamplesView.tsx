@@ -5,6 +5,7 @@ import { getSamplesByBrand } from '../data/samples'
 import { getBrandCampaigns, getCampaignSamples, WORKFLOW_STEPS } from '../data/brandCampaigns'
 import { buildCampaignLayout, isVideoSample } from '../data/campaignLayout'
 import { CampaignUnitView, DocGrid, VideoTile } from './CampaignTiles'
+import { getInvolvement } from '../data/involvement'
 import type { BrandCampaign } from '../data/brandCampaigns'
 import { FOLDERS } from '../data/sections'
 import CaseStudyView from './CaseStudyView'
@@ -51,6 +52,7 @@ function CampaignSection({
   const samples = getCampaignSamples(campaign)
   if (samples.length === 0) return null
   const layout = buildCampaignLayout(samples, campaign.unitDocs)
+  const involvement = getInvolvement(campaign)
 
   return (
     <div className="campaign-section">
@@ -100,6 +102,13 @@ function CampaignSection({
           </>
         )}
         <DocGrid docs={layout.docsOnly} onCaseStudyOpen={onCaseStudyOpen} />
+        {involvement && (
+          <div className="involvement-note">
+            <span className="tile-tape involvement-tape" aria-hidden="true" />
+            <b>What I did:</b> {involvement.text}
+            {involvement.draft && <span className="involvement-draft"> · draft, to be reviewed</span>}
+          </div>
+        )}
       </div>
     </div>
   )
