@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import pdfThumbs from '../data/pdfThumbs.json'
 
 interface Props {
   file: string
@@ -8,8 +9,12 @@ interface Props {
 export default function PdfThumbnail({ file, className }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [status, setStatus] = useState<'loading' | 'done' | 'error'>('loading')
+  const staticThumb = (pdfThumbs as Record<string, string>)[file]
+  const [staticFailed, setStaticFailed] = useState(false)
+  const useStatic = !!staticThumb && !staticFailed
 
   useEffect(() => {
+    if (useStatic) return
     let cancelled = false
 
     async function render() {
@@ -46,7 +51,22 @@ export default function PdfThumbnail({ file, className }: Props) {
 
     render()
     return () => { cancelled = true }
-  }, [file])
+  }, [file, useStatic])
+
+  if (useStatic) {
+    return (
+      <div className={`pdf-thumb ${className ?? ''}`}>
+        <img
+          src={staticThumb}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="pdf-thumb-canvas"
+          onError={() => setStaticFailed(true)}
+        />
+      </div>
+    )
+  }
 
   if (status === 'error') {
     return (
