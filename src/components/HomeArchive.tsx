@@ -117,9 +117,6 @@ export default function HomeArchive() {
           <span className="hero-name-last">Ananda</span>
         </h1>
         <p className="hero-quote">"Understanding people.<br />Developing ideas.<br />Creating work that connects."</p>
-        <p className="hero-welcome">
-          Welcome to my creative portfolio — a collection of brand campaigns, creator strategy, and content work.
-        </p>
 
         <div className="hero-stats">
           <div className="hero-stat">
