@@ -6,8 +6,8 @@ import BrandSamplesView from './BrandSamplesView'
 // Size tiers — determines card/logo size
 const TIER_1 = [
   'Disney Cruise Line', "L'Oréal", 'Garnier', "Pond's", 'Maybelline', 'Make Over',
-  'Safi', 'Wardah', 'Lazada', 'Shopee', 'Lux', 'Dove', 'Paddle Pop', 'Hansaplast',
-  'Skintific', 'Erha', 'Bio-Oil', 'TIRTIR', 'Beauty of Joseon', 'Spotify', 'Google', 'Sushiro',
+  'Safi', 'Wardah', 'Lazada', 'Lux', 'Dove', 'Paddle Pop', 'Hansaplast',
+  'Skintific', 'Erha', 'Bio-Oil', 'TIRTIR', 'Beauty of Joseon', 'Spotify', 'Sushiro',
 ]
 
 const TIER_2 = [
