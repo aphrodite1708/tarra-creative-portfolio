@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { FOLDERS, type SectionId } from '../data/sections'
 import { BRANDS_LIST } from '../data/brands'
 import { PORTFOLIO_STATS, PRODUCT_CATEGORIES } from '../data/stats'
+import { isLightLogo } from '../data/logoMeta'
 import SectionView from './SectionView'
 import AreaView from './AreaView'
 import CaseStudyView from './CaseStudyView'
@@ -21,7 +22,7 @@ function GridLogo({ name, src }: { name: string; src: string }) {
   const [failed, setFailed] = useState(false)
   if (failed) return null
   return (
-    <div className="grid-logo-cell">
+    <div className={`grid-logo-cell${isLightLogo(src) ? ' grid-logo-cell--light' : ''}`}>
       <img src={src} alt={name} className="grid-logo" onError={() => setFailed(true)} />
     </div>
   )

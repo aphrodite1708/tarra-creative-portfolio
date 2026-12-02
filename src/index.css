@@ -2600,3 +2600,58 @@ button, a { cursor: none; font-family: inherit; }
   .brand-logo-card--t2 { width: 135px; height: 78px; }
   .brand-logo-card--t3 { width: 110px; height: 65px; }
 }
+
+/* ─── Uniform brand logo cards (every logo gets the same box) ───────────────── */
+.brand-logo-grid--t1,
+.brand-logo-grid--t2,
+.brand-logo-grid--t3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 22px;
+}
+
+.brand-logo-card--t1,
+.brand-logo-card--t2,
+.brand-logo-card--t3 {
+  width: auto;
+  height: 132px;
+  padding: 22px 26px;
+  border-radius: 10px;
+  background: #fffdf9 !important;
+  border: 1px solid rgba(48, 35, 35, 0.07);
+  box-shadow: 0 1px 0 rgba(48, 35, 35, 0.06), 0 6px 14px rgba(48, 35, 35, 0.08);
+}
+
+.brand-logo-card--t1:hover,
+.brand-logo-card--t2:hover,
+.brand-logo-card--t3:hover {
+  box-shadow: 0 10px 22px rgba(48, 35, 35, 0.16);
+  transform: translateY(-3px) rotate(-0.6deg);
+}
+
+.brand-logo-card .brand-logo-img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+}
+
+/* White or very pale logos sit on the site's burgundy so they stay readable */
+.brand-logo-card--light { background: var(--burgundy) !important; border-color: var(--burgundy); }
+.grid-logo-cell--light { background: var(--burgundy); border-color: var(--burgundy); }
+
+@media (max-width: 600px) {
+  .brand-logo-grid--t1,
+  .brand-logo-grid--t2,
+  .brand-logo-grid--t3 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .brand-logo-card--t1,
+  .brand-logo-card--t2,
+  .brand-logo-card--t3 { height: 104px; padding: 16px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo-card--t1:hover,
+  .brand-logo-card--t2:hover,
+  .brand-logo-card--t3:hover { transform: none; }
+}
