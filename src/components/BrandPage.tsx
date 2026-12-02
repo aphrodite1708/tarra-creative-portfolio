@@ -8,7 +8,7 @@ import { isLightLogo } from '../data/logoMeta'
 const TIER_1 = [
   'Disney Cruise Line', "L'Oréal", 'Garnier', "Pond's", 'Maybelline', 'Make Over',
   'Safi', 'Wardah', 'Lazada', 'Lux', 'Dove', 'Paddle Pop', 'Hansaplast',
-  'Skintific', 'Erha', 'Bio-Oil', 'TIRTIR', 'Beauty of Joseon', 'Spotify', 'Sushiro',
+  'Skintific', 'Erha', 'Bio-Oil', 'TIRTIR', 'Beauty of Joseon', 'Spotify', 'Google', 'Sushiro',
 ]
 
 const TIER_2 = [
