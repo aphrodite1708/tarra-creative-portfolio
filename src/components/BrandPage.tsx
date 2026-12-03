@@ -231,5 +231,5 @@ function LogoCardImg({ name }: { name: string }) {
   const [failed, setFailed] = useState(false)
   const src = BRAND_LOGOS[name]
   if (!src || failed) return <span className="brand-logo-name">{name}</span>
-  return <img src={src} alt={name} className="brand-logo-img" onError={() => setFailed(true)} />
+  return <img src={src} alt={name} className="brand-logo-img" loading="lazy" decoding="async" onError={() => setFailed(true)} />
 }

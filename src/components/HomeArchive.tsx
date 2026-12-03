@@ -24,7 +24,7 @@ function GridLogo({ name, src }: { name: string; src: string }) {
   if (failed) return null
   return (
     <div className={`grid-logo-cell${isLightLogo(src) ? ' grid-logo-cell--light' : ''}`}>
-      <img src={src} alt={name} className="grid-logo" onError={() => setFailed(true)} />
+      <img src={src} alt={name} className="grid-logo" loading="lazy" decoding="async" onError={() => setFailed(true)} />
     </div>
   )
 }
