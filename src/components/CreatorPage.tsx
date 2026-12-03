@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { SAMPLES } from '../data/samples'
 import SampleCard from './SampleCard'
+import CreatorCaseStudy from './CreatorCaseStudy'
 
 interface Props {
   onClose: () => void
@@ -41,6 +42,10 @@ export default function CreatorPage({ onClose }: Props) {
             Back
           </motion.button>
         </div>
+      </div>
+
+      <div className="creator-case-wrap">
+        <CreatorCaseStudy />
       </div>
 
       {/* Published content grid */}

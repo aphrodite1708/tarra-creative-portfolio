@@ -11,6 +11,12 @@ export interface BrandCampaign {
   sampleIds: string[]
   /** Other brands this campaign was run in collaboration with — their logos render alongside the primary brand's. */
   collabBrands?: string[]
+  /** Optional manual pairing for multi-video campaigns: video sample id -> ids of the documents that belong to that video. */
+  unitDocs?: Record<string, string[]>
+  /** First-person 'what I did' blurb for this campaign. */
+  involvement?: string
+  /** True while the blurb is an unreviewed first-pass draft (shown flagged in dev, hidden from visitors until reviewed). */
+  involvementDraft?: boolean
 }
 
 export const BRAND_CAMPAIGNS: BrandCampaign[] = [
@@ -971,6 +977,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'disney-cruise-line-ugc-3',
       'disney-cruise-line-ugc-4',
       'disney-cruise-line-ugc-5',
+      'disney-cruise-line-ugc-add-1',
     ],
   },
 
@@ -1423,6 +1430,8 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'garnier-serum-cleanser-reels-storyline',
       'garnier-serum-cleanser-insight',
       'garnier-serum-cleanser-ugc-1',
+      'garnier-serum-cleanser-ugc-add-1',
+      'garnier-serum-cleanser-ugc-add-2',
     ],
   },
   {
@@ -2528,6 +2537,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'storyline-skintific-aha-bha-pha-pads',
       'storyline-skintific-aha-bha-pha-pads-creator',
       'skintific-aha-bha-pha-pads-ugc-reel',
+      'skintific-aha-bha-pha-pads-expo-ugc-add-1',
     ],
   },
   {
@@ -2766,6 +2776,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'drbelle-picosure-ig-reels-script-creator',
       'drbelle-reels-insight',
       'drbelle-wrinkle-expert-ugc-1',
+      'drbelle-wrinkle-expert-ugc-add-1',
     ],
   },
 
@@ -2960,7 +2971,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     title: 'Garnier — Colors Natural',
     subtitle: 'At-home hair dye — couple comedy storyline',
     year: '2026',
-    sampleIds: ['garnier-colors-natural-script'],
+    sampleIds: ['garnier-colors-natural-script', 'garnier-colors-natural-ugc-add-1'],
   },
 
   // ── Bio-Oil (additional) ─────────────────────────────────────
@@ -3823,6 +3834,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2026',
     sampleIds: [
       'somethinc-lip-plump-ugc-1',
+      'somethinc-lip-plump-ugc-add-1',
     ],
   },
   {
@@ -3984,6 +3996,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2026',
     sampleIds: [
       'lazada-ugc-general-1',
+      'lazada-ugc-general-add-1',
     ],
   },
   {
@@ -4070,6 +4083,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     sampleIds: [
       'garnier-micellar-water-ugc-1',
       'garnier-micellar-water-ugc-2',
+      'garnier-micellar-water-ugc-add-1',
     ],
   },
   {
@@ -4111,6 +4125,68 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2026',
     sampleIds: [
       'dove-micellar-shampoo-ugc-1',
+    ],
+  },
+  {
+    id: 'biore-cleansers',
+    brand: 'Biore',
+    title: 'Biore — Oil Cleanser & Soap',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'biore-oil-cleanser-ugc-add-1',
+      'biore-soap-ugc-add-1',
+    ],
+  },
+  {
+    id: 'number76-ugc',
+    brand: 'Number76',
+    title: 'Number76 — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'number76-ugc-add-1',
+    ],
+  },
+  {
+    id: 'google-ugc',
+    brand: 'Google',
+    title: 'Google — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'google-ugc-add-1',
+    ],
+  },
+  {
+    id: 'somethinc-brow',
+    brand: 'Somethinc',
+    title: 'Somethinc — Brow',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-brow-ugc-add-1',
+    ],
+  },
+  {
+    id: 'somethinc-cushion',
+    brand: 'Somethinc',
+    title: 'Somethinc — Cushion',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'somethinc-cushion-ugc-add-1',
+      'somethinc-cushion-ugc-add-2',
+    ],
+  },
+  {
+    id: 'vaseline-ugc',
+    brand: 'Vaseline',
+    title: 'Vaseline — Published UGC',
+    subtitle: 'Published UGC',
+    year: '2026',
+    sampleIds: [
+      'vaseline-ugc-add-1',
     ],
   },
 ]
@@ -4168,11 +4244,11 @@ export function getSampleStep(sample: Sample): WorkflowStep {
   return 'creative'
 }
 
-export const WORKFLOW_STEPS: { id: WorkflowStep; label: string; short: string }[] = [
-  { id: 'brief',       label: 'Campaign Brief',      short: 'Brief' },
-  { id: 'sourcing',    label: 'Creator Sourcing',     short: 'Sourcing' },
-  { id: 'negotiation', label: 'Negotiation',          short: 'Negotiation' },
-  { id: 'creative',    label: 'Creative & Scripts',   short: 'Creative' },
-  { id: 'publishing',  label: 'Publishing',           short: 'Publishing' },
-  { id: 'reporting',   label: 'Insights & Payment',   short: 'Insights' },
+export const WORKFLOW_STEPS: { id: WorkflowStep; label: string; short: string; tiny: string }[] = [
+  { id: 'brief',       label: 'Campaign Brief',      short: 'Brief', tiny: 'Brief' },
+  { id: 'sourcing',    label: 'Creator Sourcing',     short: 'Sourcing', tiny: 'Source' },
+  { id: 'negotiation', label: 'Negotiation',          short: 'Negotiation', tiny: 'Deal' },
+  { id: 'creative',    label: 'Creative & Scripts',   short: 'Creative', tiny: 'Create' },
+  { id: 'publishing',  label: 'Publishing',           short: 'Publishing', tiny: 'Post' },
+  { id: 'reporting',   label: 'Insights & Payment',   short: 'Insights', tiny: 'Insight' },
 ]

@@ -13,12 +13,15 @@ export default function PdfViewer({ file }: Props) {
   const [status, setStatus] = useState<'loading' | 'done' | 'error'>('loading')
   const [numPages, setNumPages] = useState(0)
   const [pageNum, setPageNum] = useState(1)
+  const [hasRendered, setHasRendered] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let cancelled = false
     setStatus('loading')
     setPageNum(1)
     setNumPages(0)
+    setHasRendered(false)
 
     async function load() {
       try {
@@ -39,7 +42,7 @@ export default function PdfViewer({ file }: Props) {
 
     load()
     return () => { cancelled = true }
-  }, [file])
+  }, [file, attempt])
 
   useEffect(() => {
     if (numPages <= 1) return
@@ -66,17 +69,30 @@ export default function PdfViewer({ file }: Props) {
       const base = page.getViewport({ scale: 1 })
       const scale = Math.min((containerWidth - 24) / base.width, 2.2)
       const viewport = page.getViewport({ scale })
-      canvas.width = viewport.width
-      canvas.height = viewport.height
-      await page.render({ canvas, viewport }).promise
+      // Render off-screen, then swap in one step so the visible canvas never flashes blank or resizes mid-render.
+      const buffer = document.createElement('canvas')
+      buffer.width = viewport.width
+      buffer.height = viewport.height
+      await page.render({ canvas: buffer, viewport }).promise
+      if (cancelled) return
+      canvas.width = buffer.width
+      canvas.height = buffer.height
+      canvas.getContext('2d')?.drawImage(buffer, 0, 0)
+      setHasRendered(true)
     }
 
-    renderPage()
+    renderPage().catch(() => { if (!cancelled) setStatus('error') })
     return () => { cancelled = true }
   }, [status, pageNum])
 
   if (status === 'error') {
-    return <div className="pdf-viewer-error">Couldn't load this document.</div>
+    return (
+      <div className="asset-modal-failed" role="alert">
+        <span className="asset-modal-stamp">Couldn't open</span>
+        <p>This file didn't load. Try again, or close it and open another.</p>
+        <button type="button" className="asset-modal-retry" onClick={() => setAttempt(a => a + 1)}>Try again</button>
+      </div>
+    )
   }
 
   const onTouchStart = (e: React.TouchEvent) => {
@@ -106,10 +122,14 @@ export default function PdfViewer({ file }: Props) {
       >
         <canvas
           ref={canvasRef}
-          className="pdf-viewer-canvas"
+          className={`pdf-viewer-canvas${hasRendered ? ' is-ready' : ''}`}
           onContextMenu={e => e.preventDefault()}
         />
-        {status === 'loading' && <div className="pdf-viewer-spinner" />}
+        {!hasRendered && (
+          <div className="asset-modal-skeleton" aria-live="polite">
+            <span className="asset-modal-skeleton-label">turning to page 1…</span>
+          </div>
+        )}
       </div>
       {numPages > 1 && (
         <div className="pdf-viewer-nav">

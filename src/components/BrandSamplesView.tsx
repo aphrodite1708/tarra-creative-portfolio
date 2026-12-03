@@ -3,15 +3,20 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { BRAND_LOGOS } from '../data/brands'
 import { getSamplesByBrand } from '../data/samples'
 import { getBrandCampaigns, getCampaignSamples, WORKFLOW_STEPS } from '../data/brandCampaigns'
+import { buildCampaignLayout, isVideoSample } from '../data/campaignLayout'
+import { CampaignUnitView, DocGrid, VideoTile } from './CampaignTiles'
+import { getInvolvement } from '../data/involvement'
 import type { BrandCampaign } from '../data/brandCampaigns'
-import type { Sample } from '../data/samples'
 import { FOLDERS } from '../data/sections'
-import SampleCard from './SampleCard'
 import CaseStudyView from './CaseStudyView'
 
 interface Props {
   brandName: string
   onClose: () => void
+  /** Neighbours in the brand wall's reading order (see the numbers on the tiles). */
+  prevBrand?: string
+  nextBrand?: string
+  onNavigate?: (name: string) => void
 }
 
 function CollabLogo({ name }: { name: string }) {
@@ -21,7 +26,7 @@ function CollabLogo({ name }: { name: string }) {
   return <img src={logo} alt={name} className="collab-logo" onError={() => setFailed(true)} />
 }
 
-function WorkflowStrip({ samples: _samples }: { samples: Sample[] }) {
+function WorkflowStrip() {
   return (
     <div className="workflow-strip">
       {WORKFLOW_STEPS.map((step, i) => {
@@ -33,7 +38,7 @@ function WorkflowStrip({ samples: _samples }: { samples: Sample[] }) {
                 <circle cx="5" cy="5" r="3.5" />
               </svg>
             </div>
-            <span className="workflow-label">{step.short}</span>
+            <span className="workflow-label"><span className="wl-full">{step.short}</span><span className="wl-tiny">{step.tiny}</span></span>
           </div>
         )
       })}
@@ -43,15 +48,15 @@ function WorkflowStrip({ samples: _samples }: { samples: Sample[] }) {
 
 function CampaignSection({
   campaign,
-  accentColor,
   onCaseStudyOpen,
 }: {
   campaign: BrandCampaign
-  accentColor: string
   onCaseStudyOpen: (id: string) => void
 }) {
   const samples = getCampaignSamples(campaign)
   if (samples.length === 0) return null
+  const layout = buildCampaignLayout(samples, campaign.unitDocs)
+  const involvement = getInvolvement(campaign)
 
   return (
     <div className="campaign-section">
@@ -75,31 +80,49 @@ function CampaignSection({
             ))}
           </div>
         )}
-        <WorkflowStrip samples={samples} />
       </div>
 
-      <div className="samples-grid campaign-samples-grid">
-        {samples.map((sample, i) => (
-          <motion.div
-            key={sample.id}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <SampleCard sample={sample} accentColor={accentColor} onCaseStudyOpen={onCaseStudyOpen} />
-          </motion.div>
-        ))}
+      <div className="campaign-body">
+        {layout.units.length > 1 ? (
+          <>
+            {layout.shared.length > 0 && (
+              <div className="shared-docs">
+                <span className="shared-docs-stamp">shared by all videos</span>
+                <DocGrid docs={layout.shared} onCaseStudyOpen={onCaseStudyOpen} />
+              </div>
+            )}
+            <div className="units-grid">
+              {layout.units.map(unit => (
+                <CampaignUnitView key={unit.video.id} unit={unit} compact onCaseStudyOpen={onCaseStudyOpen} />
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            <DocGrid docs={layout.shared} onCaseStudyOpen={onCaseStudyOpen} />
+            {layout.units.map(unit => (
+              <CampaignUnitView key={unit.video.id} unit={unit} onCaseStudyOpen={onCaseStudyOpen} />
+            ))}
+          </>
+        )}
+        <DocGrid docs={layout.docsOnly} onCaseStudyOpen={onCaseStudyOpen} />
+        {involvement && (
+          <div className="involvement-note">
+            <span className="tile-tape involvement-tape" aria-hidden="true" />
+            <b>What I did:</b> {involvement.text}
+            {involvement.draft && <span className="involvement-draft"> · draft, to be reviewed</span>}
+          </div>
+        )}
       </div>
     </div>
   )
 }
 
-export default function BrandSamplesView({ brandName, onClose }: Props) {
+export default function BrandSamplesView({ brandName, onClose, prevBrand, nextBrand, onNavigate }: Props) {
   const [logoFailed, setLogoFailed] = useState(false)
   const [activeCaseStudy, setActiveCaseStudy] = useState<string | null>(null)
 
   const logo = BRAND_LOGOS[brandName]
-  const accentColor = '#641F36'
   const caseStudyFolder = FOLDERS.find(f => f.id === 'campaigns')!
 
   // Defined campaigns for this brand
@@ -111,6 +134,9 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
   const ungrouped = allSamples.filter(s => !coveredIds.has(s.id))
 
   const totalCount = allSamples.length
+  const videoCount = allSamples.filter(isVideoSample).length
+  const docCount = totalCount - videoCount
+  const countText = `${totalCount} asset${totalCount !== 1 ? 's' : ''} · ${videoCount} video${videoCount !== 1 ? 's' : ''} · ${docCount} document${docCount !== 1 ? 's' : ''}`
 
   return (
     <>
@@ -137,6 +163,20 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
                 </svg>
                 All Brands
               </motion.button>
+              {(prevBrand || nextBrand) && (
+                <div className="brand-pager">
+                  {prevBrand && (
+                    <button type="button" className="brand-pager-btn" onClick={() => onNavigate?.(prevBrand)} aria-label={`Previous brand: ${prevBrand}`}>
+                      <span aria-hidden="true">←</span> {prevBrand}
+                    </button>
+                  )}
+                  {nextBrand && (
+                    <button type="button" className="brand-pager-btn" onClick={() => onNavigate?.(nextBrand)} aria-label={`Next brand: ${nextBrand}`}>
+                      {nextBrand} <span aria-hidden="true">→</span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             <div style={{ marginTop: 24, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -155,9 +195,13 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
             <h2 className="area-overlay-title" style={{ marginTop: 6 }}>Campaign Work</h2>
             <p className="area-overlay-desc" style={{ marginTop: 4 }}>
               {definedCampaigns.length > 0
-                ? `${definedCampaigns.length} campaign${definedCampaigns.length > 1 ? 's' : ''} · ${totalCount} file${totalCount !== 1 ? 's' : ''}`
-                : `${totalCount} file${totalCount !== 1 ? 's' : ''}`}
+                ? `${definedCampaigns.length} campaign${definedCampaigns.length > 1 ? 's' : ''} · ${countText}`
+                : countText}
             </p>
+            <div className="workflow-header">
+              <WorkflowStrip />
+              <span className="workflow-header-note">every campaign below follows this path</span>
+            </div>
           </div>
         </div>
 
@@ -174,7 +218,6 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
             <CampaignSection
               key={campaign.id}
               campaign={campaign}
-              accentColor={accentColor}
               onCaseStudyOpen={setActiveCaseStudy}
             />
           ))}
@@ -184,19 +227,14 @@ export default function BrandSamplesView({ brandName, onClose }: Props) {
             <div className="campaign-section">
               <div className="campaign-section-header">
                 <h3 className="campaign-section-title">Other Work</h3>
-                <WorkflowStrip samples={ungrouped} />
               </div>
-              <div className="samples-grid campaign-samples-grid">
-                {ungrouped.map((sample, i) => (
-                  <motion.div
-                    key={sample.id}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: i * 0.04, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <SampleCard sample={sample} accentColor={accentColor} onCaseStudyOpen={setActiveCaseStudy} />
-                  </motion.div>
-                ))}
+              <div className="campaign-body">
+                {ungrouped.some(isVideoSample) && (
+                  <div className="video-row">
+                    {ungrouped.filter(isVideoSample).map(v => <VideoTile key={v.id} sample={v} />)}
+                  </div>
+                )}
+                <DocGrid docs={ungrouped.filter(x => !isVideoSample(x))} onCaseStudyOpen={setActiveCaseStudy} />
               </div>
             </div>
           )}
