@@ -3119,3 +3119,16 @@ button, a { cursor: none; font-family: inherit; }
 .hero-stats-draft-note { color: var(--burgundy); opacity: 0.8; }
 .hero-stat-label { color: var(--ink-soft); opacity: 1; }
 .campaign-collab-x { color: var(--ink-soft); }
+
+/* Workflow strip fits a phone: equal flexible steps instead of fixed widths */
+@media (max-width: 600px) {
+  .workflow-strip { overflow-x: visible; width: 100%; }
+  .workflow-step { flex: 1 1 0; width: auto; min-width: 0; }
+  .workflow-label { font-size: 10px; letter-spacing: 0; }
+  .wl-full { display: none; }
+  .workflow-header { width: 100%; }
+}
+
+.wl-tiny { display: none; }
+@media (max-width: 600px) { .wl-tiny { display: inline; } }
+@media (max-width: 380px) { .workflow-label { font-size: 9px; } .workflow-header-note { font-size: 20px; } }

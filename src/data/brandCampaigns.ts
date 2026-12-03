@@ -4244,11 +4244,11 @@ export function getSampleStep(sample: Sample): WorkflowStep {
   return 'creative'
 }
 
-export const WORKFLOW_STEPS: { id: WorkflowStep; label: string; short: string }[] = [
-  { id: 'brief',       label: 'Campaign Brief',      short: 'Brief' },
-  { id: 'sourcing',    label: 'Creator Sourcing',     short: 'Sourcing' },
-  { id: 'negotiation', label: 'Negotiation',          short: 'Negotiation' },
-  { id: 'creative',    label: 'Creative & Scripts',   short: 'Creative' },
-  { id: 'publishing',  label: 'Publishing',           short: 'Publishing' },
-  { id: 'reporting',   label: 'Insights & Payment',   short: 'Insights' },
+export const WORKFLOW_STEPS: { id: WorkflowStep; label: string; short: string; tiny: string }[] = [
+  { id: 'brief',       label: 'Campaign Brief',      short: 'Brief', tiny: 'Brief' },
+  { id: 'sourcing',    label: 'Creator Sourcing',     short: 'Sourcing', tiny: 'Source' },
+  { id: 'negotiation', label: 'Negotiation',          short: 'Negotiation', tiny: 'Deal' },
+  { id: 'creative',    label: 'Creative & Scripts',   short: 'Creative', tiny: 'Create' },
+  { id: 'publishing',  label: 'Publishing',           short: 'Publishing', tiny: 'Post' },
+  { id: 'reporting',   label: 'Insights & Payment',   short: 'Insights', tiny: 'Insight' },
 ]

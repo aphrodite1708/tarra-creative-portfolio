@@ -38,7 +38,7 @@ function WorkflowStrip() {
                 <circle cx="5" cy="5" r="3.5" />
               </svg>
             </div>
-            <span className="workflow-label">{step.short}</span>
+            <span className="workflow-label"><span className="wl-full">{step.short}</span><span className="wl-tiny">{step.tiny}</span></span>
           </div>
         )
       })}
