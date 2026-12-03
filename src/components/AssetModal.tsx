@@ -54,7 +54,8 @@ export default function AssetModal({ asset, onClose }: Props) {
   const video = isVideoLike && driveFileId ? resolveVideo(driveFileId) : null
   const useR2 = video?.kind === 'r2' && !r2Failed
   const isPdfFile = type === 'pdf' && !!file && /\.pdf($|\?)/i.test(file)
-  const isImage = type === 'image' && !!file
+  // Some images are registered as type 'pdf'; the file extension decides how to show it.
+  const isImage = !!file && (type === 'image' || /\.(png|jpe?g|webp|gif)($|\?)/i.test(file))
   const isOfficeFile = !!file && /\.(docx?|pptx?|xlsx?)($|\?)/i.test(file)
 
   const [closing, setClosing] = useState(false)

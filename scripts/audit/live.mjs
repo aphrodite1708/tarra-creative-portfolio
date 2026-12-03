@@ -30,7 +30,8 @@ const goBrandWall = async () => {
 }
 await goBrandWall()
 const names = await page.$$eval('.brand-logo-card', els => [...new Set(els.map(e => e.getAttribute('title')).filter(Boolean))])
-const mine = names.filter((_, i) => i % sn === si - 1).slice(0, limit || undefined)
+const only = arg('brands', '').split('|').filter(Boolean)
+const mine = (only.length ? names.filter(n => only.includes(n)) : names.filter((_, i) => i % sn === si - 1)).slice(0, limit || undefined)
 
 const report = { base, brands: [] }
 for (const name of mine) {
