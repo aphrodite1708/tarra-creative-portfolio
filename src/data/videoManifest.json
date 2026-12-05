@@ -328,6 +328,46 @@
   "status": "pending"
  },
  {
+  "driveId": "1bK85xqdtoQJ3G5RStoZfmHGSYJXKY5nk",
+  "sampleIds": [
+   "google-ugc-add-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1_2UbWIsQ8Pfpqjx1MInvOa-RR6mkcVrW",
+  "sampleIds": [
+   "garnier-micellar-ugc-add-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1Zb-V0a-V7kS_QIJyTLoFSMuFE8GAzbAi",
+  "sampleIds": [
+   "maybelline-superstay-powder-ugc-add-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1SAsXDJk3-obkXtTeiSA75KD0NIZ8AG2A",
+  "sampleIds": [
+   "number76-ugc-add-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1SP3nWO6dWEMb4dIaiGiU3ojtHqDpN9vE",
+  "sampleIds": [
+   "safi-ugc-add-3"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
   "driveId": "1pwpYG9EmpED0sT1LyOuttwdZlrinoeDy",
   "sampleIds": [
    "somethinc-brow-ugc-add-1"
