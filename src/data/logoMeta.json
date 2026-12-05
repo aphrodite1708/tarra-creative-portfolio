@@ -59,6 +59,11 @@
   "light": false,
   "w": 576
  },
+ "activgluta.png": {
+  "h": 409,
+  "light": true,
+  "w": 1600
+ },
  "ariul.png": {
   "h": 44,
   "light": false,
@@ -73,6 +78,11 @@
   "h": 512,
   "light": false,
   "w": 512
+ },
+ "astro.png": {
+  "h": 450,
+  "light": false,
+  "w": 449
  },
  "azarine logo.png": {
   "h": 55,
@@ -114,6 +124,11 @@
   "light": false,
   "w": 352
  },
+ "bodimax.png": {
+  "h": 172,
+  "light": false,
+  "w": 1000
+ },
  "brighty logo.png": {
   "h": 111,
   "light": false,
@@ -123,6 +138,16 @@
   "h": 67,
   "light": false,
   "w": 148
+ },
+ "ciara-dorskin.png": {
+  "h": 360,
+  "light": false,
+  "w": 2244
+ },
+ "ciara.png": {
+  "h": 450,
+  "light": false,
+  "w": 985
  },
  "collagena logo.png": {
   "h": 67,
@@ -159,6 +184,11 @@
   "light": false,
   "w": 648
  },
+ "dorskin.png": {
+  "h": 229,
+  "light": false,
+  "w": 1000
+ },
  "dove.png": {
   "h": 192,
   "light": false,
@@ -169,10 +199,20 @@
   "light": false,
   "w": 327
  },
+ "dsavior.png": {
+  "h": 450,
+  "light": false,
+  "w": 564
+ },
  "eileen-grace.png": {
   "h": 150,
   "light": false,
   "w": 150
+ },
+ "elformula.png": {
+  "h": 147,
+  "light": false,
+  "w": 1000
  },
  "elsheskin logo.png": {
   "h": 184,
@@ -214,6 +254,11 @@
   "light": false,
   "w": 150
  },
+ "female-secret.png": {
+  "h": 450,
+  "light": false,
+  "w": 500
+ },
  "finally-found-you.png": {
   "h": 1028,
   "light": false,
@@ -229,6 +274,11 @@
   "light": false,
   "w": 410
  },
+ "focallure.png": {
+  "h": 168,
+  "light": false,
+  "w": 1000
+ },
  "g2g logo.png": {
   "h": 65,
   "light": true,
@@ -239,10 +289,30 @@
   "light": false,
   "w": 1980
  },
+ "glad2glow.png": {
+  "h": 398,
+  "light": false,
+  "w": 1600
+ },
  "glafidsya.jpeg": {
   "h": 122,
   "light": false,
   "w": 866
+ },
+ "glowtech.png": {
+  "h": 447,
+  "light": false,
+  "w": 447
+ },
+ "google.png": {
+  "h": 496,
+  "light": false,
+  "w": 1600
+ },
+ "goute.png": {
+  "h": 353,
+  "light": false,
+  "w": 1000
  },
  "grace and glow logo.jpeg": {
   "h": 320,
@@ -250,9 +320,9 @@
   "w": 320
  },
  "grace-and-glow.png": {
-  "h": 72,
-  "light": true,
-  "w": 111
+  "h": 450,
+  "light": false,
+  "w": 590
  },
  "hansaplast.png": {
   "h": 123,
@@ -309,6 +379,11 @@
   "light": true,
   "w": 320
  },
+ "kaila-beaute.png": {
+  "h": 402,
+  "light": false,
+  "w": 1000
+ },
  "kanzler logo.jpeg": {
   "h": 318,
   "light": false,
@@ -323,6 +398,11 @@
   "h": 38,
   "light": false,
   "w": 142
+ },
+ "kiva.png": {
+  "h": 450,
+  "light": false,
+  "w": 972
  },
  "lab on hair logo.jpeg": {
   "h": 392,
@@ -399,6 +479,11 @@
   "light": false,
   "w": 496
  },
+ "mop.png": {
+  "h": 450,
+  "light": false,
+  "w": 707
+ },
  "msglow logo.png": {
   "h": 89,
   "light": false,
@@ -414,6 +499,11 @@
   "light": false,
   "w": 409
  },
+ "novo.png": {
+  "h": 283,
+  "light": false,
+  "w": 1000
+ },
  "npure logo.webp": {
   "h": 344,
   "light": false,
@@ -425,9 +515,14 @@
   "w": 352
  },
  "nukka.png": {
-  "h": 20,
+  "h": 320,
   "light": false,
-  "w": 63
+  "w": 800
+ },
+ "number76.png": {
+  "h": 283,
+  "light": false,
+  "w": 1200
  },
  "numbuzin logo.png": {
   "h": 60,
@@ -459,10 +554,20 @@
   "light": false,
   "w": 363
  },
+ "paxmolly.png": {
+  "h": 450,
+  "light": false,
+  "w": 694
+ },
  "paxmoly-logo.png": {
   "h": 149,
   "light": false,
   "w": 233
+ },
+ "picora.png": {
+  "h": 480,
+  "light": false,
+  "w": 480
  },
  "pinkrabbit logo.png": {
   "h": 123,
@@ -478,6 +583,16 @@
   "h": 168,
   "light": false,
   "w": 361
+ },
+ "proem.png": {
+  "h": 258,
+  "light": false,
+  "w": 1000
+ },
+ "pullman.png": {
+  "h": 198,
+  "light": false,
+  "w": 1000
  },
  "pureco logo.png": {
   "h": 198,
@@ -499,6 +614,11 @@
   "light": false,
   "w": 108
  },
+ "rovve.png": {
+  "h": 336,
+  "light": false,
+  "w": 1000
+ },
  "saff&co. logo.png": {
   "h": 265,
   "light": false,
@@ -509,10 +629,20 @@
   "light": false,
   "w": 694
  },
+ "salsa.png": {
+  "h": 557,
+  "light": false,
+  "w": 1375
+ },
  "sariayu logo.jpeg": {
   "h": 66,
   "light": false,
   "w": 242
+ },
+ "scarlett.png": {
+  "h": 152,
+  "light": false,
+  "w": 1000
  },
  "sculpt-skin.png": {
   "h": 150,
@@ -544,25 +674,50 @@
   "light": true,
   "w": 1138
  },
+ "skinmurch.png": {
+  "h": 900,
+  "light": false,
+  "w": 1230
+ },
  "skintific.png": {
   "h": 154,
   "light": false,
   "w": 1032
+ },
+ "somethinc.png": {
+  "h": 316,
+  "light": false,
+  "w": 1600
  },
  "sovia jewelry logo.png": {
   "h": 289,
   "light": true,
   "w": 214
  },
+ "sovia-jewelry.png": {
+  "h": 450,
+  "light": false,
+  "w": 363
+ },
  "spotify.png": {
   "h": 176,
   "light": false,
   "w": 580
  },
+ "sunlight.png": {
+  "h": 506,
+  "light": false,
+  "w": 585
+ },
  "sushiro.png": {
   "h": 284,
   "light": false,
   "w": 1056
+ },
+ "tansofficial.png": {
+  "h": 416,
+  "light": false,
+  "w": 592
  },
  "teddy clubs logo.png": {
   "h": 162,
@@ -570,14 +725,14 @@
   "w": 294
  },
  "the-originote.png": {
-  "h": 46,
-  "light": true,
-  "w": 140
+  "h": 339,
+  "light": false,
+  "w": 1000
  },
  "tirtir.png": {
-  "h": 204,
-  "light": true,
-  "w": 1074
+  "h": 219,
+  "light": false,
+  "w": 1000
  },
  "tokaed logo.png": {
   "h": 193,
@@ -594,10 +749,25 @@
   "light": true,
   "w": 1088
  },
+ "tresemme.png": {
+  "h": 861,
+  "light": false,
+  "w": 1600
+ },
  "trueve.png": {
   "h": 90,
   "light": false,
   "w": 342
+ },
+ "unilever.png": {
+  "h": 353,
+  "light": false,
+  "w": 1600
+ },
+ "vaseline.png": {
+  "h": 574,
+  "light": false,
+  "w": 1600
  },
  "wardah.png": {
   "h": 221,
@@ -618,6 +788,11 @@
   "h": 554,
   "light": false,
   "w": 554
+ },
+ "xixiu.png": {
+  "h": 266,
+  "light": false,
+  "w": 1000
  },
  "yellow_fit_kitchen_logo.png": {
   "h": 1104,

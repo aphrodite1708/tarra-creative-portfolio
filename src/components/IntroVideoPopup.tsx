@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 // First-visit intro video. Configure with VITE_INTRO_VIDEO_URL (and optionally VITE_INTRO_POSTER_URL,
 // VITE_INTRO_CAPTIONS_URL, a .vtt file). With no URL set nothing renders. Shown once per browser: closing
 // it or finishing the video means it never shows again.
-const SRC = (import.meta.env.VITE_INTRO_VIDEO_URL as string | undefined) ?? ''
+const SRC = (import.meta.env.VITE_INTRO_VIDEO_URL as string | undefined) || '/intro.mp4'
 const POSTER = (import.meta.env.VITE_INTRO_POSTER_URL as string | undefined) ?? ''
 const CAPTIONS = (import.meta.env.VITE_INTRO_CAPTIONS_URL as string | undefined) ?? ''
 const KEY = 'tarra-intro-seen'
