@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FOLDERS, type SectionId } from '../data/sections'
 import { BRANDS_LIST } from '../data/brands'
-import { PORTFOLIO_STATS, CALIBRATION_COPY } from '../data/stats'
+import { PORTFOLIO_STATS, PRODUCT_CATEGORIES, CLIENT_TYPES, CALIBRATION_COPY } from '../data/stats'
 import { isLightLogo } from '../data/logoMeta'
 import { logoWidthPct } from '../data/logoSize'
 import SectionView from './SectionView'
@@ -140,9 +140,25 @@ export default function HomeArchive() {
             <span className="hero-stat-label">Campaigns delivered</span>
           </div>
         </div>
+        <div className="hero-paid-line">
+          <b>{formatCompact(PORTFOLIO_STATS.paidReach)}</b> paid-ad reach <span>· {PORTFOLIO_STATS.paidCampaigns} campaign with paid data</span>
+        </div>
         {PORTFOLIO_STATS.isDraft && (
           <div className="hero-stats-draft-note">Draft figures — pending final sign-off</div>
         )}
+
+        <dl className="hero-lines">
+          <div className="hero-line">
+            <dt>works with</dt>
+            <dd>{PRODUCT_CATEGORIES.join(' · ')}</dd>
+          </div>
+          {CLIENT_TYPES.length > 0 && (
+            <div className="hero-line">
+              <dt>client types</dt>
+              <dd>{CLIENT_TYPES.join(' · ')}</dd>
+            </div>
+          )}
+        </dl>
 
         {CALIBRATION_COPY && (
           <div className="hero-calibration">
