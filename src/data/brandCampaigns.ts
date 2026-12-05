@@ -4173,16 +4173,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     ],
   },
   {
-    id: 'safi-ugc-published',
-    brand: 'Safi',
-    title: 'Safi — Published UGC',
-    subtitle: 'Published UGC',
-    year: '2026',
-    sampleIds: [
-      'safi-ugc-add-3',
-    ],
-  },
-  {
     id: 'bca-more-documents',
     brand: 'BCA',
     title: 'BCA — More documents',

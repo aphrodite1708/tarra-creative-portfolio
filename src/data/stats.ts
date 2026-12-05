@@ -8,15 +8,18 @@
 // varies enough that some real numbers were likely missed. Treat these as a
 // first draft — review and replace with final confirmed figures before
 // presenting them as settled claims.
+// Re-checked 5 Dec 2026 against the written insight descriptions (167 insights, 127 with readable numbers): organic views
+// and reach only, highest figure per insight, the paid-amplified Bio-Oil post and the duplicated Riri TikTok left out.
+// Line-by-line working: ~/tarra-portfolio-content/docs/stats-audit.csv. These are minimums, not totals.
 export const PORTFOLIO_STATS = {
-  totalViews: 215_375_490,
-  totalReach: 16_274_451,
+  totalViews: 8_960_233,
+  totalReach: 5_102_369,
   totalLikes: 102_613,
   totalShares: 5_483,
   totalSaves: 6_222,
   totalComments: 3_370,
   distinctBrands: 143,
-  totalCampaigns: 315,
+  totalCampaigns: 323,
   isDraft: true,
 }
 

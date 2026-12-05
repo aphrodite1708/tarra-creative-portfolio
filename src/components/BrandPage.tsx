@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { BRAND_LOGOS } from '../data/brands'
 import BrandSamplesView from './BrandSamplesView'
 import { isLightLogo } from '../data/logoMeta'
+import { logoWidthPct } from '../data/logoSize'
 
 // Size tiers — determines card/logo size
 const TIER_1 = [
@@ -231,5 +232,5 @@ function LogoCardImg({ name }: { name: string }) {
   const [failed, setFailed] = useState(false)
   const src = BRAND_LOGOS[name]
   if (!src || failed) return <span className="brand-logo-name">{name}</span>
-  return <img src={src} alt={name} className="brand-logo-img" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+  return <img src={src} alt={name} className="brand-logo-img" style={{ width: `${logoWidthPct(src, 0.5) ?? 80}%` }} loading="lazy" decoding="async" onError={() => setFailed(true)} />
 }

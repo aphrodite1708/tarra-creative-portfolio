@@ -246,7 +246,7 @@ button, a { cursor: none; font-family: inherit; }
   position: relative;
   width: auto;
   margin-left: -10px;
-  margin-bottom: -48px;
+  margin-bottom: 14px;
   pointer-events: none;
   z-index: 26;
   rotate: -1.5deg;
@@ -271,8 +271,8 @@ button, a { cursor: none; font-family: inherit; }
 
 .hero-photo {
   /* Large polaroid, as originally designed; scales with screen height and leaves room for the stats above */
-  height: clamp(210px, calc(100vh - 610px), 560px);
-  width: auto;
+  width: min(100%, max(190px, calc((100vh - 520px) * 0.908)));
+  height: auto;
   display: block;
 }
 
@@ -1168,7 +1168,7 @@ button, a { cursor: none; font-family: inherit; }
   .hero-name-first { font-size: clamp(2.2rem, 4vw, 3.4rem); }
   .hero-name-last  { font-size: clamp(2.4rem, 4.4vw, 3.8rem); }
   .panels-strip { padding-left: min(310px, 33vw); }
-  .hero-photo-wrap { width: calc(100% + 20px); margin-left: -4px; margin-bottom: -40px; }
+  .hero-photo-wrap { width: calc(100% + 20px); margin-left: -4px; margin-bottom: 10px; }
   .hero-categories { max-width: 100%; }
 }
 
@@ -1690,7 +1690,7 @@ button, a { cursor: none; font-family: inherit; }
   align-items: center;
   justify-content: center;
   height: 92px;
-  padding: 12px 16px;
+  padding: 8px 12px;
   background: rgba(255, 255, 255, 0.82);
   border-radius: 12px;
   border: 1px solid rgba(100, 31, 54, 0.08);
@@ -1830,7 +1830,7 @@ button, a { cursor: none; font-family: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: 12px;
   box-shadow: 0 2px 12px rgba(48, 35, 35, 0.06);
   transition: box-shadow 0.2s, transform 0.2s;
 }
@@ -1855,7 +1855,7 @@ button, a { cursor: none; font-family: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 18px;
+  padding: 10px;
   box-shadow: 0 1px 6px rgba(48, 35, 35, 0.05);
   transition: box-shadow 0.2s, transform 0.2s;
 }
@@ -1880,7 +1880,7 @@ button, a { cursor: none; font-family: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px;
+  padding: 8px;
   box-shadow: 0 1px 4px rgba(48, 35, 35, 0.04);
 }
 
@@ -2616,8 +2616,9 @@ button, a { cursor: none; font-family: inherit; }
 }
 
 .brand-logo-img {
-  max-width: 80%;
-  max-height: 72%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
 }
 
 /* ─── Bigger brand chips (brands strip) ──────────────────────── */
@@ -2690,7 +2691,7 @@ button, a { cursor: none; font-family: inherit; }
 .brand-logo-card--t3 {
   width: auto;
   height: 132px;
-  padding: 22px 26px;
+  padding: 12px 16px;
   border-radius: 10px;
   background: #fffdf9 !important;
   border: 1px solid rgba(48, 35, 35, 0.07);
@@ -2722,7 +2723,7 @@ button, a { cursor: none; font-family: inherit; }
   .brand-logo-grid--t3 { grid-template-columns: repeat(2, 1fr); gap: 14px; }
   .brand-logo-card--t1,
   .brand-logo-card--t2,
-  .brand-logo-card--t3 { height: 104px; padding: 16px 18px; }
+  .brand-logo-card--t3 { height: 104px; padding: 10px 12px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
