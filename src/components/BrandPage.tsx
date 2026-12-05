@@ -213,7 +213,7 @@ export default function BrandPage({ onClose }: Props) {
       <AnimatePresence>
         {selectedBrand && (
           <BrandSamplesView
-            key={selectedBrand}
+            key="brand-overlay"
             brandName={selectedBrand}
             onClose={() => setSelectedBrand(null)}
             prevBrand={idx > 0 ? order[idx - 1] : undefined}

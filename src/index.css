@@ -2328,8 +2328,6 @@ button, a { cursor: none; font-family: inherit; }
   position: fixed;
   inset: 0;
   background: rgba(48, 35, 35, 0.62);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
   z-index: 10000;
   display: flex;
   align-items: center;
@@ -3161,7 +3159,7 @@ button, a { cursor: none; font-family: inherit; }
 
 /* Covers the Drive player's pop-out button so visitors cannot jump to the Drive page */
 .asset-modal-frame-wrap--video { position: relative; }
-.asset-modal-popout-cover { position: absolute; top: 0; right: 0; width: 76px; height: 64px; background: #000 url('/logo.svg') center / 38px no-repeat; z-index: 3; }
+.asset-modal-popout-cover { position: absolute; top: 6px; right: 6px; width: 54px; height: 54px; border-radius: 12px; background: url('/logo.svg') center / cover no-repeat; z-index: 3; }
 
 .hero-intro-link {
   display: inline-flex; align-items: center; gap: 7px;
@@ -3173,3 +3171,9 @@ button, a { cursor: none; font-family: inherit; }
 }
 .hero-intro-link:hover { text-decoration-color: var(--burgundy); }
 .hero-intro-link:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 4px; border-radius: 4px; }
+
+/* Previous / next brand buttons sit in the middle of the page on desktop */
+@media (min-width: 901px) {
+  .area-breadcrumb { position: static; }
+  .area-breadcrumb .brand-pager { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); margin-left: 0; flex-wrap: nowrap; }
+}
