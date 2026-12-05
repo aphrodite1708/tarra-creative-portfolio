@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { BRAND_LOGOS } from '../data/brands'
 import { getSamplesByBrand } from '../data/samples'
@@ -122,6 +122,11 @@ export default function BrandSamplesView({ brandName, onClose, prevBrand, nextBr
   const [logoFailed, setLogoFailed] = useState(false)
   const [activeCaseStudy, setActiveCaseStudy] = useState<string | null>(null)
 
+  useEffect(() => {
+    setLogoFailed(false); setActiveCaseStudy(null)
+    document.querySelector('.area-overlay')?.scrollTo({ top: 0 })
+  }, [brandName])
+
   const logo = BRAND_LOGOS[brandName]
   const caseStudyFolder = FOLDERS.find(f => f.id === 'campaigns')!
 
@@ -147,6 +152,7 @@ export default function BrandSamplesView({ brandName, onClose, prevBrand, nextBr
         exit={{ x: '100%' }}
         transition={{ duration: 0.48, ease: [0.16, 1, 0.3, 1] }}
       >
+        <motion.div key={brandName} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}>
         {/* Header */}
         <div className="area-overlay-header" style={{ background: '#DEC5C8', color: '#641F36' }}>
           <div className="area-overlay-inner">
@@ -239,6 +245,7 @@ export default function BrandSamplesView({ brandName, onClose, prevBrand, nextBr
             </div>
           )}
         </div>
+        </motion.div>
       </motion.div>
 
       <AnimatePresence>

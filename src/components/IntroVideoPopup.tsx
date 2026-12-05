@@ -7,25 +7,19 @@ import { createPortal } from 'react-dom'
 const SRC = (import.meta.env.VITE_INTRO_VIDEO_URL as string | undefined) || '/intro.mp4'
 const POSTER = (import.meta.env.VITE_INTRO_POSTER_URL as string | undefined) ?? ''
 const CAPTIONS = (import.meta.env.VITE_INTRO_CAPTIONS_URL as string | undefined) ?? ''
-const KEY = 'tarra-intro-seen'
 export const OPEN_EVENT = 'app:open-intro'
 const CLOSE_MS = 180
 
-function alreadySeen(): boolean {
-  try { return localStorage.getItem(KEY) === '1' } catch { return false }
-}
-function markSeen() {
-  try { localStorage.setItem(KEY, '1') } catch { /* private mode: it may show again, which is harmless */ }
-}
+// Shown on every page load or visit; going back to the home page inside the app does not replay it.
+let shownThisLoad = false
 
 export default function IntroVideoPopup() {
-  const [open, setOpen] = useState(() => !!SRC && !alreadySeen())
+  const [open, setOpen] = useState(() => { if (!SRC || shownThisLoad) return false; shownThisLoad = true; return true })
   const [closing, setClosing] = useState(false)
   const [failed, setFailed] = useState(false)
   const closeRef = useRef<HTMLButtonElement>(null)
 
   const close = useCallback(() => {
-    markSeen()
     setClosing(true)
     window.setTimeout(() => setOpen(false), CLOSE_MS)
   }, [])
@@ -70,7 +64,6 @@ export default function IntroVideoPopup() {
           playsInline
           preload="metadata"
           controlsList="nodownload"
-          onEnded={markSeen}
           onError={() => setFailed(true)}
         >
           {CAPTIONS && <track kind="captions" src={CAPTIONS} srcLang="en" label="English" default />}
