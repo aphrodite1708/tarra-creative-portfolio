@@ -10,10 +10,14 @@
 // presenting them as settled claims.
 // Re-checked 5 Dec 2026 against the written insight descriptions (167 insights, 127 with readable numbers): organic views
 // and reach only, highest figure per insight, the paid-amplified Bio-Oil post and the duplicated Riri TikTok left out.
-// Line-by-line working: ~/tarra-portfolio-content/docs/stats-audit.csv. These are minimums, not totals.
+// Rebuild with: python3 scripts/audit/stats.py <csv>; line-by-line working: ~/tarra-portfolio-content/docs/stats-audit.csv. These are minimums, not totals.
 export const PORTFOLIO_STATS = {
-  totalViews: 8_960_233,
-  totalReach: 5_102_369,
+  totalViews: 8_983_301,
+  totalReach: 5_396_289,
+  // Paid amplification: only one insight on file reports it (Bio-Oil Dry Skin Gel Reels, amplified by the brand's own account).
+  paidReach: 10_558_902,
+  paidViews: 158_341,
+  paidCampaigns: 1,
   totalLikes: 102_613,
   totalShares: 5_483,
   totalSaves: 6_222,
