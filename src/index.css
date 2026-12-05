@@ -3161,7 +3161,7 @@ button, a { cursor: none; font-family: inherit; }
 
 /* Covers the Drive player's pop-out button so visitors cannot jump to the Drive page */
 .asset-modal-frame-wrap--video { position: relative; }
-.asset-modal-popout-cover { position: absolute; top: 0; right: 0; width: 76px; height: 64px; background: #000; z-index: 3; }
+.asset-modal-popout-cover { position: absolute; top: 0; right: 0; width: 76px; height: 64px; background: #000 url('/logo.svg') center / 38px no-repeat; z-index: 3; }
 
 .hero-intro-link {
   display: inline-flex; align-items: center; gap: 7px;
