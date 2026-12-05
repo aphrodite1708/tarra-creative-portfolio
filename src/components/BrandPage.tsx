@@ -4,6 +4,7 @@ import { BRAND_LOGOS } from '../data/brands'
 import BrandSamplesView from './BrandSamplesView'
 import { isLightLogo } from '../data/logoMeta'
 import { logoWidthPct } from '../data/logoSize'
+import { PORTFOLIO_STATS } from '../data/stats'
 
 // Size tiers — determines card/logo size
 const TIER_1 = [
@@ -172,20 +173,20 @@ export default function BrandPage({ onClose }: Props) {
           <div className="brand-results-title">Selected results</div>
           <div className="brand-results-grid">
             <div className="brand-result-item">
+              <span className="brand-result-num">1.1M</span>
+              <span className="brand-result-label">TikTok views — LG PuriCare 360</span>
+            </div>
+            <div className="brand-result-item">
+              <span className="brand-result-num">1.1M</span>
+              <span className="brand-result-label">TikTok views — Glafidsya Premium Ferment Barrier</span>
+            </div>
+            <div className="brand-result-item">
               <span className="brand-result-num">729K</span>
               <span className="brand-result-label">Reel views — Safi Age Defy</span>
             </div>
             <div className="brand-result-item">
-              <span className="brand-result-num">271K</span>
-              <span className="brand-result-label">Reel plays — Lazada × Keluarga Ada Aja</span>
-            </div>
-            <div className="brand-result-item">
-              <span className="brand-result-num">82K</span>
-              <span className="brand-result-label">Story views — Sculpt Skin · 1,894 link clicks</span>
-            </div>
-            <div className="brand-result-item">
-              <span className="brand-result-num">50+</span>
-              <span className="brand-result-label">Brand campaigns managed end-to-end</span>
+              <span className="brand-result-num">{PORTFOLIO_STATS.totalCampaigns}</span>
+              <span className="brand-result-label">Campaigns across {PORTFOLIO_STATS.distinctBrands} brands</span>
             </div>
           </div>
         </div>
