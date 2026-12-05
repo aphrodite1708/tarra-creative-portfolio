@@ -52,6 +52,8 @@ LOGOS = {
     'goute': ('goute logo.jpg', 'auto'),
     'elformula': ('elformula logo.webp', 'auto'),
     'mop': ('MOP logo.png', 'auto'),
+    'localu': ('localu logo.jpg', 'auto'),
+    'cazi-brand': ('cazi logo.jpg', 'auto'),
     'salsa': ('salsa logo.png', 'auto'),
     'dorskin': ('dorskin logo.png', 'auto'),   # not re-supplied; enlarged from the existing file, needed for the Ciara x dorskin pair
 }

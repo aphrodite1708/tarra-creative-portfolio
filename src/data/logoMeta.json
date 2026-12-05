@@ -134,6 +134,11 @@
   "light": false,
   "w": 252
  },
+ "cazi-brand.png": {
+  "h": 450,
+  "light": false,
+  "w": 450
+ },
  "ciara logo.png": {
   "h": 67,
   "light": false,
@@ -433,6 +438,11 @@
   "h": 288,
   "light": false,
   "w": 944
+ },
+ "localu.png": {
+  "h": 152,
+  "light": false,
+  "w": 532
  },
  "loreal.png": {
   "h": 118,
