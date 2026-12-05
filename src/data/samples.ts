@@ -2448,15 +2448,6 @@ export const SAMPLES: Partial<Record<SectionId, Record<number, Sample[]>>> = {
         year: '2026',
       },
       {
-        id: 'safi-ugc-add-3',
-        title: 'Safi — Published UGC',
-        brand: 'Safi',
-        type: 'link',
-        url: 'https://drive.google.com/file/d/1SP3nWO6dWEMb4dIaiGiU3ojtHqDpN9vE/view?usp=sharing',
-        description: 'Published UGC for Safi.',
-        year: '2026',
-      },
-      {
         id: 'somethinc-brow-ugc-add-1',
         title: 'Somethinc — Brow Published UGC',
         brand: 'Somethinc',

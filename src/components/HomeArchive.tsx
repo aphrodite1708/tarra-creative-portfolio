@@ -2,8 +2,9 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FOLDERS, type SectionId } from '../data/sections'
 import { BRANDS_LIST } from '../data/brands'
-import { PORTFOLIO_STATS, PRODUCT_CATEGORIES, CLIENT_TYPES, CALIBRATION_COPY } from '../data/stats'
+import { PORTFOLIO_STATS, CALIBRATION_COPY } from '../data/stats'
 import { isLightLogo } from '../data/logoMeta'
+import { logoWidthPct } from '../data/logoSize'
 import SectionView from './SectionView'
 import AreaView from './AreaView'
 import CaseStudyView from './CaseStudyView'
@@ -24,7 +25,7 @@ function GridLogo({ name, src }: { name: string; src: string }) {
   if (failed) return null
   return (
     <div className={`grid-logo-cell${isLightLogo(src) ? ' grid-logo-cell--light' : ''}`}>
-      <img src={src} alt={name} className="grid-logo" loading="lazy" decoding="async" onError={() => setFailed(true)} />
+      <img src={src} alt={name} className="grid-logo" style={{ width: `${logoWidthPct(src, 0.56) ?? 70}%` }} loading="lazy" decoding="async" onError={() => setFailed(true)} />
     </div>
   )
 }
@@ -142,19 +143,6 @@ export default function HomeArchive() {
         {PORTFOLIO_STATS.isDraft && (
           <div className="hero-stats-draft-note">Draft figures — pending final sign-off</div>
         )}
-
-        <dl className="hero-lines">
-          <div className="hero-line">
-            <dt>works with</dt>
-            <dd>{PRODUCT_CATEGORIES.join(' · ')}</dd>
-          </div>
-          {CLIENT_TYPES.length > 0 && (
-            <div className="hero-line">
-              <dt>client types</dt>
-              <dd>{CLIENT_TYPES.join(' · ')}</dd>
-            </div>
-          )}
-        </dl>
 
         {CALIBRATION_COPY && (
           <div className="hero-calibration">
