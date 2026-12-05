@@ -8,6 +8,7 @@ const SRC = (import.meta.env.VITE_INTRO_VIDEO_URL as string | undefined) || '/in
 const POSTER = (import.meta.env.VITE_INTRO_POSTER_URL as string | undefined) ?? ''
 const CAPTIONS = (import.meta.env.VITE_INTRO_CAPTIONS_URL as string | undefined) ?? ''
 const KEY = 'tarra-intro-seen'
+export const OPEN_EVENT = 'app:open-intro'
 const CLOSE_MS = 180
 
 function alreadySeen(): boolean {
@@ -36,6 +37,13 @@ export default function IntroVideoPopup() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open, close])
+
+  // The "watch my intro" link on the page can bring the popup back at any time.
+  useEffect(() => {
+    const reopen = () => { setClosing(false); setFailed(false); setOpen(true) }
+    window.addEventListener(OPEN_EVENT, reopen)
+    return () => window.removeEventListener(OPEN_EVENT, reopen)
+  }, [])
 
   // If the file cannot be played, skip the popup silently rather than show a broken player.
   useEffect(() => { if (failed) setOpen(false) }, [failed])

@@ -10,7 +10,7 @@ import AreaView from './AreaView'
 import CaseStudyView from './CaseStudyView'
 import BrandPage from './BrandPage'
 import CreatorPage from './CreatorPage'
-import IntroVideoPopup from './IntroVideoPopup'
+import IntroVideoPopup, { OPEN_EVENT } from './IntroVideoPopup'
 
 function formatCompact(n: number): string {
   if (n >= 1_000_000) return `${Math.round(n / 100_000) / 10}M+`
@@ -121,6 +121,11 @@ export default function HomeArchive() {
           <span className="hero-name-last">Ananda</span>
         </h1>
         <p className="hero-quote">"Understanding people.<br />Developing ideas.<br />Creating work that connects."</p>
+
+        <button type="button" className="hero-intro-link" onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3" /></svg>
+          Hello, watch me :)
+        </button>
 
         <div className="hero-stats">
           <div className="hero-stat">

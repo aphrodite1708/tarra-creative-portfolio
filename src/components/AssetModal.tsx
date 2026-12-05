@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import PdfViewer from './PdfViewer'
-import { resolveVideo } from '../data/videoHosting'
+import { resolveVideo, isDriveImage, driveImageUrl } from '../data/videoHosting'
 
 export function getDriveFileId(url: string): string | null {
   const m = url.match(/\/file\/d\/([^/?#]+)/)
@@ -49,13 +49,15 @@ export default function AssetModal({ asset, onClose }: Props) {
   const { title, type, file, url } = asset
   const driveFileId = url ? getDriveFileId(url) : null
   const driveEmbed = driveFileId ? `https://drive.google.com/file/d/${driveFileId}/preview` : null
-  const isVideoLike = (type === 'link' || type === 'video') && !!driveEmbed
+  const driveIsImage = !!driveFileId && isDriveImage(driveFileId)
+  const isVideoLike = (type === 'link' || type === 'video') && !!driveEmbed && !driveIsImage
   const [r2Failed, setR2Failed] = useState(false)
   const video = isVideoLike && driveFileId ? resolveVideo(driveFileId) : null
   const useR2 = video?.kind === 'r2' && !r2Failed
   const isPdfFile = type === 'pdf' && !!file && /\.pdf($|\?)/i.test(file)
   // Some images are registered as type 'pdf'; the file extension decides how to show it.
-  const isImage = !!file && (type === 'image' || /\.(png|jpe?g|webp|gif)($|\?)/i.test(file))
+  const isImage = driveIsImage || (!!file && (type === 'image' || /\.(png|jpe?g|webp|gif)($|\?)/i.test(file)))
+  const imageSrc = driveIsImage && driveFileId ? driveImageUrl(driveFileId) : file
   const isOfficeFile = !!file && /\.(docx?|pptx?|xlsx?)($|\?)/i.test(file)
 
   const [closing, setClosing] = useState(false)
@@ -137,6 +139,8 @@ export default function AssetModal({ asset, onClose }: Props) {
             onLoad={ready}
           />
         )}
+        {/* Hides Google's own "open in Drive" pop-out arrow in the player's top-right corner */}
+        <div className="asset-modal-popout-cover" aria-hidden="true" />
       </div>
     )
   } else if (isImage) {
@@ -148,7 +152,7 @@ export default function AssetModal({ asset, onClose }: Props) {
         {state !== 'failed' && (
           <img
             key={attempt}
-            src={file}
+            src={imageSrc}
             alt={title}
             className={`asset-modal-image${state === 'ready' ? ' is-ready' : ''}`}
             onLoad={ready}

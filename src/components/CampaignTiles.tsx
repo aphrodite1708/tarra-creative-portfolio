@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import AssetModal, { getDriveFileId } from './AssetModal'
 import PdfThumbnail from './PdfThumbnail'
-import { resolveVideo } from '../data/videoHosting'
+import { resolveVideo, isDriveImage } from '../data/videoHosting'
 import { DOC_ROLE_LABEL, getDocRole } from '../data/campaignLayout'
 import type { CampaignUnit } from '../data/campaignLayout'
 import type { Sample } from '../data/samples'
@@ -26,6 +26,7 @@ export function VideoTile({ sample }: TileProps) {
   const [posterFallback, setPosterFallback] = useState(false)
   const driveId = sample.url ? getDriveFileId(sample.url) : null
   const resolved = driveId ? resolveVideo(driveId) : null
+  const isPhoto = !!driveId && isDriveImage(driveId)
   const poster = resolved ? (resolved.kind === 'r2' && !posterFallback ? resolved.poster : resolved.thumbnail) : null
 
   return (
@@ -36,7 +37,7 @@ export function VideoTile({ sample }: TileProps) {
         onClick={() => setOpen(true)}
         whileHover={{ y: -4, rotate: -0.6 }}
         whileTap={{ scale: 0.98 }}
-        aria-label={`Play video: ${sample.title}`}
+        aria-label={`${isPhoto ? 'View image' : 'Play video'}: ${sample.title}`}
       >
         <span className="tile-tape" aria-hidden="true" />
         {poster && !thumbFailed && (
@@ -49,7 +50,7 @@ export function VideoTile({ sample }: TileProps) {
             onError={() => (resolved?.kind === 'r2' && !posterFallback ? setPosterFallback(true) : setThumbFailed(true))}
           />
         )}
-        <span className="video-tile-play"><PlayIcon /></span>
+        {!isPhoto && <span className="video-tile-play"><PlayIcon /></span>}
         <span className="video-tile-caption">Published UGC{sample.year ? ` · ${sample.year}` : ''}</span>
       </motion.button>
       {open && (

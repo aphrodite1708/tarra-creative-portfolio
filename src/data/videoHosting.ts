@@ -13,6 +13,8 @@ export interface VideoRow {
   sampleIds: string[]
   driveFileName: string
   status: 'pending' | 'uploaded'
+  /** What the Drive file really is. Image-only UGC is shown as a photo, with no play button. */
+  kind?: 'video' | 'image'
 }
 
 const R2_BASE_URL = ((import.meta.env.VITE_R2_BASE_URL as string | undefined) ?? '').replace(/\/$/, '')
@@ -39,4 +41,13 @@ export function resolveVideo(driveId: string): ResolvedVideo {
     iframeUrl: `https://drive.google.com/file/d/${driveId}/preview`,
     thumbnail: `https://drive.google.com/thumbnail?id=${driveId}&sz=w400`,
   }
+}
+
+/** True when the Drive file is a picture (no play button, shown as an image). */
+export function isDriveImage(driveId: string): boolean {
+  return rows.get(driveId)?.kind === 'image'
+}
+
+export function driveImageUrl(driveId: string, width = 1600): string {
+  return `https://drive.google.com/thumbnail?id=${driveId}&sz=w${width}`
 }
