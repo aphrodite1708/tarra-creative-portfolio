@@ -54,16 +54,6 @@
   "light": false,
   "w": 299
  },
- "activgluta.jpg": {
-  "h": 720,
-  "light": false,
-  "w": 576
- },
- "activgluta.png": {
-  "h": 409,
-  "light": true,
-  "w": 1600
- },
  "ariul.png": {
   "h": 44,
   "light": false,
@@ -135,9 +125,9 @@
   "w": 252
  },
  "cazi-brand.png": {
-  "h": 450,
+  "h": 900,
   "light": false,
-  "w": 450
+  "w": 900
  },
  "ciara logo.png": {
   "h": 67,
@@ -440,9 +430,9 @@
   "w": 944
  },
  "localu.png": {
-  "h": 152,
+  "h": 331,
   "light": false,
-  "w": 532
+  "w": 1600
  },
  "loreal.png": {
   "h": 118,
@@ -525,9 +515,9 @@
   "w": 352
  },
  "nukka.png": {
-  "h": 320,
+  "h": 494,
   "light": false,
-  "w": 800
+  "w": 1600
  },
  "number76.png": {
   "h": 283,
@@ -749,10 +739,10 @@
   "light": false,
   "w": 673
  },
- "tomo kenko logo.png": {
-  "h": 141,
-  "light": false,
-  "w": 425
+ "tomo-kenko.png": {
+  "h": 409,
+  "light": true,
+  "w": 1600
  },
  "tresemme logo.png": {
   "h": 268,

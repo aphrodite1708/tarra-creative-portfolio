@@ -541,8 +541,8 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
   // ── Activgluta ───────────────────────────────────────────────
   {
     id: 'activgluta-ig-tiktok-campaign',
-    brand: 'Activgluta',
-    title: 'Instagram & TikTok Campaign',
+    brand: 'Tomo Kenko',
+    title: 'Activgluta — Instagram & TikTok Campaign',
     subtitle: 'IG Stories + TikTok — beauty supplement activation',
     year: '2025',
     sampleIds: ['activgluta-instagram-insight', 'activgluta-tiktok-insight'],
@@ -1163,6 +1163,8 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'erha-active-light-sunscreen-creator-outreach',
       'erha-active-light-sunscreen-ugc',
       'erha-active-light-sunscreen-ugc-2',
+      'erha-reels-storyline-brief',
+      'erha-doc-product-knowledge-pptx',
     ],
   },
 
@@ -1191,16 +1193,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     collabBrands: ['Watsons'],
   },
 
-  {
-    id: 'erha-reels-storyline',
-    brand: 'Erha',
-    title: 'Erha — IG Reels Storyline',
-    subtitle: 'IG Reels content storyline · creator script and scene breakdown for Erha skincare campaign',
-    year: '2025',
-    sampleIds: [
-      'erha-reels-storyline-brief',
-    ],
-  },
   {
     id: 'erha-perfect-shield-hydra-clearly',
     brand: 'Erha',
@@ -4207,24 +4199,8 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: 'Briefs, scripts and insights',
     year: '',
     sampleIds: [
-      'beauty-of-joseon-doc-boj-10-serums-script',
-      'beauty-of-joseon-doc-boj-storyline-centella',
-      'beauty-of-joseon-doc-boj-script-rice-honey',
-      'beauty-of-joseon-doc-boj-script-sunscreen-aqua',
-      'beauty-of-joseon-doc-boj-sunscreen-og-script',
       'beauty-of-joseon-doc-brief-apricot-blossom-peeling-gel-campaign-2',
       'beauty-of-joseon-doc-brief-boj-centella',
-      'beauty-of-joseon-doc-brief-boj-december',
-    ],
-  },
-  {
-    id: 'brighty-more-documents',
-    brand: 'Brighty',
-    title: 'Brighty — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'brighty-doc-brief-brighty-peeling-solution',
     ],
   },
   {
@@ -4236,18 +4212,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     sampleIds: [
       'salsa-doc-brief-cushion-tiktok',
       'salsa-doc-thumbnail-youtube',
-    ],
-  },
-  {
-    id: 'd-rskin-more-documents',
-    brand: 'dörskin',
-    title: 'dörskin — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'd-rskin-doc-brief-dorskin-matcha-glow-mask',
-      'd-rskin-doc-dorskin-matcha-glow',
-      'd-rskin-doc-product-knowledge-dorskin',
     ],
   },
   {
@@ -4277,10 +4241,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: 'Briefs, scripts and insights',
     year: '',
     sampleIds: [
-      'wardah-doc-brief-wardah-nmf-amino',
-      'wardah-doc-wardah-nmf-amino-script',
-      'wardah-doc-insight-reels-skin-update',
-      'wardah-doc-insight-story-skin-update',
       'wardah-doc-wardah-skin-update',
     ],
   },
@@ -4291,52 +4251,7 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     subtitle: 'Briefs, scripts and insights',
     year: '',
     sampleIds: [
-      'dr-belle-doc-brief-dr-belle',
-      'dr-belle-doc-insight-dr-belle',
       'dr-belle-doc-dr-belle-script',
-    ],
-  },
-  {
-    id: 'firstlab-more-documents',
-    brand: 'Firstlab',
-    title: 'Firstlab — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'firstlab-doc-brief-firstlab',
-      'firstlab-doc-first-lab-product-knowledge',
-      'firstlab-doc-insight-firstlab',
-    ],
-  },
-  {
-    id: 'd-savior-more-documents',
-    brand: 'D\'Savior',
-    title: 'D\'Savior — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'd-savior-doc-d-savior-product-knowledge',
-    ],
-  },
-  {
-    id: 'holigrels-more-documents',
-    brand: 'Holigrels',
-    title: 'Holigrels — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'holigrels-doc-endorsement-brief-holigrels',
-      'holigrels-doc-storyline-holigrels',
-    ],
-  },
-  {
-    id: 'herborist-more-documents',
-    brand: 'Herborist',
-    title: 'Herborist — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'herborist-doc-herborist-pr-package',
     ],
   },
   {
@@ -4350,49 +4265,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     ],
   },
   {
-    id: 'dove-more-documents',
-    brand: 'Dove',
-    title: 'Dove — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'dove-doc-insight-dove-soap-school-lesson',
-      'dove-doc-insight-dove-soap-schoolday',
-      'dove-doc-brief-dove-soap-schoolday',
-    ],
-  },
-  {
-    id: 'mediheal-more-documents',
-    brand: 'Mediheal',
-    title: 'Mediheal — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'mediheal-doc-insight-mediheal',
-      'mediheal-doc-kol-brief-mediheal',
-    ],
-  },
-  {
-    id: 'ownskin-more-documents',
-    brand: 'OWNSKIN',
-    title: 'OWNSKIN — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'ownskin-doc-insight-ownskin',
-    ],
-  },
-  {
-    id: 'erha-more-documents',
-    brand: 'Erha',
-    title: 'Erha — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'erha-doc-product-knowledge-pptx',
-    ],
-  },
-  {
     id: 'purekids-more-documents',
     brand: 'Purekids',
     title: 'Purekids — More documents',
@@ -4403,17 +4275,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     ],
   },
   {
-    id: 'ros-all-day-more-documents',
-    brand: 'Rosé All Day',
-    title: 'Rosé All Day — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'ros-all-day-doc-rad-brief-concealer-new-shade-ivory',
-      'ros-all-day-doc-insight-rad-concealer',
-    ],
-  },
-  {
     id: 'lencir-more-documents',
     brand: 'Lencir',
     title: 'Lencir — More documents',
@@ -4421,7 +4282,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '',
     sampleIds: [
       'lencir-doc-storyline-lencir-lifestyle-daily-routine-approach',
-      'lencir-doc-brief-lencir',
     ],
   },
   {
@@ -4432,16 +4292,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '',
     sampleIds: [
       'saff-co-doc-saff-co-portfolio',
-    ],
-  },
-  {
-    id: 'rovve-more-documents',
-    brand: 'Rovve',
-    title: 'Rovve — More documents',
-    subtitle: 'Briefs, scripts and insights',
-    year: '',
-    sampleIds: [
-      'rovve-doc-brief-rovve',
     ],
   },
   {
