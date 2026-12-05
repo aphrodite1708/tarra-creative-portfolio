@@ -1,6 +1,6 @@
 # Intro video popup
 
-Shows once, on a visitor's first visit, titled "Hi! Please watch this…". Closing it or finishing the video means it
+Shows once, on a visitor's first visit, titled "Hello, watch me :)". Closing it or finishing the video means it
 never shows again in that browser. It does nothing until you give it a video.
 
 Set these in Vercel (Project > Settings > Environment Variables), then redeploy:

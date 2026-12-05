@@ -19,7 +19,7 @@ LOGOS = {
     'tirtir': ('tirtir logo.jpeg', 'auto'),
     'google': ('google logo.webp', 'auto'),
     'tresemme': ('@tresemme.png', 'auto'),
-    'activgluta': ('tomo kenko activgluta logo.png', 'auto'),
+    'tomo-kenko': ('tomo kenko activgluta logo.png', 'auto'),
     'ciara': ('ciara logo.png', 'auto'),
     'glad2glow': ('@glad2glow.png', 'auto'),
     'grace-and-glow': ('grace and glow logo.png', 'auto'),
@@ -27,7 +27,7 @@ LOGOS = {
     'rovve': ('rove logo.png', 'auto'),
     'scarlett': ('scarlett logo.jpeg', 'auto'),
     'the-originote': ('the originote logo.png', 'auto'),
-    'nukka': ('nukka logo.jpeg', 'block'),
+    'nukka': ('nukka logo v2.png', 'auto'),
     'paxmolly': ('paxmolly logo.png', 'auto'),
     'sovia-jewelry': ('sovia jewelry logo.jpeg', 'block'),
     'bodimax': ('bodimax logo.jpeg', 'auto'),
@@ -52,13 +52,13 @@ LOGOS = {
     'goute': ('goute logo.jpg', 'auto'),
     'elformula': ('elformula logo.webp', 'auto'),
     'mop': ('MOP logo.png', 'auto'),
-    'localu': ('localu logo.jpg', 'auto'),
-    'cazi-brand': ('cazi logo.jpg', 'auto'),
+    'localu': ('localu logo v2.png', 'key'),
+    'cazi-brand': ('cazi logo v2.png', 'block'),
     'salsa': ('salsa logo.png', 'auto'),
     'dorskin': ('dorskin logo.png', 'auto'),   # not re-supplied; enlarged from the existing file, needed for the Ciara x dorskin pair
 }
 EDGE = {'dsavior': 4}   # supplied file has a thin grey frame around the artwork
-LIGHT = {'activgluta'}   # white ink: the site shows these on its burgundy card
+LIGHT = {'tomo-kenko'}   # white ink: the site shows these on its burgundy card
 GRADIENT = {'google', 'vaseline', 'number76'}  # no edge-sharpening curve, they carry gradients/fine shading
 
 
@@ -100,6 +100,15 @@ def process(slug, fname, mode):
     a = np.asarray(im).astype(np.float32)
     h, w = a.shape[:2]
     alpha = a[:, :, 3] / 255
+    if mode == 'key':
+        # artwork was exported with a fake checkerboard "transparency": keep only the saturated (coloured) ink
+        mx, mn = a[:, :, :3].max(axis=2), a[:, :, :3].min(axis=2)
+        sat = (mx - mn) / np.maximum(mx, 1)
+        ink = sat > 0.12
+        col = np.median(a[:, :, :3][sat > 0.3], axis=0)
+        alpha = np.clip((sat - 0.10) / 0.25, 0, 1)
+        a = np.dstack([np.broadcast_to(col, a[:, :, :3].shape), alpha * 255])
+        mode = 'auto'
     has_alpha = (alpha < 0.98).mean() > 0.02
     if has_alpha:
         kind = 'alpha'
