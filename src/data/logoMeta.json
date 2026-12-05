@@ -1,8 +1,8 @@
 {
  "ariul.png": {
-  "h": 637,
   "light": false,
-  "w": 1600
+  "w": 1987,
+  "h": 790
  },
  "asthin.png": {
   "h": 325,
@@ -476,7 +476,7 @@
  },
  "omg.png": {
   "h": 411,
-  "light": true,
+  "light": false,
   "w": 900
  },
  "ownskin.png": {
@@ -501,7 +501,7 @@
  },
  "picora.png": {
   "h": 1163,
-  "light": true,
+  "light": false,
   "w": 896
  },
  "pinkrabbit-lens.png": {
@@ -666,7 +666,7 @@
  },
  "tomo-kenko.png": {
   "h": 348,
-  "light": true,
+  "light": false,
   "w": 1539
  },
  "tresemme.png": {
