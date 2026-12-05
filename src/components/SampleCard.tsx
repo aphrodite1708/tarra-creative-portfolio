@@ -3,7 +3,7 @@ import { motion } from 'framer-motion'
 import { BRAND_LOGOS } from '../data/brands'
 import PdfThumbnail from './PdfThumbnail'
 import AssetModal, { getDriveFileId } from './AssetModal'
-import { resolveVideo } from '../data/videoHosting'
+import { resolveVideo, isDriveImage } from '../data/videoHosting'
 import type { Sample } from '../data/samples'
 
 interface Props {
@@ -22,6 +22,7 @@ export default function SampleCard({ sample, accentColor, onCaseStudyOpen }: Pro
   const isDriveVideo = (sample.type === 'link' || sample.type === 'video') && sample.url
   const driveFileId = isDriveVideo ? getDriveFileId(sample.url!) : null
   const resolved = driveFileId ? resolveVideo(driveFileId) : null
+  const isPhoto = !!driveFileId && isDriveImage(driveFileId)
   const driveThumbnail = resolved ? (resolved.kind === 'r2' && !posterFallback ? resolved.poster : resolved.thumbnail) : null
 
   const handleOpen = () => {
@@ -93,22 +94,26 @@ export default function SampleCard({ sample, accentColor, onCaseStudyOpen }: Pro
                   className="sample-card-link-thumb"
                   onError={() => (resolved?.kind === 'r2' && !posterFallback ? setPosterFallback(true) : setThumbFailed(true))}
                 />
-                <div className="sample-card-link-play sample-card-link-play--over">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="5 3 19 12 5 21 5 3" />
-                  </svg>
-                </div>
+                {!isPhoto && (
+                  <div className="sample-card-link-play sample-card-link-play--over">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                  </div>
+                )}
               </>
             ) : (
               <>
                 {brandLogo && !logoFailed && (
                   <img src={brandLogo} alt={sample.brand} className="sample-card-link-logo" onError={() => setLogoFailed(true)} />
                 )}
-                <div className="sample-card-link-play">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                    <polygon points="5 3 19 12 5 21 5 3" />
-                  </svg>
-                </div>
+                {!isPhoto && (
+                  <div className="sample-card-link-play">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                      <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                  </div>
+                )}
               </>
             )}
           </div>
@@ -118,7 +123,7 @@ export default function SampleCard({ sample, accentColor, onCaseStudyOpen }: Pro
               {sample.year && <span className="sample-card-year">{sample.year}</span>}
             </div>
             <h4 className="sample-card-title" style={{ fontSize: '0.9rem' }}>{sample.title}</h4>
-            <span className="sample-card-link-cta">Play video ▶</span>
+            <span className="sample-card-link-cta">{isPhoto ? 'View image' : 'Play video ▶'}</span>
           </div>
         </motion.button>
 

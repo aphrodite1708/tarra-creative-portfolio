@@ -3158,3 +3158,18 @@ button, a { cursor: none; font-family: inherit; }
   .hero-line { padding: 3px 0; }
   .hero-lines { margin-bottom: 8px; }
 }
+
+/* Covers the Drive player's pop-out button so visitors cannot jump to the Drive page */
+.asset-modal-frame-wrap--video { position: relative; }
+.asset-modal-popout-cover { position: absolute; top: 0; right: 0; width: 76px; height: 64px; background: #000; z-index: 3; }
+
+.hero-intro-link {
+  display: inline-flex; align-items: center; gap: 7px;
+  align-self: flex-start; margin: 0 0 12px;
+  padding: 0; background: none; border: 0; cursor: pointer; pointer-events: auto;
+  font-family: var(--font-handwriting); font-size: 18px; line-height: 1;
+  color: var(--burgundy); text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: rgba(100, 31, 54, 0.35);
+}
+.hero-intro-link:hover { text-decoration-color: var(--burgundy); }
+.hero-intro-link:focus-visible { outline: 2px solid var(--burgundy); outline-offset: 4px; border-radius: 4px; }

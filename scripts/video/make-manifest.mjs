@@ -15,7 +15,7 @@ for (const m of src.matchAll(blockRe)) {
   if (!url || !(type === 'link' || type === 'video')) continue
   const driveId = url.match(/\/file\/d\/([^/?#]+)/)?.[1]
   if (!driveId) continue
-  const row = rows.get(driveId) ?? { driveId, sampleIds: [], driveFileName: prevById.get(driveId)?.driveFileName ?? '', status: prevById.get(driveId)?.status ?? 'pending' }
+  const row = rows.get(driveId) ?? { driveId, sampleIds: [], driveFileName: prevById.get(driveId)?.driveFileName ?? '', status: prevById.get(driveId)?.status ?? 'pending', ...(prevById.get(driveId)?.kind ? { kind: prevById.get(driveId).kind } : {}) }
   row.sampleIds.push(m[1])
   rows.set(driveId, row)
 }
