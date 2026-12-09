@@ -4565,6 +4565,38 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'ponds-respondskapannikah-ugc-1',
     ],
   },
+  {
+    id: 'lux-bluebells-botanicals',
+    brand: 'Lux',
+    title: 'Lux — Bluebells Botanicals',
+    subtitle: 'Brief, storyline, UGC and reel insight',
+    year: '2023',
+    sampleIds: [
+      'lux-bluebells-botanicals-brief',
+      'lux-bluebells-botanicals-storyline',
+      'lux-bluebells-botanicals-insight',
+      'lux-bluebells-botanicals-ugc-1',
+      'lux-bluebells-botanicals-ugc-2',
+      'lux-bluebells-botanicals-ugc-3',
+      'lux-bluebells-botanicals-ugc-4',
+      'lux-bluebells-botanicals-ugc-5',
+      'lux-bluebells-botanicals-ugc-6',
+      'lux-bluebells-botanicals-ugc-7',
+    ],
+  },
+  {
+    id: 'lux-payday',
+    brand: 'Lux',
+    title: 'Lux — Payday',
+    subtitle: 'IG Story UGC',
+    year: '2023',
+    sampleIds: [
+      'lux-payday-ugc-1',
+      'lux-payday-ugc-2',
+      'lux-payday-ugc-3',
+      'lux-payday-ugc-4',
+    ],
+  },
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {
