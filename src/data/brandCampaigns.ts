@@ -2202,23 +2202,6 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
   },
 
   // ── NVMEE ────────────────────────────────────────────────────
-  {
-    id: 'nvmee-libra-hair-styler',
-    brand: 'NVMEE',
-    title: 'Libra Hair Styler',
-    subtitle: 'Endorsement — IG Stories KOL activation',
-    year: '2025',
-    sampleIds: ['nvmee-libra-hair-styler-brief', 'nvmee-libra-hair-styler-brief-direction', 'nvmee-instagram-stories-insight'],
-  },
-  {
-    id: 'nvmee-new-campaign',
-    brand: 'NVMEE',
-    title: 'New Product Campaign',
-    subtitle: 'KOL product activation — brief & performance insight',
-    year: '2025',
-    sampleIds: ['nvmee-new-campaign-brief', 'nvmee-new-campaign-insight'],
-  },
-
   // ── Nuface ───────────────────────────────────────────────────
   {
     id: 'nuface-velvet-love-matte',
@@ -4780,6 +4763,66 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     year: '2025',
     sampleIds: [
       'ciara-stretchmark-4-insight',
+    ],
+  },
+  {
+    id: 'nvmee-taurus-1',
+    brand: 'NVMEE',
+    title: 'NVMEE — Taurus Hair Styler 1',
+    subtitle: 'Shared endorsement brief',
+    year: '2023',
+    sampleIds: [
+      'nvmee-taurus-brief',
+      'nvmee-taurus-1-ugc-1',
+      'nvmee-taurus-1-ugc-2',
+    ],
+  },
+  {
+    id: 'nvmee-taurus-2',
+    brand: 'NVMEE',
+    title: 'NVMEE — Taurus Hair Styler 2',
+    subtitle: 'Shared endorsement brief',
+    year: '2023',
+    sampleIds: [
+      'nvmee-taurus-brief',
+      'nvmee-taurus-2-ugc-1',
+    ],
+  },
+  {
+    id: 'nvmee-taurus-3',
+    brand: 'NVMEE',
+    title: 'NVMEE — Taurus Hair Styler 3',
+    subtitle: 'Shared endorsement brief',
+    year: '2023',
+    sampleIds: [
+      'nvmee-taurus-brief',
+      'nvmee-taurus-3-visual-1',
+      'nvmee-taurus-3-ugc-1',
+    ],
+  },
+  {
+    id: 'nvmee-libra-1',
+    brand: 'NVMEE',
+    title: 'NVMEE — Libra Hair Styler 1',
+    subtitle: 'Endorsement — IG Stories KOL activation',
+    year: '2025',
+    sampleIds: [
+      'nvmee-libra-brief',
+      'nvmee-libra-1-insight',
+      'nvmee-libra-1-ugc-1',
+    ],
+  },
+  {
+    id: 'nvmee-libra-2',
+    brand: 'NVMEE',
+    title: 'NVMEE — Libra Hair Styler 2',
+    subtitle: 'Endorsement — UGC and UGC guide',
+    year: '2025',
+    sampleIds: [
+      'nvmee-libra-brief',
+      'nvmee-libra-2-insight',
+      'nvmee-libra-2-ugc-1',
+      'nvmee-libra-2-ugc-2',
     ],
   },
 ]
