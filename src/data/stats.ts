@@ -3,8 +3,9 @@ import { BRAND_CAMPAIGNS } from './brandCampaigns'
 
 // Headline portfolio stats shown in the hero section.
 //
-// VERIFIED 8 Dec 2026 against the platform insight screenshots themselves
-// (167 files in public/samples, 9 more in an old backup; 53 re-read independently).
+// VERIFIED 8-9 Dec 2026 against the platform insight screenshots themselves
+// (193 files in public/samples, 9 more in an old backup; 53 re-read independently;
+// the 26 campaign insights added 9 Dec were read once, by AI, and are not yet double-checked).
 // Full working: ~/Documents/portfolio-metrics-audit/Portfolio-Metrics-Verified.xlsx
 //  - views / reach are summed per post from what is on screen, duplicates removed
 //    (the same post appeared in several files), organic posts only;
@@ -13,16 +14,16 @@ import { BRAND_CAMPAIGNS } from './brandCampaigns'
 //    banner, so they are reported separately as ad-supported, never as organic or "paid only";
 //  - one TikTok (Glafidsya / Riri) is excluded until it is confirmed as brand work.
 export const PORTFOLIO_STATS = {
-  totalViews: 10_228_229,
-  totalReach: 10_186_334,
+  totalViews: 10_658_614,
+  totalReach: 12_369_903,
   // Posts whose insight screen says the data includes ads
   adSupportedViews: 888_190,
   adSupportedReach: 11_145_560,
   adSupportedPosts: 2,
-  totalLikes: 116_226,
-  totalShares: 10_751,
-  totalSaves: 4_619,
-  totalComments: 8_042,
+  totalLikes: 122_509,
+  totalShares: 11_068,
+  totalSaves: 4_824,
+  totalComments: 8_646,
   distinctBrands: Object.keys(BRAND_LOGOS).length,
   totalCampaigns: BRAND_CAMPAIGNS.length,
   isDraft: false,
