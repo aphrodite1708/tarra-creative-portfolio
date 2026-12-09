@@ -4384,6 +4384,20 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'jacquelle-powder-blur-ugc-1',
     ],
   },
+  {
+    id: 'oatside-functional-benefit',
+    brand: 'Oatside',
+    title: 'Oatside — Functional Benefit',
+    subtitle: 'Brief, content guideline, script, UGC and performance insight',
+    year: '2024',
+    sampleIds: [
+      'oatside-functional-benefit-brief',
+      'oatside-functional-benefit-brief-content-guideline',
+      'oatside-functional-benefit-script',
+      'oatside-functional-benefit-insight',
+      'oatside-functional-benefit-ugc-1',
+    ],
+  },
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {

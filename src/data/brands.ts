@@ -148,10 +148,12 @@ export const BRAND_LOGOS: Record<string, string> = {
   'Salsa':                '/brands/salsa.png',
   'Sociolla': '/brands/sociolla logo.png',
   'Rojukiss': '/brands/ROJUKISS logo.png',
+  'Oatside': '/brands/Oatside_logo.webp',
 }
 
 // All brands for the showcase strip — ordered roughly by recency / prominence
 export const BRANDS_LIST: { name: string; logo: string }[] = [
+  { name: 'Oatside', logo: '/brands/Oatside_logo.webp' },
   { name: 'Rojukiss', logo: '/brands/ROJUKISS logo.png' },
   { name: 'Sociolla', logo: '/brands/sociolla logo.png' },
   { name: 'Unilever',       logo: '/brands/unilever.png' },
