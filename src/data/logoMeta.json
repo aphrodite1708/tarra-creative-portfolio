@@ -1,73 +1,8 @@
 {
- "BIO BEAUTY LAB LOGO.png": {
-  "h": 330,
-  "light": false,
-  "w": 288
- },
- "BIOLAGE LOGO.png": {
-  "h": 95,
-  "light": false,
-  "w": 480
- },
- "BLP beauty logo.webp": {
-  "h": 197,
-  "light": false,
-  "w": 480
- },
- "BOJ (beauty of joseon) logo.webp": {
-  "h": 209,
-  "light": false,
-  "w": 480
- },
- "DEOREX LOGO.png": {
-  "h": 59,
-  "light": false,
-  "w": 260
- },
- "HHRR logo.webp": {
-  "h": 79,
-  "light": false,
-  "w": 300
- },
- "LG logo.png": {
-  "h": 140,
-  "light": false,
-  "w": 315
- },
- "Nutrilon_royal logo.webp": {
-  "h": 337,
-  "light": false,
-  "w": 480
- },
- "Oatside_logo.webp": {
-  "h": 143,
-  "light": false,
-  "w": 800
- },
- "ROJUKISS logo.png": {
-  "h": 78,
-  "light": false,
-  "w": 561
- },
- "ROSE_ALL_DAY.png": {
-  "h": 66,
-  "light": false,
-  "w": 298
- },
- "Wonderluxlogo.png": {
-  "h": 57,
-  "light": false,
-  "w": 299
- },
  "ariul.png": {
-  "h": 790,
   "light": false,
-  "w": 1987
- },
- "asthin logo.png": {
-  "h": 80,
-  "light": false,
-  "w": 385
+  "w": 1987,
+  "h": 790
  },
  "asthin.png": {
   "h": 325,
@@ -79,30 +14,15 @@
   "light": false,
   "w": 900
  },
- "azarine logo.png": {
-  "h": 55,
-  "light": false,
-  "w": 373
- },
  "azarine.png": {
   "h": 228,
   "light": false,
   "w": 1600
  },
- "babygo logo.png": {
-  "h": 108,
-  "light": false,
-  "w": 480
- },
  "babygo.png": {
   "h": 202,
   "light": false,
   "w": 900
- },
- "bca logo.webp": {
-  "h": 151,
-  "light": false,
-  "w": 480
  },
  "bca.png": {
   "h": 283,
@@ -114,15 +34,10 @@
   "light": false,
   "w": 900
  },
- "bi-es logo.png": {
-  "h": 33,
-  "light": false,
-  "w": 111
- },
  "bies.png": {
-  "h": 454,
+  "h": 456,
   "light": false,
-  "w": 1596
+  "w": 1600
  },
  "bio-beauty-lab.png": {
   "h": 1600,
@@ -134,25 +49,15 @@
   "light": false,
   "w": 1600
  },
- "bioaqua logo.png": {
-  "h": 60,
-  "light": false,
-  "w": 231
- },
  "bioaqua.png": {
-  "h": 407,
+  "h": 408,
   "light": false,
-  "w": 1599
+  "w": 1600
  },
  "biolage.png": {
   "h": 178,
   "light": false,
   "w": 900
- },
- "biore logo.png": {
-  "h": 142,
-  "light": false,
-  "w": 480
  },
  "biore.png": {
   "h": 266,
@@ -169,40 +74,25 @@
   "light": false,
   "w": 1600
  },
- "brighty logo.png": {
-  "h": 111,
-  "light": false,
-  "w": 252
- },
  "brighty.png": {
-  "h": 700,
+  "h": 701,
   "light": false,
-  "w": 1599
+  "w": 1600
  },
  "cazi-brand.png": {
-  "h": 808,
+  "h": 809,
   "light": false,
-  "w": 1582
- },
- "cazi.png": {
-  "h": 810,
-  "light": false,
-  "w": 1584
+  "w": 1583
  },
  "ciara-dorskin.png": {
-  "h": 359,
+  "h": 360,
   "light": false,
   "w": 2250
  },
  "ciara.png": {
-  "h": 446,
+  "h": 447,
   "light": false,
   "w": 985
- },
- "collagena logo.png": {
-  "h": 67,
-  "light": false,
-  "w": 419
  },
  "collagena.png": {
   "h": 140,
@@ -213,11 +103,6 @@
   "h": 236,
   "light": false,
   "w": 900
- },
- "d'alba logo.png": {
-  "h": 183,
-  "light": false,
-  "w": 480
  },
  "dalba.png": {
   "h": 343,
@@ -232,37 +117,22 @@
  "dew-me.png": {
   "h": 1244,
   "light": false,
-  "w": 1317
+  "w": 1318
  },
  "disney-cruise-line.png": {
   "h": 308,
   "light": false,
   "w": 900
  },
- "dorskin logo.png": {
-  "h": 110,
-  "light": false,
-  "w": 480
- },
  "dorskin.png": {
-  "h": 365,
+  "h": 366,
   "light": false,
   "w": 1600
- },
- "dove final logo.png": {
-  "h": 1524,
-  "light": false,
-  "w": 2164
  },
  "dove.png": {
   "h": 1126,
   "light": false,
   "w": 1600
- },
- "dr belle logo.png": {
-  "h": 184,
-  "light": false,
-  "w": 327
  },
  "dr-belle.png": {
   "h": 504,
@@ -275,19 +145,14 @@
   "w": 900
  },
  "eileen-grace.png": {
-  "h": 572,
+  "h": 574,
   "light": false,
-  "w": 1599
+  "w": 1600
  },
  "elformula.png": {
   "h": 111,
   "light": false,
   "w": 964
- },
- "elsheskin logo.png": {
-  "h": 86,
-  "light": false,
-  "w": 480
  },
  "elsheskin.png": {
   "h": 287,
@@ -295,44 +160,29 @@
   "w": 1600
  },
  "embryolisse.png": {
-  "h": 820,
+  "h": 821,
   "light": false,
   "w": 1600
  },
  "emelyne.png": {
-  "h": 527,
+  "h": 528,
   "light": false,
-  "w": 1483
+  "w": 1484
  },
  "energen.png": {
-  "h": 654,
-  "light": false,
-  "w": 1599
- },
- "erha final logo.png": {
-  "h": 600,
-  "light": false,
-  "w": 2170
- },
- "erha.png": {
-  "h": 441,
-  "light": false,
-  "w": 1599
- },
- "esqa logo.webp": {
-  "h": 162,
-  "light": false,
-  "w": 480
- },
- "esqa.png": {
-  "h": 532,
+  "h": 655,
   "light": false,
   "w": 1600
  },
- "eze nails logo.webp": {
-  "h": 94,
+ "erha.png": {
+  "h": 442,
   "light": false,
-  "w": 480
+  "w": 1600
+ },
+ "esqa.png": {
+  "h": 533,
+  "light": false,
+  "w": 1600
  },
  "eze-nails.png": {
   "h": 176,
@@ -342,27 +192,17 @@
  "female-secret.png": {
   "h": 803,
   "light": false,
-  "w": 899
+  "w": 900
  },
  "finally-found-you.png": {
   "h": 900,
   "light": false,
   "w": 849
  },
- "firstlab logo.png": {
-  "h": 49,
-  "light": false,
-  "w": 210
- },
  "firstlab.png": {
   "h": 141,
   "light": false,
   "w": 624
- },
- "flimty logo.png": {
-  "h": 150,
-  "light": false,
-  "w": 410
  },
  "flimty.png": {
   "h": 326,
@@ -374,11 +214,6 @@
   "light": false,
   "w": 962
  },
- "g2g logo.png": {
-  "h": 65,
-  "light": false,
-  "w": 293
- },
  "g2g.png": {
   "h": 336,
   "light": false,
@@ -389,28 +224,13 @@
   "light": false,
   "w": 900
  },
- "glad2glow.png": {
-  "h": 338,
-  "light": false,
-  "w": 1576
- },
- "glafidsya.jpeg": {
-  "h": 68,
-  "light": false,
-  "w": 480
- },
  "glafidsya.png": {
   "h": 224,
   "light": false,
   "w": 1600
  },
- "glow-tech.png": {
-  "h": 894,
-  "light": false,
-  "w": 1568
- },
  "glowtech.png": {
-  "h": 892,
+  "h": 893,
   "light": false,
   "w": 1568
  },
@@ -424,13 +244,8 @@
   "light": false,
   "w": 966
  },
- "grace and glow logo.jpeg": {
-  "h": 320,
-  "light": false,
-  "w": 320
- },
  "grace-and-glow.png": {
-  "h": 1030,
+  "h": 1031,
   "light": false,
   "w": 1613
  },
@@ -439,33 +254,18 @@
   "light": false,
   "w": 900
  },
- "haruharu wonder logo.png": {
-  "h": 98,
-  "light": false,
-  "w": 257
- },
  "haruharu-wonder.png": {
-  "h": 582,
+  "h": 585,
   "light": false,
-  "w": 1596
- },
- "herbilogy logo.png": {
-  "h": 80,
-  "light": false,
-  "w": 331
+  "w": 1600
  },
  "herbilogy.png": {
   "h": 382,
   "light": false,
   "w": 1600
  },
- "herborist logo.png": {
-  "h": 72,
-  "light": false,
-  "w": 208
- },
  "herborist.png": {
-  "h": 540,
+  "h": 541,
   "light": false,
   "w": 1600
  },
@@ -474,55 +274,30 @@
   "light": false,
   "w": 900
  },
- "holigrels logo.png": {
-  "h": 186,
-  "light": false,
-  "w": 379
- },
  "holigrels.png": {
-  "h": 776,
+  "h": 777,
   "light": false,
   "w": 1600
  },
- "iswhite logo.png": {
-  "h": 19,
-  "light": false,
-  "w": 99
- },
  "iswhite.png": {
-  "h": 289,
+  "h": 290,
   "light": false,
-  "w": 1597
- },
- "jacquelle logo.png": {
-  "h": 118,
-  "light": false,
-  "w": 262
+  "w": 1600
  },
  "jacquelle.png": {
-  "h": 350,
+  "h": 351,
   "light": false,
   "w": 780
  },
- "jergens logo.png": {
-  "h": 146,
-  "light": false,
-  "w": 256
- },
  "jergens.png": {
-  "h": 909,
+  "h": 910,
   "light": false,
-  "w": 1599
+  "w": 1600
  },
  "judydoll.png": {
   "h": 163,
   "light": false,
   "w": 1600
- },
- "jxb logo.png": {
-  "h": 213,
-  "light": false,
-  "w": 480
  },
  "jxb.png": {
   "h": 399,
@@ -534,20 +309,10 @@
   "light": false,
   "w": 963
  },
- "kanzler logo.jpeg": {
-  "h": 194,
-  "light": false,
-  "w": 480
- },
  "kanzler.png": {
   "h": 644,
   "light": false,
-  "w": 1599
- },
- "kimeskincare logo.png": {
-  "h": 195,
-  "light": false,
-  "w": 369
+  "w": 1600
  },
  "kimeskincare.png": {
   "h": 844,
@@ -559,50 +324,25 @@
   "light": false,
   "w": 937
  },
- "lab on hair logo.jpeg": {
-  "h": 61,
-  "light": false,
-  "w": 480
- },
  "lab-on-hair.png": {
   "h": 203,
   "light": false,
   "w": 1600
- },
- "latulipe logo.png": {
-  "h": 292,
-  "light": false,
-  "w": 480
  },
  "latulipe.png": {
   "h": 975,
   "light": false,
   "w": 1600
  },
- "lazada logo.webp": {
-  "h": 126,
-  "light": false,
-  "w": 480
- },
  "lazada.png": {
   "h": 236,
   "light": false,
   "w": 900
  },
- "leka logo.jpeg": {
-  "h": 49,
-  "light": false,
-  "w": 120
- },
  "leka.png": {
-  "h": 586,
+  "h": 588,
   "light": false,
-  "w": 1598
- },
- "lencir logo.png": {
-  "h": 37,
-  "light": false,
-  "w": 291
+  "w": 1600
  },
  "lencir.png": {
   "h": 196,
@@ -614,18 +354,13 @@
   "light": false,
   "w": 1600
  },
- "lifebuddy logo.jpeg": {
-  "h": 146,
-  "light": false,
-  "w": 480
- },
  "lifebuddy.png": {
   "h": 483,
   "light": false,
-  "w": 1597
+  "w": 1600
  },
  "localu.png": {
-  "h": 270,
+  "h": 271,
   "light": false,
   "w": 1538
  },
@@ -640,14 +375,9 @@
   "w": 900
  },
  "luxcrime.png": {
-  "h": 319,
+  "h": 320,
   "light": false,
-  "w": 1598
- },
- "lysca logo.jpeg": {
-  "h": 65,
-  "light": false,
-  "w": 232
+  "w": 1600
  },
  "lysca-beauty.png": {
   "h": 219,
@@ -657,27 +387,12 @@
  "make-over.png": {
   "h": 716,
   "light": false,
-  "w": 1599
- },
- "makeover final logo.png": {
-  "h": 886,
-  "light": false,
-  "w": 1978
- },
- "makeover logo.png": {
-  "h": 84,
-  "light": false,
-  "w": 183
+  "w": 1600
  },
  "maybelline.png": {
   "h": 96,
   "light": false,
   "w": 900
- },
- "mediheal logo.webp": {
-  "h": 70,
-  "light": false,
-  "w": 480
  },
  "mediheal.png": {
   "h": 131,
@@ -689,48 +404,28 @@
   "light": false,
   "w": 399
  },
- "milux.co logo.png": {
-  "h": 29,
-  "light": false,
-  "w": 135
- },
  "moist-diane.png": {
   "h": 452,
   "light": false,
-  "w": 899
+  "w": 900
  },
  "mop-beauty.png": {
   "h": 561,
   "light": false,
   "w": 900
  },
- "mop.png": {
-  "h": 427,
-  "light": false,
-  "w": 685
- },
  "ms-glow.png": {
   "h": 356,
   "light": false,
   "w": 1600
- },
- "msglow logo.png": {
-  "h": 89,
-  "light": false,
-  "w": 396
  },
  "natur-e.png": {
   "h": 293,
   "light": false,
   "w": 1600
  },
- "newlab logo.jpeg": {
-  "h": 65,
-  "light": false,
-  "w": 409
- },
  "newlab.png": {
-  "h": 225,
+  "h": 226,
   "light": false,
   "w": 1600
  },
@@ -739,20 +434,10 @@
   "light": false,
   "w": 964
  },
- "npure logo.webp": {
-  "h": 156,
-  "light": false,
-  "w": 480
- },
  "npure.png": {
   "h": 292,
   "light": false,
   "w": 900
- },
- "nuface logo.png": {
-  "h": 98,
-  "light": false,
-  "w": 352
  },
  "nuface.png": {
   "h": 450,
@@ -769,11 +454,6 @@
   "light": false,
   "w": 1200
  },
- "numbuzin logo.png": {
-  "h": 60,
-  "light": false,
-  "w": 393
- },
  "numbuzin.png": {
   "h": 235,
   "light": false,
@@ -784,43 +464,23 @@
   "light": false,
   "w": 900
  },
- "nuudo logo.png": {
-  "h": 133,
-  "light": false,
-  "w": 480
- },
  "nuudo.png": {
   "h": 249,
   "light": false,
   "w": 900
- },
- "nvmee logo.png": {
-  "h": 96,
-  "light": false,
-  "w": 480
  },
  "nvmee.png": {
   "h": 180,
   "light": false,
   "w": 900
  },
- "omg logo.png": {
-  "h": 220,
-  "light": false,
-  "w": 480
- },
  "omg.png": {
   "h": 411,
   "light": false,
   "w": 900
  },
- "ownskin logo.png": {
-  "h": 36,
-  "light": false,
-  "w": 202
- },
  "ownskin.png": {
-  "h": 276,
+  "h": 277,
   "light": false,
   "w": 1600
  },
@@ -829,45 +489,30 @@
   "light": false,
   "w": 900
  },
- "paxmolly.png": {
-  "h": 429,
-  "light": false,
-  "w": 674
- },
  "paxmoly.png": {
   "h": 572,
   "light": false,
   "w": 900
  },
  "pepsodent.png": {
-  "h": 434,
+  "h": 435,
   "light": false,
   "w": 1393
  },
  "picora.png": {
   "h": 1163,
   "light": false,
-  "w": 895
- },
- "pinkrabbit logo.png": {
-  "h": 123,
-  "light": false,
-  "w": 169
+  "w": 896
  },
  "pinkrabbit-lens.png": {
-  "h": 1166,
+  "h": 1167,
   "light": false,
   "w": 1600
  },
  "ponds.png": {
-  "h": 290,
+  "h": 516,
   "light": false,
   "w": 1600
- },
- "pratista logo.png": {
-  "h": 168,
-  "light": false,
-  "w": 361
  },
  "pratista.png": {
   "h": 416,
@@ -884,35 +529,15 @@
   "light": false,
   "w": 978
  },
- "pullman.png": {
-  "h": 162,
-  "light": false,
-  "w": 980
- },
- "pureco logo.png": {
-  "h": 136,
-  "light": false,
-  "w": 480
- },
  "pureco.png": {
   "h": 451,
   "light": false,
   "w": 1600
  },
- "purekids logo.png": {
-  "h": 317,
-  "light": false,
-  "w": 480
- },
  "purekids.png": {
   "h": 592,
   "light": false,
   "w": 900
- },
- "putih by dentist logo.png": {
-  "h": 156,
-  "light": false,
-  "w": 480
  },
  "putih-by-dentist.png": {
   "h": 521,
@@ -922,27 +547,17 @@
  "rose-all-day.png": {
   "h": 344,
   "light": false,
-  "w": 1599
+  "w": 1600
  },
  "rovve.png": {
   "h": 298,
   "light": false,
   "w": 962
  },
- "saff&co. logo.png": {
-  "h": 265,
-  "light": false,
-  "w": 291
- },
  "saff-and-co.png": {
   "h": 1465,
   "light": false,
   "w": 1600
- },
- "safi final logo.png": {
-  "h": 1364,
-  "light": false,
-  "w": 2392
  },
  "safi.png": {
   "h": 912,
@@ -954,15 +569,10 @@
   "light": false,
   "w": 1323
  },
- "sariayu logo.jpeg": {
-  "h": 66,
-  "light": false,
-  "w": 242
- },
  "sariayu.png": {
-  "h": 435,
+  "h": 436,
   "light": false,
-  "w": 1599
+  "w": 1600
  },
  "scarlett.png": {
   "h": 113,
@@ -974,25 +584,10 @@
   "light": false,
   "w": 1600
  },
- "sculpt-skin_rough.png": {
-  "h": 220,
-  "light": false,
-  "w": 1832
- },
- "sea makeup logo.png": {
-  "h": 242,
-  "light": false,
-  "w": 447
- },
  "sea-makeup.png": {
   "h": 484,
   "light": false,
   "w": 900
- },
- "secondate logo.png": {
-  "h": 65,
-  "light": false,
-  "w": 480
  },
  "secondate-xexymix.png": {
   "h": 122,
@@ -1000,19 +595,14 @@
   "w": 900
  },
  "senus.png": {
-  "h": 385,
+  "h": 386,
   "light": false,
-  "w": 1599
- },
- "sh-rd logo.png": {
-  "h": 141,
-  "light": false,
-  "w": 314
+  "w": 1600
  },
  "sh-rd.png": {
   "h": 714,
   "light": false,
-  "w": 1599
+  "w": 1600
  },
  "skinmurch.png": {
   "h": 1076,
@@ -1024,11 +614,6 @@
   "light": false,
   "w": 900
  },
- "sociolla logo.png": {
-  "h": 215,
-  "light": false,
-  "w": 870
- },
  "somethinc.png": {
   "h": 252,
   "light": false,
@@ -1037,7 +622,7 @@
  "sovia-jewelry.png": {
   "h": 1600,
   "light": false,
-  "w": 1188
+  "w": 1189
  },
  "spotify.png": {
   "h": 483,
@@ -1045,9 +630,9 @@
   "w": 1600
  },
  "sunlight.png": {
-  "h": 732,
+  "h": 737,
   "light": false,
-  "w": 899
+  "w": 900
  },
  "sushiro.png": {
   "h": 427,
@@ -1055,19 +640,14 @@
   "w": 1600
  },
  "tansofficial.png": {
-  "h": 970,
+  "h": 971,
   "light": false,
-  "w": 1599
+  "w": 1600
  },
  "teddie-clubs.png": {
-  "h": 872,
+  "h": 874,
   "light": false,
-  "w": 1599
- },
- "teddy clubs logo.png": {
-  "h": 162,
-  "light": false,
-  "w": 294
+  "w": 1600
  },
  "the-originote.png": {
   "h": 301,
@@ -1075,14 +655,9 @@
   "w": 964
  },
  "tirtir.png": {
-  "h": 484,
+  "h": 569,
   "light": false,
-  "w": 1595
- },
- "tokaed logo.png": {
-  "h": 138,
-  "light": false,
-  "w": 480
+  "w": 1600
  },
  "tokaed.png": {
   "h": 257,
@@ -1092,7 +667,7 @@
  "tomo-kenko.png": {
   "h": 348,
   "light": false,
-  "w": 1538
+  "w": 1539
  },
  "tresemme.png": {
   "h": 799,
@@ -1129,44 +704,24 @@
   "light": false,
   "w": 1600
  },
- "xexymix logo.png": {
-  "h": 160,
-  "light": false,
-  "w": 203
- },
- "xi xiu cosmetic logo.jpeg": {
-  "h": 480,
-  "light": false,
-  "w": 480
- },
  "xi-xiu-cosmetic.png": {
   "h": 229,
   "light": false,
   "w": 960
- },
- "xixiu.png": {
-  "h": 230,
-  "light": false,
-  "w": 962
  },
  "yellow-fit-kitchen.png": {
   "h": 267,
   "light": false,
   "w": 1600
  },
- "yellow_fit_kitchen_logo.png": {
-  "h": 80,
-  "light": false,
-  "w": 480
- },
- "zwitsal logo.png": {
-  "h": 261,
-  "light": false,
-  "w": 390
- },
  "zwitsal.png": {
   "h": 601,
   "light": false,
   "w": 900
+ },
+ "sociolla logo.png": {
+  "h": 215,
+  "light": false,
+  "w": 870
  }
 }
