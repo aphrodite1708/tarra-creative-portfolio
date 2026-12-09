@@ -2984,7 +2984,8 @@
  {
   "driveId": "1UyuR5fhQHl8Ye8Kt5LzGxsxO_jCGG5qm",
   "sampleIds": [
-   "brighty-brief-1-ugc-1"
+   "brighty-brief-1-ugc-1",
+   "brighty-campaign-1-ugc-1"
   ],
   "driveFileName": "",
   "status": "pending",
@@ -4057,6 +4058,78 @@
   "driveId": "1SMlpItAFCzb4aMATfbp81Rh7mFkhgx6H",
   "sampleIds": [
    "lux-payday-ugc-4"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1a6AwLGE4KvNbUOvjdpFbU-e2OOHeyaCq",
+  "sampleIds": [
+   "brighty-campaign-1-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1KIShruBMunSSI-1ieqfY4N0d8VU0DdIi",
+  "sampleIds": [
+   "brighty-campaign-2-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1YMBWZGt884OgNq-AjzwG5pmsvfVUCrkQ",
+  "sampleIds": [
+   "brighty-campaign-2-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1OzeB4r0MuI-zDLgTzb4jlB86_JTbKVM7",
+  "sampleIds": [
+   "brighty-campaign-3-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "11wvscsbNbn_TaK84_bsbQn9WtdXvUNEU",
+  "sampleIds": [
+   "brighty-campaign-4-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1uEqRwXeA9eyhuhI-g5Urouu6cnrm7ZNX",
+  "sampleIds": [
+   "brighty-campaign-5-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1pObJ33LaDQNDHIqPozHwqOQWHSJRdspn",
+  "sampleIds": [
+   "brighty-campaign-5-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1Tpo849iad_3NbdU2hI6dDvP71tRLVano",
+  "sampleIds": [
+   "brighty-campaign-5-ugc-3"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1Z-hvAyHvxErlzcEN0XUg6R7qRTC0_VxA",
+  "sampleIds": [
+   "brighty-campaign-6-ugc-1"
   ],
   "driveFileName": "",
   "status": "pending"

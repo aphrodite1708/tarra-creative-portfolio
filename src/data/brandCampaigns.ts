@@ -4597,6 +4597,83 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'lux-payday-ugc-4',
     ],
   },
+  {
+    id: 'brighty-campaign-1',
+    brand: 'Brighty',
+    title: 'Brighty — Campaign 1',
+    subtitle: 'UGC and performance insight',
+    year: '2025',
+    sampleIds: [
+      'brighty-campaign-1-insight',
+      'brighty-campaign-1-ugc-1',
+      'brighty-campaign-1-ugc-2',
+    ],
+  },
+  {
+    id: 'brighty-campaign-2',
+    brand: 'Brighty',
+    title: 'Brighty — Campaign 2',
+    subtitle: 'Visuals, UGC and performance insight',
+    year: '2025',
+    sampleIds: [
+      'brighty-campaign-2-visual-1',
+      'brighty-campaign-2-insight',
+      'brighty-campaign-2-ugc-1',
+      'brighty-campaign-2-ugc-2',
+    ],
+  },
+  {
+    id: 'brighty-campaign-3',
+    brand: 'Brighty',
+    title: 'Brighty — Campaign 3',
+    subtitle: 'Visuals, UGC and performance insight',
+    year: '2025',
+    sampleIds: [
+      'brighty-campaign-3-visual-1',
+      'brighty-campaign-3-visual-2',
+      'brighty-campaign-3-insight',
+      'brighty-campaign-3-ugc-1',
+    ],
+  },
+  {
+    id: 'brighty-campaign-4',
+    brand: 'Brighty',
+    title: 'Brighty — Campaign 4',
+    subtitle: 'Visuals, UGC and performance insight',
+    year: '2025',
+    sampleIds: [
+      'brighty-campaign-4-visual-1',
+      'brighty-campaign-4-insight',
+      'brighty-campaign-4-ugc-1',
+    ],
+  },
+  {
+    id: 'brighty-campaign-5',
+    brand: 'Brighty',
+    title: 'Brighty — Campaign 5',
+    subtitle: 'Visuals, UGC and performance insight',
+    year: '2025',
+    sampleIds: [
+      'brighty-campaign-5-visual-1',
+      'brighty-campaign-5-insight',
+      'brighty-campaign-5-ugc-1',
+      'brighty-campaign-5-ugc-2',
+      'brighty-campaign-5-ugc-3',
+    ],
+  },
+  {
+    id: 'brighty-campaign-6',
+    brand: 'Brighty',
+    title: 'Brighty — Campaign 6',
+    subtitle: 'Visuals, UGC and performance insight',
+    year: '2025',
+    sampleIds: [
+      'brighty-campaign-6-visual-1',
+      'brighty-campaign-6-visual-2',
+      'brighty-campaign-6-insight',
+      'brighty-campaign-6-ugc-1',
+    ],
+  },
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {
