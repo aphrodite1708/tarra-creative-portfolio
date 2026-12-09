@@ -4540,6 +4540,31 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'dove-deo-trendjacking-ugc-1',
     ],
   },
+  {
+    id: 'ponds-age-miracle',
+    brand: 'Pond\'s',
+    title: 'Pond\'s — Age Miracle',
+    subtitle: 'Brief, script, UGC and performance insight',
+    year: '2025',
+    sampleIds: [
+      'ponds-age-miracle-brief',
+      'ponds-age-miracle-script',
+      'ponds-age-miracle-insight',
+      'ponds-age-miracle-ugc-1',
+    ],
+  },
+  {
+    id: 'ponds-respondskapannikah',
+    brand: 'Pond\'s',
+    title: 'Pond\'s — #resPONDSkapannikah',
+    subtitle: 'Conversion brief, script and UGC',
+    year: '2026',
+    sampleIds: [
+      'ponds-respondskapannikah-brief',
+      'ponds-respondskapannikah-script',
+      'ponds-respondskapannikah-ugc-1',
+    ],
+  },
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {
