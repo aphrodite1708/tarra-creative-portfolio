@@ -4135,6 +4135,126 @@
   "status": "pending"
  },
  {
+  "driveId": "1oo2-J9WFuXkfOdnnLp4NuPHGDAlavLDA",
+  "sampleIds": [
+   "ciara-campaign-1-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1d8N5mYcmBlxn31DpRoevB5pED7cwDOpP",
+  "sampleIds": [
+   "ciara-campaign-1-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1XnYkx_7SOgUsoiwFOlA9fr-ITRLoLAHW",
+  "sampleIds": [
+   "ciara-campaign-1-ugc-3"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "13w9JPogfNlHTKdJveaYSb7aRs9uwOwTB",
+  "sampleIds": [
+   "ciara-campaign-2-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1MhbNTVeG5CqBfOILP2AohBIrEci-bqfP",
+  "sampleIds": [
+   "ciara-campaign-2-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1ZmCAaMDvLDZEfhcRnwPzhpO-CeZNjOaN",
+  "sampleIds": [
+   "ciara-campaign-2-ugc-3"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1yLIlUdUMgMZuxpCXZvCSVmwSt3OT3Att",
+  "sampleIds": [
+   "ciara-campaign-3-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1lQ0a1ojEKPCunEf9Ul8LBmltSRsIQztu",
+  "sampleIds": [
+   "ciara-campaign-3-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "14sXDuiPQqKt7iRZTNYSDi8AmjAaI42Ix",
+  "sampleIds": [
+   "ciara-stretchmark-2-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1B9SIrRzyN4icsQGSKQiWcY_2CO8W-Q94",
+  "sampleIds": [
+   "ciara-stretchmark-2-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "17-TpKpse-rQZ_55YUqleolnMIna3RjAX",
+  "sampleIds": [
+   "ciara-stretchmark-3-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1KHjJvbgFMVGaIl7LqcKn8CQqyrmA15A0",
+  "sampleIds": [
+   "ciara-stretchmark-1-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1t9xLACBt3B4SiW6ibPflRqRIfGlJIn0y",
+  "sampleIds": [
+   "ciara-stretchmark-1-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "15Z0tULrBIHehmtyks6lIjzfRgoWD-pSN",
+  "sampleIds": [
+   "ciara-stretchmark-1-ugc-3"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1ryacVHWcl0XGM7SBq-KLJ9zpT93yXXr3",
+  "sampleIds": [
+   "ciara-stretchmark-1-ugc-4"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
   "driveId": "1VXfhEiJpZa1LdvA42HVFfvedvxgAO-nB",
   "sampleIds": [
    "creator-content-ugc-1"
