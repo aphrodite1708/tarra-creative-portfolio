@@ -4505,6 +4505,41 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'elformula-set-ugc-3',
     ],
   },
+  {
+    id: 'dove-deo-blg',
+    brand: 'Dove',
+    title: 'Dove Deo — BLG',
+    subtitle: 'KOL brief, UGC and performance insight',
+    year: '2023',
+    sampleIds: [
+      'dove-deo-blg-brief',
+      'dove-deo-blg-insight',
+      'dove-deo-blg-ugc-1',
+      'dove-deo-blg-ugc-2',
+    ],
+  },
+  {
+    id: 'dove-deo-pink',
+    brand: 'Dove',
+    title: 'Dove Deo — Pink',
+    subtitle: 'UGC',
+    year: '2023',
+    sampleIds: [
+      'dove-deo-pink-ugc-1',
+    ],
+  },
+  {
+    id: 'dove-deo-trendjacking',
+    brand: 'Dove',
+    title: 'Dove Deo — Trendjacking',
+    subtitle: 'TikTok trendjacking brief, UGC and performance insight',
+    year: '2023',
+    sampleIds: [
+      'dove-deo-trendjacking-brief',
+      'dove-deo-trendjacking-insight',
+      'dove-deo-trendjacking-ugc-1',
+    ],
+  },
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {

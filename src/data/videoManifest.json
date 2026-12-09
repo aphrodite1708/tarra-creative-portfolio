@@ -2442,7 +2442,8 @@
  {
   "driveId": "1CoCXrWrar9zzQyqkzmdNf5zHyEh8ZO2I",
   "sampleIds": [
-   "dove-deo-serum-standalone-ugc-1"
+   "dove-deo-serum-standalone-ugc-1",
+   "dove-deo-blg-ugc-1"
   ],
   "driveFileName": "",
   "status": "pending",
@@ -3928,6 +3929,30 @@
   "driveId": "1IBuSXGHwq4QdD5bfF6vuMzb4sJNBp_lr",
   "sampleIds": [
    "elformula-set-ugc-3"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1U2raJrKtNIF4VwVFToXGOBijmYLkr72U",
+  "sampleIds": [
+   "dove-deo-blg-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1hJBkIs0UwnWVyKEYQ4m26wKA2eY_ETY-",
+  "sampleIds": [
+   "dove-deo-pink-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1n_2s8k1XcO1ihHgThqLKRhBNfxhed9uV",
+  "sampleIds": [
+   "dove-deo-trendjacking-ugc-1"
   ],
   "driveFileName": "",
   "status": "pending"
