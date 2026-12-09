@@ -4311,6 +4311,22 @@
   "status": "pending"
  },
  {
+  "driveId": "1lWAgwL9Hhr593chWixAt38a8KhHh8Tgg",
+  "sampleIds": [
+   "activgluta-ig-tiktok-campaign-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1SaeL15NHBUCkBPsd7YjPWSmaH_DmWz6B",
+  "sampleIds": [
+   "activgluta-ig-tiktok-campaign-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
   "driveId": "1VXfhEiJpZa1LdvA42HVFfvedvxgAO-nB",
   "sampleIds": [
    "creator-content-ugc-1"

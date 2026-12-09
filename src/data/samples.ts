@@ -11082,6 +11082,24 @@ export const SAMPLES: Partial<Record<SectionId, Record<number, Sample[]>>> = {
         description: 'UGC guide video for the NVMEE Libra campaign.',
         year: '2025',
       },
+      {
+        id: 'activgluta-ig-tiktok-campaign-ugc-1',
+        title: 'Activgluta — UGC video',
+        brand: 'Tomo Kenko',
+        type: 'link',
+        url: 'https://drive.google.com/file/d/1lWAgwL9Hhr593chWixAt38a8KhHh8Tgg/view?usp=sharing',
+        description: 'Published UGC video for the Activgluta campaign.',
+        year: '2025',
+      },
+      {
+        id: 'activgluta-ig-tiktok-campaign-ugc-2',
+        title: 'Activgluta — UGC photo',
+        brand: 'Tomo Kenko',
+        type: 'link',
+        url: 'https://drive.google.com/file/d/1SaeL15NHBUCkBPsd7YjPWSmaH_DmWz6B/view?usp=sharing',
+        description: 'Published UGC photo for the Activgluta campaign.',
+        year: '2025',
+      },
     ],
     // 3 = Published Content Examples
     3: [

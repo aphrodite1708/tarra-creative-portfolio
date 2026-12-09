@@ -545,7 +545,12 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
     title: 'Activgluta — Instagram & TikTok Campaign',
     subtitle: 'IG Stories + TikTok — beauty supplement activation',
     year: '2025',
-    sampleIds: ['activgluta-instagram-insight', 'activgluta-tiktok-insight'],
+    sampleIds: [
+      'activgluta-instagram-insight',
+      'activgluta-tiktok-insight',
+      'activgluta-ig-tiktok-campaign-ugc-1',
+      'activgluta-ig-tiktok-campaign-ugc-2',
+    ],
   },
 
   // ── BLP Beauty ───────────────────────────────────────────────
