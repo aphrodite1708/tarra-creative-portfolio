@@ -147,10 +147,12 @@ export const BRAND_LOGOS: Record<string, string> = {
   'MOP Beauty':           '/brands/mop-beauty.png',
   'Salsa':                '/brands/salsa.png',
   'Sociolla': '/brands/sociolla logo.png',
+  'Rojukiss': '/brands/ROJUKISS logo.png',
 }
 
 // All brands for the showcase strip — ordered roughly by recency / prominence
 export const BRANDS_LIST: { name: string; logo: string }[] = [
+  { name: 'Rojukiss', logo: '/brands/ROJUKISS logo.png' },
   { name: 'Sociolla', logo: '/brands/sociolla logo.png' },
   { name: 'Unilever',       logo: '/brands/unilever.png' },
   { name: 'Somethinc',      logo: '/brands/somethinc.png' },

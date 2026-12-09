@@ -3709,6 +3709,38 @@
   "status": "pending"
  },
  {
+  "driveId": "1CQXd2U7HzA0mw5kiNm_7bZ1NrfbpaMWk",
+  "sampleIds": [
+   "rojukiss-campaign-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1jgQAfuz-W_iZSwPeijounijb18HjnGdZ",
+  "sampleIds": [
+   "rojukiss-campaign-ugc-2"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1ijYp2lxzFWU8v5-0VtJpb2HAcfovaO0z",
+  "sampleIds": [
+   "rojukiss-campaign-ugc-3"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
+  "driveId": "1idX2x-ZWc8mIwnZEkZJSG6KYC8kNYY24",
+  "sampleIds": [
+   "rojukiss-campaign-ugc-4"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
   "driveId": "1VXfhEiJpZa1LdvA42HVFfvedvxgAO-nB",
   "sampleIds": [
    "creator-content-ugc-1"

@@ -4327,6 +4327,22 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'sociolla-campaign-ugc-1',
     ],
   },
+  {
+    id: 'rojukiss-campaign',
+    brand: 'Rojukiss',
+    title: 'Rojukiss — KOL Campaign',
+    subtitle: 'Brief, storyline, UGC and performance insight',
+    year: '2025',
+    sampleIds: [
+      'rojukiss-campaign-brief',
+      'rojukiss-campaign-storyline',
+      'rojukiss-campaign-insight',
+      'rojukiss-campaign-ugc-1',
+      'rojukiss-campaign-ugc-2',
+      'rojukiss-campaign-ugc-3',
+      'rojukiss-campaign-ugc-4',
+    ],
+  },
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {
