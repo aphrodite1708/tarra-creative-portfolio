@@ -13,8 +13,8 @@ import CreatorPage from './CreatorPage'
 import IntroVideoPopup, { OPEN_EVENT } from './IntroVideoPopup'
 
 function formatCompact(n: number): string {
-  if (n >= 1_000_000) return `${Math.round(n / 100_000) / 10}M+`
-  if (n >= 1_000) return `${Math.round(n / 100) / 10}K+`
+  if (n >= 1_000_000) return `${Math.floor(n / 100_000) / 10}M+`
+  if (n >= 1_000) return `${Math.floor(n / 100) / 10}K+`
   return `${n}`
 }
 
@@ -134,7 +134,7 @@ export default function HomeArchive() {
           </div>
           <div className="hero-stat">
             <span className="hero-stat-number">{formatCompact(PORTFOLIO_STATS.totalReach)}</span>
-            <span className="hero-stat-label">Accounts reached</span>
+            <span className="hero-stat-label">Total reach across posts</span>
           </div>
           <div className="hero-stat">
             <span className="hero-stat-number">{PORTFOLIO_STATS.distinctBrands}</span>
@@ -146,7 +146,7 @@ export default function HomeArchive() {
           </div>
         </div>
         <div className="hero-paid-line">
-          <b>{formatCompact(PORTFOLIO_STATS.paidReach)}</b> paid-ad reach <span>· {PORTFOLIO_STATS.paidCampaigns} campaign with paid data</span>
+          <b>+{formatCompact(PORTFOLIO_STATS.adSupportedViews)}</b> views and <b>{formatCompact(PORTFOLIO_STATS.adSupportedReach)}</b> reach on {PORTFOLIO_STATS.adSupportedPosts} ad-supported posts <span>· includes ad data</span>
         </div>
         {PORTFOLIO_STATS.isDraft && (
           <div className="hero-stats-draft-note">Draft figures — pending final sign-off</div>

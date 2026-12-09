@@ -1,30 +1,31 @@
+import { BRAND_LOGOS } from './brands'
+import { BRAND_CAMPAIGNS } from './brandCampaigns'
+
 // Headline portfolio stats shown in the hero section.
 //
-// DRAFT NUMBERS — auto-extracted from the numeric figures written into
-// "insight"-type sample descriptions across the whole site (the only samples
-// that reliably contain real performance numbers, to avoid double-counting
-// the same stats across a brief + insight + UGC trio describing one post).
-// Coverage is partial: not every campaign has an insight on file, and phrasing
-// varies enough that some real numbers were likely missed. Treat these as a
-// first draft — review and replace with final confirmed figures before
-// presenting them as settled claims.
-// Re-checked 5 Dec 2026 against the written insight descriptions (167 insights, 127 with readable numbers): organic views
-// and reach only, highest figure per insight, the paid-amplified Bio-Oil post and the duplicated Riri TikTok left out.
-// Rebuild with: python3 scripts/audit/stats.py <csv>; line-by-line working: ~/tarra-portfolio-content/docs/stats-audit.csv. These are minimums, not totals.
+// VERIFIED 8 Dec 2026 against the platform insight screenshots themselves
+// (167 files in public/samples, 9 more in an old backup; 53 re-read independently).
+// Full working: ~/Documents/portfolio-metrics-audit/Portfolio-Metrics-Verified.xlsx
+//  - views / reach are summed per post from what is on screen, duplicates removed
+//    (the same post appeared in several files), organic posts only;
+//  - reach is a sum of per-post reach, NOT unique accounts;
+//  - two Reels (Bio-Oil Dry Skin Gel, Safi Age Defy) show an "includes data from ads"
+//    banner, so they are reported separately as ad-supported, never as organic or "paid only";
+//  - one TikTok (Glafidsya / Riri) is excluded until it is confirmed as brand work.
 export const PORTFOLIO_STATS = {
-  totalViews: 8_983_301,
-  totalReach: 5_396_289,
-  // Paid amplification: only one insight on file reports it (Bio-Oil Dry Skin Gel Reels, amplified by the brand's own account).
-  paidReach: 10_558_902,
-  paidViews: 158_341,
-  paidCampaigns: 1,
-  totalLikes: 102_613,
-  totalShares: 5_483,
-  totalSaves: 6_222,
-  totalComments: 3_370,
-  distinctBrands: 143,
-  totalCampaigns: 323,
-  isDraft: true,
+  totalViews: 10_228_229,
+  totalReach: 10_186_334,
+  // Posts whose insight screen says the data includes ads
+  adSupportedViews: 888_190,
+  adSupportedReach: 11_145_560,
+  adSupportedPosts: 2,
+  totalLikes: 116_226,
+  totalShares: 10_751,
+  totalSaves: 4_619,
+  totalComments: 8_042,
+  distinctBrands: Object.keys(BRAND_LOGOS).length,
+  totalCampaigns: BRAND_CAMPAIGNS.length,
+  isDraft: false,
 }
 
 // High-level product categories covered across the portfolio — not a strict

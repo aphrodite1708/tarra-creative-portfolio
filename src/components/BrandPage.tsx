@@ -174,15 +174,15 @@ export default function BrandPage({ onClose }: Props) {
           <div className="brand-results-grid">
             <div className="brand-result-item">
               <span className="brand-result-num">1.1M</span>
-              <span className="brand-result-label">TikTok views — LG PuriCare 360</span>
+              <span className="brand-result-label">TikTok views (as displayed) — LG PuriCare 360</span>
             </div>
             <div className="brand-result-item">
-              <span className="brand-result-num">1.1M</span>
-              <span className="brand-result-label">TikTok views — Glafidsya Premium Ferment Barrier</span>
+              <span className="brand-result-num">57.6K</span>
+              <span className="brand-result-label">Story views — Embryolisse Lait-Crème Concentré</span>
             </div>
             <div className="brand-result-item">
               <span className="brand-result-num">729K</span>
-              <span className="brand-result-label">Reel views — Safi Age Defy</span>
+              <span className="brand-result-label">Reel views, incl. ad data — Safi Age Defy</span>
             </div>
             <div className="brand-result-item">
               <span className="brand-result-num">{PORTFOLIO_STATS.totalCampaigns}</span>

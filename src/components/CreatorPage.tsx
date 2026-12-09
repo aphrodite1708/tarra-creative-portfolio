@@ -72,10 +72,6 @@ export default function CreatorPage({ onClose }: Props) {
       <div className="creator-stats">
         <div className="creator-stats-inner">
           <div className="creator-stat-item">
-            <span className="creator-stat-num">1M+</span>
-            <span className="creator-stat-label">Total content views managed</span>
-          </div>
-          <div className="creator-stat-item">
             <span className="creator-stat-num">50+</span>
             <span className="creator-stat-label">Creators developed & briefed</span>
           </div>
