@@ -4343,6 +4343,47 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'rojukiss-campaign-ugc-4',
     ],
   },
+  {
+    id: 'jacquelle-launching-set',
+    brand: 'Jacquelle',
+    title: 'Jacquelle — Launching Set',
+    subtitle: 'Launch-product storyline, graphics and UGC',
+    year: '2025',
+    sampleIds: [
+      'jacquelle-launching-set-storyline',
+      'jacquelle-launching-set-visual-1',
+      'jacquelle-launching-set-visual-2',
+      'jacquelle-launching-set-visual-3',
+      'jacquelle-launching-set-visual-4',
+      'jacquelle-launching-set-visual-5',
+      'jacquelle-launching-set-visual-6',
+      'jacquelle-launching-set-ugc-1',
+      'jacquelle-launching-set-ugc-2',
+      'jacquelle-launching-set-ugc-3',
+      'jacquelle-launching-set-ugc-4',
+    ],
+  },
+  {
+    id: 'jacquelle-disney-graphic',
+    brand: 'Jacquelle',
+    title: 'Jacquelle × Disney — Graphic',
+    subtitle: 'Graphic-only content',
+    year: '2025',
+    sampleIds: [
+      'jacquelle-disney-graphic-ugc-1',
+    ],
+  },
+  {
+    id: 'jacquelle-powder-blur',
+    brand: 'Jacquelle',
+    title: 'Jacquelle — Powder Blur Effect',
+    subtitle: 'Script and UGC',
+    year: '2025',
+    sampleIds: [
+      'jacquelle-powder-blur-script',
+      'jacquelle-powder-blur-ugc-1',
+    ],
+  },
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {
