@@ -2717,6 +2717,15 @@ export const SAMPLES: Partial<Record<SectionId, Record<number, Sample[]>>> = {
         description: 'Published UGC for Disney Cruise Line.',
         year: '2026',
       },
+      {
+        id: 'sociolla-campaign-brief',
+        title: 'Sociolla — Product Knowledge Brief',
+        brand: 'Sociolla',
+        type: 'pdf',
+        file: '/samples/campaigns/SOCIOLLA - MBCI Mar 2023 - Product Knowledge.pdf',
+        description: 'Product knowledge brief for the Sociolla KOL campaign (MBCI, March 2023).',
+        year: '2023',
+      },
     ],
     // 2 = Creator Sourcing & Outreach
     2: [
@@ -4796,6 +4805,15 @@ export const SAMPLES: Partial<Record<SectionId, Record<number, Sample[]>>> = {
         file: '/samples/campaigns/nvmee-insight.pdf',
         description: 'Post-campaign performance insight for the new NVMEE product activation — Reel and/or Stories metrics including views, reach, engagement, and non-follower discovery rate.',
         year: '2025',
+      },
+      {
+        id: 'sociolla-campaign-insight',
+        title: 'Sociolla — Performance Insight',
+        brand: 'Sociolla',
+        type: 'pdf',
+        file: '/samples/campaigns/INSIGHT SOCIOLLA.pdf',
+        description: 'Performance insight screenshots for the Sociolla campaign.',
+        year: '2023',
       },
     ],
     // 7 = Content Feed
@@ -9771,6 +9789,15 @@ export const SAMPLES: Partial<Record<SectionId, Record<number, Sample[]>>> = {
         url: 'https://drive.google.com/drive/folders/16UDQCJmYTJ1smGuffNdOh5_USU1suUyM?usp=sharing',
         description: 'Full collection of published UGC content across brand campaigns — Reels, TikToks and Stories produced as creator or as content strategist directing creators. Covers beauty, skincare, lifestyle and FMCG categories.',
         year: '2025',
+      },
+      {
+        id: 'sociolla-campaign-ugc-1',
+        title: 'Sociolla — UGC',
+        brand: 'Sociolla',
+        type: 'link',
+        url: 'https://drive.google.com/file/d/1KXM6A7SOjTzkgVM4fqCWK12qIeEbLY4K/view?usp=sharing',
+        description: 'Published UGC for the Sociolla campaign.',
+        year: '2023',
       },
     ],
     // 3 = Published Content Examples

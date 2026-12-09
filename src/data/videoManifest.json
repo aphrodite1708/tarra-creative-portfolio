@@ -3701,6 +3701,14 @@
   "kind": "video"
  },
  {
+  "driveId": "1KXM6A7SOjTzkgVM4fqCWK12qIeEbLY4K",
+  "sampleIds": [
+   "sociolla-campaign-ugc-1"
+  ],
+  "driveFileName": "",
+  "status": "pending"
+ },
+ {
   "driveId": "1VXfhEiJpZa1LdvA42HVFfvedvxgAO-nB",
   "sampleIds": [
    "creator-content-ugc-1"

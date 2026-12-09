@@ -4315,6 +4315,18 @@ export const BRAND_CAMPAIGNS: BrandCampaign[] = [
       'vaseline-ugc-add-1',
     ],
   },
+  {
+    id: 'sociolla-campaign',
+    brand: 'Sociolla',
+    title: 'Sociolla — KOL Campaign',
+    subtitle: 'Product knowledge brief, UGC and performance insight',
+    year: '2023',
+    sampleIds: [
+      'sociolla-campaign-brief',
+      'sociolla-campaign-insight',
+      'sociolla-campaign-ugc-1',
+    ],
+  },
 ]
 
 export function getBrandCampaigns(brandName: string): BrandCampaign[] {
